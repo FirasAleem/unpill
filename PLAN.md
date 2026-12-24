@@ -1,7 +1,8 @@
 # Unpill
 
-A small Mac app for one job: hide the microphone, camera and screen sharing pill that macOS 27.3
-added to the menu bar, for the apps you choose. The colored privacy dot stays.
+A small Mac app for one job: hide the microphone, camera and screen sharing pill in the menu bar,
+for the apps you choose. The colored privacy dot stays. The indicator itself is older (a small icon
+since macOS 14); macOS 27.3 turned it into the pill.
 
 ## How it works
 

@@ -1,8 +1,8 @@
 # Unpill
 
-macOS 27.3 added a pill to the menu bar that appears whenever an app uses the microphone, the
-camera or the screen. Unpill hides that pill for the apps you choose. The small colored privacy dot
-stays.
+Since macOS 14, the menu bar has shown a small icon next to the privacy dot while an app uses the
+microphone, the camera or the screen. macOS 27.3 turned that icon into a larger pill. Unpill hides
+that pill for the apps you choose. The small colored privacy dot stays.
 
 <img src="docs/window.png" width="480" alt="The Unpill window: a list of apps with a switch each, and an Open at Login switch">
 
