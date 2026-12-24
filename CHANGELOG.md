@@ -2,8 +2,8 @@
 
 ## 1.0.1 (24 December 2026)
 
-- The picture in the window shows all three pills (camera, microphone, screen sharing) as macOS
-  draws them, each with the dot that is left.
+- The picture in the window shows all three pills (camera, microphone, screen sharing), each as
+  icon and dot, with an arrow to the dot that is left on its own.
 - The footer says what stays visible for a built in camera: its green light, not a menu bar dot.
 - `./build.sh install` waits for the old copy to quit before opening the new one.
 

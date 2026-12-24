@@ -45,7 +45,7 @@ struct ContentView: View {
     }
 }
 
-/// The one picture in the window: the three pills as macOS draws them, and what is left of each.
+/// The one picture in the window: each pill with its dot, and the dot that is left on its own.
 private struct BeforeAndAfter: View {
     private struct Kind: Identifiable {
         let symbol: String
@@ -61,23 +61,27 @@ private struct BeforeAndAfter: View {
     ]
 
     var body: some View {
-        HStack(spacing: 40) {
+        HStack(spacing: 34) {
             ForEach(kinds) { kind in
-                VStack(spacing: 7) {
-                    Image(systemName: kind.symbol)
-                        .font(.system(size: 12, weight: .semibold))
-                        .foregroundStyle(kind.color)
-                        .frame(width: 44, height: 22)
-                        .background(.black, in: Capsule())
-                    Image(systemName: "arrow.down")
-                        .font(.system(size: 9, weight: .semibold))
+                // Before: the pill, drawn with its dot. After: the dot alone.
+                HStack(spacing: 10) {
+                    HStack(spacing: 5) {
+                        Image(systemName: kind.symbol).font(.system(size: 11, weight: .semibold))
+                        Circle().frame(width: 6, height: 6)
+                    }
+                    .foregroundStyle(kind.color)
+                    .padding(.horizontal, 10)
+                    .frame(height: 22)
+                    .background(.black, in: Capsule())
+                    Image(systemName: "arrow.right")
+                        .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(.tertiary)
-                    Circle().fill(kind.color).frame(width: 7, height: 7)
+                    Circle().fill(kind.color).frame(width: 6, height: 6)
                 }
             }
         }
         .frame(maxWidth: .infinity)
-        .padding(.vertical, 8)
+        .padding(.vertical, 6)
         .accessibilityElement()
         .accessibilityLabel("Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left.")
     }
