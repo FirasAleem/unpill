@@ -24,6 +24,8 @@ No permissions are needed and no system setting is changed. SIP stays on.
 - macOS no longer names the app when it uses the microphone, camera or screen. Control Center
   shows the use as System.
 - The pill's microphone mode menu (Standard, Voice Isolation) is gone for that app.
+- It is all or nothing per app. macOS decides by who is responsible for the app, not by sensor,
+  so the microphone pill cannot be hidden while the camera or screen pill is kept.
 - An app opened by a file or a link loses that file or link when Unpill restarts it.
 
 ## Decisions

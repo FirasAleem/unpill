@@ -24,7 +24,7 @@ struct ContentView: View {
             } header: {
                 Text("Hide the Pill For")
             } footer: {
-                Text("While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot still appears and Control Center lists the use as System. You also lose the pill’s microphone mode menu for that app.")
+                Text("While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app.")
             }
 
             Section {
@@ -45,26 +45,41 @@ struct ContentView: View {
     }
 }
 
-/// The one picture in the window: what macOS shows now, and what is left once the pill is hidden.
+/// The one picture in the window: the three pills as macOS draws them, and what is left of each.
 private struct BeforeAndAfter: View {
+    private struct Kind: Identifiable {
+        let symbol: String
+        let color: Color
+        var id: String { symbol }
+    }
+
+    /// In the order macOS would line them up, with the microphone in the middle.
+    private let kinds = [
+        Kind(symbol: "video.fill", color: .green),
+        Kind(symbol: "mic.fill", color: .orange),
+        Kind(symbol: "rectangle.inset.filled.and.person.filled", color: .indigo),
+    ]
+
     var body: some View {
-        HStack(spacing: 14) {
-            Spacer()
-            HStack(spacing: 5) {
-                Image(systemName: "mic.fill").font(.system(size: 11, weight: .semibold))
-                Circle().frame(width: 6, height: 6)
+        HStack(spacing: 40) {
+            ForEach(kinds) { kind in
+                VStack(spacing: 7) {
+                    Image(systemName: kind.symbol)
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(kind.color)
+                        .frame(width: 44, height: 22)
+                        .background(.black, in: Capsule())
+                    Image(systemName: "arrow.down")
+                        .font(.system(size: 9, weight: .semibold))
+                        .foregroundStyle(.tertiary)
+                    Circle().fill(kind.color).frame(width: 7, height: 7)
+                }
             }
-            .foregroundStyle(.orange)
-            .padding(.horizontal, 10)
-            .frame(height: 22)
-            .background(.black, in: Capsule())
-            Image(systemName: "arrow.right").foregroundStyle(.tertiary)
-            Circle().fill(.orange).frame(width: 6, height: 6)
-            Spacer()
         }
-        .padding(.vertical, 6)
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 8)
         .accessibilityElement()
-        .accessibilityLabel("Unpill replaces the microphone pill in the menu bar with the small dot alone.")
+        .accessibilityLabel("Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left.")
     }
 }
 

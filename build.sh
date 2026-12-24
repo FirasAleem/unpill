@@ -23,6 +23,8 @@ codesign --force --sign "${identity:--}" "$app"
 
 if [ "${1:-}" = install ]; then
     osascript -e 'quit app id "com.firas.unpill"' 2>/dev/null || true
+    # Opening the new copy while the old one is still quitting fails, so wait for it to go.
+    while pgrep -xq Unpill; do sleep 0.2; done
     rm -rf /Applications/Unpill.app
     cp -R "$app" /Applications/Unpill.app
     open /Applications/Unpill.app

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.1 (24 December 2026)
+
+- The picture in the window shows all three pills (camera, microphone, screen sharing) as macOS
+  draws them, each with the dot that is left.
+- The footer says what stays visible for a built in camera: its green light, not a menu bar dot.
+- `./build.sh install` waits for the old copy to quit before opening the new one.
+
 ## 1.0 (24 December 2026)
 
 - First version. Pick apps, and Unpill keeps their microphone, camera and screen sharing pill out
