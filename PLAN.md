@@ -37,9 +37,10 @@ No permissions are needed and no system setting is changed. SIP stays on.
 
 ## Checked on macOS 27.3 (24 December 2026)
 
-- A listed app opened the usual way is restarted and its screen capture is filed as System.
+- A listed app opened the usual way is restarted, and its screen capture and its camera use are
+  each filed as System with no pill.
 - Restart from the row, both ways: hide the pill, and bring it back (job unloaded, file removed).
-- FluidVoice dictation under the same launchd, screen, login chain showed the dot and no pill.
+- FluidVoice dictation while running under Unpill: filed as `mic:System`, dot shown, no pill.
 
 ## Not checked yet
 
