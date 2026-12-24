@@ -11,9 +11,9 @@ final class Model: ObservableObject {
     @Published private(set) var opensAtLogin = SMAppService.mainApp.status == .enabled
     @Published private(set) var loginProblem: String?
 
-    /// What an app needs to come up without opening a window, for the apps that have such a switch.
+    /// What an app needs to come up without opening a window, for the apps known to have such a
+    /// switch. FluidVoice opens its dashboard unless it believes it was opened at login.
     private static let quietEnvironment = ["com.FluidApp.app": ["FLUID_SIMULATE_LOGIN_LAUNCH": "1"]]
-    private static let fluidVoice = "com.FluidApp.app"
 
     private let defaults = UserDefaults.standard
     private let startedAtLogin: Bool
@@ -200,12 +200,35 @@ final class Model: ObservableObject {
         refresh()
     }
 
-    /// Unpill was made for FluidVoice, so the first launch lists it and turns on Open at Login.
+    /// Unpill only works while it is running, so the first launch turns on Open at Login.
     private func setUpFirstRun() {
-        if let url = NSWorkspace.shared.urlForApplication(withBundleIdentifier: Self.fluidVoice) {
-            apps = [ManagedApp(bundleID: Self.fluidVoice, path: url.path, enabled: true)]
-        }
         defaults.set(apps.map(\.propertyList), forKey: "apps")
         setOpensAtLogin(true)
+    }
+
+    // MARK: Uninstalling
+
+    /// Takes back everything Unpill set up outside its own bundle: the login item, the launchd
+    /// jobs and their files, and its settings. Apps that are running with their pill hidden are
+    /// left alone, and open the usual way from the next time they are opened.
+    func removeEverything() async {
+        watcher = nil
+        try? await SMAppService.mainApp.unregister()
+        await Launcher.forgetEverything()
+        if let id = Bundle.main.bundleIdentifier {
+            defaults.removePersistentDomain(forName: id)
+            let library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
+            // Removing the domain only empties the settings file, and macOS writes the empty file
+            // out once more about two seconds after Unpill quits. So the file is deleted after that.
+            let sweep = Process()
+            sweep.executableURL = URL(fileURLWithPath: "/bin/sh")
+            sweep.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; sleep 5; rm -f \"$2\"; sleep 5; rm -f \"$2\"", "sh",
+                               String(ProcessInfo.processInfo.processIdentifier),
+                               library.appendingPathComponent("Preferences/\(id).plist").path]
+            try? sweep.run()
+            try? FileManager.default.removeItem(at: library.appendingPathComponent("Saved Application State/\(id).savedState"))
+        }
+        apps = []
+        status = [:]
     }
 }

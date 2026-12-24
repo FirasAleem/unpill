@@ -1,0 +1,136 @@
+# Unpill
+
+macOS 27.3 added a pill to the menu bar that appears whenever an app uses the microphone, the
+camera or the screen. Unpill hides that pill for the apps you choose. The small colored privacy dot
+stays.
+
+<img src="docs/window.png" width="480" alt="The Unpill window: a list of apps with a switch each, and an Open at Login switch">
+
+It is a proof of concept that turned into a small app. It relies on behavior Apple does not
+document, so any macOS update could break it.
+
+## Before you use it
+
+The pill is macOS telling you which app is using your microphone, camera or screen. Hiding it has
+a cost, and you should know it before you add an app:
+
+- macOS no longer names that app. Control Center lists the use as "System".
+- You still get a sign that something is in use: the orange dot for the microphone, the purple dot
+  for screen capture, and the green light beside a built in camera. You just can't see who.
+- The microphone mode menu (Voice Isolation and so on) lives in the pill, so it is gone for that
+  app.
+- It is all or nothing per app. You can't hide the microphone pill and keep the camera pill.
+
+Only add apps you already trust with the microphone, camera or screen. Unpill does not give any
+app new access. Every app keeps exactly the permissions it had.
+
+## Install
+
+Unpill needs macOS 27.3 or later on an Apple silicon Mac.
+
+### Download
+
+Unpill is not notarized by Apple, because that needs a paid developer membership. So macOS blocks
+it the first time and you have to allow it once by hand.
+
+1. Download `Unpill-1.1.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
+   and open the zip.
+2. Drag Unpill into your Applications folder.
+3. Open Unpill. macOS says "Unpill" Not Opened, because Apple could not verify it. Click Done.
+4. Open System Settings, go to Privacy & Security and scroll down to Security. Next to the message
+   about Unpill, click Open Anyway, then confirm with your password or Touch ID.
+
+After that it opens like any other app.
+
+### Build it yourself
+
+If you would rather not run a download that Apple has not checked, build it from this source. A
+copy built on your own Mac opens without the block.
+
+```sh
+xcode-select --install   # once, if you don't have Apple's Command Line Tools
+git clone https://github.com/FirasAleem/unpill.git
+cd unpill
+./build.sh install
+```
+
+That builds the app, copies it to Applications and opens it. Full Xcode is not needed.
+
+## Using it
+
+1. Click Add App and choose the app.
+2. If the app is already open, click Restart in its row. Unpill never quits an app without you
+   asking, with one exception described below.
+3. Close the window. Unpill keeps running out of sight, with no Dock icon and no menu bar icon.
+   Open the app again to get the window back.
+
+To bring an app's pill back, switch it off and click Restart. Nothing is left behind.
+
+Unpill turns on Open at Login the first time you open it, because it only works while it is
+running. You can switch that off in the window.
+
+The one exception: when an app on the list opens the usual way (from the Dock, Spotlight or its
+own login item), its pill would come back. So Unpill quits that copy right as it opens and starts
+it again without the pill. This takes about a second.
+
+## How it works
+
+Control Center draws the pill for the app it holds responsible for the use. If launchd starts a
+system tool that stays running, and the app runs beneath that tool, Control Center files the use
+under "System" and never asks the menu bar for a pill. The dot is drawn somewhere else and is not
+affected.
+
+Unpill starts each app on its list as a launchd job that runs `/usr/bin/screen`, which starts the
+app. That is all it does. It does not modify the apps, does not change any system setting, needs
+no permissions of its own, makes no network connections, and System Integrity Protection stays on.
+
+The jobs are loaded for the current login session only. Their files live in
+`~/Library/Application Support/com.firas.unpill`, and nothing is put in `~/Library/LaunchAgents`.
+
+Two side effects of running under `screen`: each hidden app shows up as a terminal session in
+tools like `who`, and it gets a few extra environment variables (`TERM`, `TERMCAP`, `STY` and
+`WINDOW`).
+
+## Limits
+
+- An app that was opened by a file or a link loses that file or link when Unpill restarts it.
+- An app that normally starts hidden at login may show its window, because Unpill restarts it.
+- If an app refuses to quit, for example because it has unsaved work, Unpill leaves it alone and
+  the row keeps its Restart button.
+- If an app keeps coming back the usual way, Unpill gives up after two tries in a minute and says
+  so in the row.
+- None of this is documented by Apple. A macOS update can change it at any time.
+
+## What has been tested
+
+All on macOS 27.3 (26C62) on an Apple silicon MacBook Pro, with System Integrity Protection on.
+
+- Microphone: FluidVoice 1.6.15. Dictation shows the orange dot and no pill, also after a restart
+  of the Mac with both apps opening at login.
+- Camera and screen capture: a small test app that does nothing else. Each is filed as System
+  with no pill.
+- Install from nothing, uninstall while a hidden app was open and while none was, and the block
+  macOS shows for a downloaded copy.
+
+Not tested: browsers, video call apps, sandboxed App Store apps and Apple's own apps. They may
+work. If you try one, an issue with the result is welcome.
+
+## Uninstall
+
+Choose Uninstall Unpill from the Unpill menu. It removes the login item, the launchd jobs, the
+settings and the support folder, and moves Unpill to the Trash.
+
+Apps that are open with their pill hidden stay that way until you quit them. After that they open
+the usual way, with the pill.
+
+## Credits
+
+- [Disbar](https://github.com/stuible/disbar) by stuible is where this started. Disbar hides the
+  Protection Override Live Activity, and Unpill grew out of the thread there about the microphone
+  pill ([issue 18](https://github.com/stuible/disbar/issues/18)). No code is shared between the two.
+- [trhuxtonr](https://github.com/trhuxtonr) described the `screen` trick in that thread, for the
+  screen recording pill of DockView, and notes it was used before that for DisplayLink Manager.
+
+## License
+
+MIT. See [LICENSE](LICENSE).

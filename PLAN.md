@@ -10,7 +10,7 @@ system tool that stays running, and the app runs beneath that tool, Control Cent
 under "System" and asks for no pill. The dot is drawn by WindowServer and is not affected.
 
 Unpill starts each chosen app as a launchd job: launchd, then `/usr/bin/screen`, then `login`, then
-the app. The job files live in `~/Library/Application Support/Unpill/Jobs` and are loaded for the
+the app. The job files live in `~/Library/Application Support/com.firas.unpill/Jobs` and are loaded for the
 current login session only, so nothing is left in `~/Library/LaunchAgents`.
 
 An app on the list that opens the usual way (Dock, Spotlight, its own login item) would get its pill
@@ -33,8 +33,14 @@ No permissions are needed and no system setting is changed. SIP stays on.
 - Switching an app on or off never quits it by surprise. The row offers a Restart button instead.
   Only a copy that has just opened is restarted without asking.
 - `screen` is the wrapper because it is the one checked with microphone, camera and screen capture.
-- FluidVoice is listed on first launch, and restarts of it pass `FLUID_SIMULATE_LOGIN_LAUNCH=1` so
-  its Dashboard window stays closed.
+- The list starts empty. Restarts of FluidVoice pass `FLUID_SIMULATE_LOGIN_LAUNCH=1` so its
+  Dashboard window stays closed. That table is the place for other apps with such a switch.
+- Job labels and the support folder are named after Unpill's own bundle identifier, so a copy with
+  another identifier (a test build) shares nothing with the installed one.
+- Uninstall is in the app menu. It leaves apps that are running with their pill hidden alone:
+  their jobs stay loaded until they quit, and launchd drops them at logout.
+- A release is signed ad hoc and is not notarized. A personal Apple Development identity must
+  never sign a release, because the signature carries its owner's Apple ID.
 - Unpill has no Dock icon while its window is closed. Opening the app again shows the window.
 
 ## Checked on macOS 27.3 (24 December 2026)
@@ -44,11 +50,26 @@ No permissions are needed and no system setting is changed. SIP stays on.
 - Restart from the row, both ways: hide the pill, and bring it back (job unloaded, file removed).
 - FluidVoice dictation while running under Unpill: filed as `mic:System`, dot shown, no pill.
 
+- The first login after installing (24 December, 23:50): Unpill opened out of sight, FluidVoice
+  was restarted under it two seconds later, and every dictation after that was `mic:System`.
+
+## Checked for 1.1 (25 December 2026)
+
+- Built with only the Command Line Tools, signed ad hoc. No personal strings in the binary.
+- A copy with its own identifier, from nothing: empty list, Open at Login registered. A test app
+  opened the usual way was taken over and its screen capture was filed as `scr:System`, no pill.
+- Uninstall with a hidden app still open (app and its job stay) and with none open: process gone,
+  login item, job, support folder and settings file gone, bundle in the Trash. The installed copy
+  and FluidVoice were not touched.
+- A copy marked as downloaded: `spctl` rejects it, and opening it shows "Unpill" Not Opened with
+  Move to Trash and Done. The Open Anyway step in System Settings was not clicked through.
+
 ## Not checked yet
 
-- The first login after installing: Open at Login, and the restart of apps that open themselves
-  at login. Detection of a login launch uses the launch event and the login session's start time.
-- Sandboxed App Store apps, and apps that update or relaunch themselves.
+- The Open Anyway step for a downloaded copy, and the alert that asks to move a copy that macOS
+  runs from a temporary place (it needs a copy that passed that step).
+- Sandboxed App Store apps, browsers, video call apps, Apple's own apps, and apps that update or
+  relaunch themselves.
 
 ## Ideas
 

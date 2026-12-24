@@ -1,5 +1,9 @@
 #!/bin/sh
-# Builds build/Unpill.app. With "install", also copies it to /Applications and opens it.
+# Builds build/Unpill.app.
+#   ./build.sh           build only
+#   ./build.sh install   build, copy to /Applications and open it
+#   ./build.sh release   build with an ad hoc signature and zip it for a download
+# Needs the Xcode Command Line Tools (xcode-select --install). Full Xcode is not required.
 set -eu
 cd "$(dirname "$0")"
 
@@ -17,9 +21,22 @@ for s in 16 32 128 256 512; do
 done
 iconutil -c icns build/AppIcon.iconset -o "$app/Contents/Resources/AppIcon.icns"
 
-# A stable signature keeps the Open at Login registration valid from one build to the next.
-identity=$(security find-identity -v -p codesigning | awk -F'"' '/Apple Development/ { print $2; exit }')
-codesign --force --sign "${identity:--}" "$app"
+# Apple silicon runs nothing unsigned. If this Mac has an Apple Development identity, use it: a
+# stable signature keeps the Open at Login registration valid from one build to the next. With no
+# identity the signature is ad hoc, which works too. A release is always ad hoc, because a personal
+# identity carries its owner's Apple ID inside the signature.
+identity=-
+if [ "${1:-}" != release ]; then
+    found=$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development/ { print $2; exit }')
+    identity=${found:--}
+fi
+codesign --force --sign "$identity" "$app"
+
+if [ "${1:-}" = release ]; then
+    version=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Info.plist)
+    ditto -c -k --keepParent "$app" "build/Unpill-$version.zip"
+    echo "build/Unpill-$version.zip"
+fi
 
 if [ "${1:-}" = install ]; then
     osascript -e 'quit app id "com.firas.unpill"' 2>/dev/null || true

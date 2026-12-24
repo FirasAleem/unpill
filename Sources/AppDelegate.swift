@@ -7,6 +7,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private var window: NSWindow?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
+        // A downloaded app that was never moved in the Finder runs from a temporary copy of
+        // itself. A login item registered from there would point at nothing after a restart.
+        if Bundle.main.bundlePath.contains("/AppTranslocation/") {
+            NSApp.setActivationPolicy(.regular)
+            NSApp.activate(ignoringOtherApps: true)
+            let alert = NSAlert()
+            alert.messageText = "Move Unpill to the Applications folder first"
+            alert.informativeText = "macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there."
+            alert.addButton(withTitle: "Quit")
+            alert.runModal()
+            NSApp.terminate(nil)
+            return
+        }
         let atLogin = Self.wasOpenedAtLogin()
         NSApp.mainMenu = makeMenu()
         model = Model(startedAtLogin: atLogin)
@@ -33,6 +46,35 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     @objc func addApp(_ sender: Any?) {
         showWindow()
         model.chooseApp()
+    }
+
+    @objc func uninstall(_ sender: Any?) {
+        showWindow()
+        let alert = NSAlert()
+        alert.alertStyle = .warning
+        alert.messageText = "Uninstall Unpill?"
+        alert.informativeText = "This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill."
+        let confirm = alert.addButton(withTitle: "Uninstall")
+        confirm.hasDestructiveAction = true
+        confirm.keyEquivalent = ""
+        alert.addButton(withTitle: "Cancel").keyEquivalent = "\r"
+        guard alert.runModal() == .alertFirstButtonReturn else { return }
+
+        // Without its autosave name the window no longer writes its position into the settings
+        // on the way out, which would bring the settings file back.
+        window?.setFrameAutosaveName("")
+        window?.close()
+        Task {
+            await model.removeEverything()
+            let bundle = Bundle.main.bundleURL
+            do {
+                try await NSWorkspace.shared.recycle([bundle])
+            } catch {
+                // Not ours to move, for example a copy on a read only disk. Show where it is.
+                NSWorkspace.shared.activateFileViewerSelecting([bundle])
+            }
+            NSApp.terminate(nil)
+        }
     }
 
     private func showWindow() {
@@ -71,6 +113,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
 
         let appMenu = NSMenu()
         appMenu.addItem(withTitle: "About Unpill", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(.separator())
+        appMenu.addItem(withTitle: "Uninstall Unpill…", action: #selector(uninstall(_:)), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: "Hide Unpill", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
         let others = appMenu.addItem(withTitle: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")

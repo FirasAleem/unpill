@@ -15,14 +15,19 @@ enum Launcher {
 
     private static let domain = "gui/\(getuid())"
 
-    static func label(for bundleID: String) -> String { "com.firas.unpill.app.\(bundleID)" }
+    /// Everything Unpill leaves on disk or in launchd carries its own bundle identifier.
+    private static let ownID = Bundle.main.bundleIdentifier ?? "unpill"
+
+    static func label(for bundleID: String) -> String { "\(ownID).app.\(bundleID)" }
     /// The screen session's name. It's also how we recognize the copies we started.
     static func session(for bundleID: String) -> String { "unpill.\(bundleID)" }
 
-    private static var jobsFolder: URL {
+    private static var supportFolder: URL {
         FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
-            .appendingPathComponent("Unpill/Jobs", isDirectory: true)
+            .appendingPathComponent(ownID, isDirectory: true)
     }
+
+    private static var jobsFolder: URL { supportFolder.appendingPathComponent("Jobs", isDirectory: true) }
 
     private static func jobFile(for bundleID: String) -> URL {
         jobsFolder.appendingPathComponent(label(for: bundleID) + ".plist")
@@ -73,6 +78,20 @@ enum Launcher {
     static func forget(_ bundleID: String, unload: Bool) async {
         if unload { await launchctl("bootout", "\(domain)/\(label(for: bundleID))") }
         try? FileManager.default.removeItem(at: jobFile(for: bundleID))
+    }
+
+    /// Removes every job file. Jobs whose app is still running under them stay loaded until that
+    /// app quits, because unloading one would kill its app. launchd drops them at logout.
+    static func forgetEverything() async {
+        let files = (try? FileManager.default.contentsOfDirectory(at: jobsFolder, includingPropertiesForKeys: nil)) ?? []
+        for file in files where file.pathExtension == "plist" {
+            let jobLabel = file.deletingPathExtension().lastPathComponent
+            guard jobLabel.hasPrefix(label(for: "")) else { continue }
+            let bundleID = String(jobLabel.dropFirst(label(for: "").count))
+            let stillRunning = running(bundleID).contains { startedByUnpill($0, bundleID: bundleID) }
+            if !stillRunning { await launchctl("bootout", "\(domain)/\(jobLabel)") }
+        }
+        try? FileManager.default.removeItem(at: supportFolder)
     }
 
     @discardableResult
