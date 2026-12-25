@@ -73,7 +73,7 @@ No permissions are needed and no system setting is changed. SIP stays on.
 - A copy marked as downloaded: `spctl` rejects it, and opening it shows "Unpill" Not Opened with
   Move to Trash and Done. The Open Anyway step in System Settings was not clicked through.
 
-## Checked for 1.2 (25 December 2026, not released)
+## Checked for 1.2 (25 December 2026)
 
 An audit of the code, with a second reader, found these and they are fixed:
 

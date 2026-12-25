@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.2 (not released yet)
+## 1.2 (25 December 2026)
 
 Fixes from an audit of the code. No new features.
 

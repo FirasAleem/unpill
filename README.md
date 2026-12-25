@@ -33,7 +33,7 @@ Unpill needs macOS 27.3 or later on an Apple silicon Mac.
 Unpill is not notarized by Apple, because that needs a paid developer membership. So macOS blocks
 it the first time and you have to allow it once by hand.
 
-1. Download `Unpill-1.1.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
+1. Download `Unpill-1.2.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
    and open the zip.
 2. Drag Unpill into your Applications folder.
 3. Open Unpill. macOS says "Unpill" Not Opened, because Apple could not verify it. Click Done.
