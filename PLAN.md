@@ -16,7 +16,8 @@ current login session only, so nothing is left in `~/Library/LaunchAgents`.
 
 An app on the list that opens the usual way (Dock, Spotlight, its own login item) would get its pill
 back. Unpill watches the list of running apps, and when that happens it quits the copy that just
-opened and starts it again through the job. It does this at most twice a minute per app.
+opened and starts it again through the job. It tries at most twice in a minute, then gives up on
+that app until the user clicks Try Again or the app is seen running with its pill hidden.
 
 No permissions are needed and no system setting is changed. SIP stays on.
 
@@ -31,8 +32,15 @@ No permissions are needed and no system setting is changed. SIP stays on.
 
 ## Decisions
 
-- Switching an app on or off never quits it by surprise. The row offers a Restart button instead.
-  Only a copy that has just opened is restarted without asking.
+- Switching an app on or off, or taking it off the list, never quits it. The row offers a Restart
+  button instead. Only a copy that has just opened is restarted without asking: when it opens
+  while Unpill runs, or at login if it opened in the last two minutes.
+- Before an app is quit for a restart, Unpill makes sure it has a program file to start
+  afterwards, read from the app's Info.plist on disk. It restarts the copy that was opened, so a
+  moved app or a second build of the same app works.
+- A copy that already runs with its pill hidden is never quit because a second copy opened.
+- Jobs of apps that are switched off or off the list are unloaded and their files deleted as soon
+  as no copy runs under them. Until then they stay, because unloading a job kills its app.
 - `screen` is the wrapper because it is the one checked with microphone, camera and screen capture.
 - The list starts empty. Restarts of FluidVoice pass `FLUID_SIMULATE_LOGIN_LAUNCH=1` so its
   Dashboard window stays closed. That table is the place for other apps with such a switch.
@@ -65,12 +73,31 @@ No permissions are needed and no system setting is changed. SIP stays on.
 - A copy marked as downloaded: `spctl` rejects it, and opening it shows "Unpill" Not Opened with
   Move to Trash and Done. The Open Anyway step in System Settings was not clicked through.
 
+## Checked for 1.2 (25 December 2026, not released)
+
+An audit of the code, with a second reader, found these and they are fixed:
+
+- Remove from List on an app running with its pill hidden killed that app.
+- A second copy of an app opening made Unpill quit the copy that was already hidden.
+- An app that had been moved was quit and could not be started again, and its row could not be
+  removed.
+- Opening Unpill by hand within five minutes of login showed no window and could restart apps
+  that were in use.
+- An app that kept coming back the usual way was bounced again every minute.
+- Jobs of apps that were switched off or removed stayed loaded until logout.
+- A long list made the window taller than the screen.
+
+`./scripts/e2e.sh` covers the restart rules: eleven checks, all pass on 1.2 and six fail on 1.1.
+Remove from List, a missing app's row, a long list and Uninstall were checked by hand in a
+throwaway copy's window.
+
 ## Not checked yet
 
 - The Open Anyway step for a downloaded copy, and the alert that asks to move a copy that macOS
   runs from a temporary place (it needs a copy that passed that step).
-- Sandboxed App Store apps, browsers, video call apps, Apple's own apps, and apps that update or
-  relaunch themselves.
+- Sandboxed App Store apps, browsers, video call apps, Apple's own apps, and real apps that
+  update or relaunch themselves (the test app's helper outlives it, but no real updater was run).
+- Apps that start through a small launcher program of their own.
 
 ## Ideas
 

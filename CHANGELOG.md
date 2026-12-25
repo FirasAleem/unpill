@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.2 (not released yet)
+
+Fixes from an audit of the code. No new features.
+
+- Remove from List no longer kills an app that is running with its pill hidden. It stays as it
+  is until you quit it.
+- A second copy of an app opening no longer makes Unpill quit the copy that is already hidden.
+- A moved app is found again and restarted from where it is now. Before, it was quit and not
+  started again. A deleted app's row can now be taken off the list.
+- Unpill checks that it has something to start before it quits an app.
+- At login, only apps that opened in the last two minutes are restarted. Opening Unpill by hand
+  shortly after login now shows its window.
+- An app that keeps coming back the usual way is left alone after at most two tries, until you
+  click Try Again. Before, it was bounced again every minute.
+- Jobs of apps that are switched off or removed are unloaded and deleted once the app has quit.
+- A list of more than eight apps scrolls instead of growing past the screen.
+- The Open at Login switch shows what macOS actually has, and says so when macOS did not accept
+  a change.
+- Only identifiers made of letters, digits, dots, hyphens and underscores are accepted for an app.
+- The hidden `arguments` setting is gone.
+- `./build.sh install` no longer waits forever if Unpill will not quit.
+- `./scripts/e2e.sh` checks the restart rules end to end.
+
 ## 1.1 (25 December 2026)
 
 First version meant for other people.

@@ -64,14 +64,16 @@ That builds the app, copies it to Applications and opens it. Full Xcode is not n
 3. Close the window. Unpill keeps running out of sight, with no Dock icon and no menu bar icon.
    Open the app again to get the window back.
 
-To bring an app's pill back, switch it off and click Restart. Nothing is left behind.
+To bring an app's pill back, switch it off and click Restart. Nothing is left behind. Taking an
+app off the list never quits it either: it keeps running as it is until you quit it.
 
 Unpill turns on Open at Login the first time you open it, because it only works while it is
 running. You can switch that off in the window.
 
 The one exception: when an app on the list opens the usual way (from the Dock, Spotlight or its
 own login item), its pill would come back. So Unpill quits that copy right as it opens and starts
-it again without the pill. This takes about a second.
+it again without the pill. This takes about a second. Unpill only does this to a copy that has just
+opened. An app you have been using is never restarted without you clicking Restart.
 
 ## How it works
 
@@ -87,9 +89,10 @@ no permissions of its own, makes no network connections, and System Integrity Pr
 The jobs are loaded for the current login session only. Their files live in
 `~/Library/Application Support/com.firas.unpill`, and nothing is put in `~/Library/LaunchAgents`.
 
-Two side effects of running under `screen`: each hidden app shows up as a terminal session in
-tools like `who`, and it gets a few extra environment variables (`TERM`, `TERMCAP`, `STY` and
-`WINDOW`).
+Side effects of running under `screen`: each hidden app shows up as a terminal session in tools
+like `who`, and it gets a few extra environment variables (`TERM`, `TERMCAP`, `STY` and `WINDOW`).
+Unpill starts the app's program file directly, so environment variables an app declares for
+itself in its Info.plist (`LSEnvironment`) are not set.
 
 ## Limits
 
@@ -97,8 +100,13 @@ tools like `who`, and it gets a few extra environment variables (`TERM`, `TERMCA
 - An app that normally starts hidden at login may show its window, because Unpill restarts it.
 - If an app refuses to quit, for example because it has unsaved work, Unpill leaves it alone and
   the row keeps its Restart button.
-- If an app keeps coming back the usual way, Unpill gives up after two tries in a minute and says
-  so in the row.
+- If an app keeps coming back the usual way, or can't be started under `screen` at all, Unpill
+  gives up after at most two tries and says so in the row. It then leaves that app alone until you
+  click Try Again.
+- If a second copy of an app opens while one is already running with its pill hidden, Unpill
+  leaves both alone. The second copy shows its pill.
+- If you move an app, Unpill finds it again. If you delete it, its row says so and you can take it
+  off the list.
 - None of this is documented by Apple. A macOS update can change it at any time.
 
 ## What has been tested
@@ -111,6 +119,11 @@ All on macOS 27.3 (26C62) on an Apple silicon MacBook Pro, with System Integrity
   with no pill.
 - Install from nothing, uninstall while a hidden app was open and while none was, and the block
   macOS shows for a downloaded copy.
+- The restart rules, with `./scripts/e2e.sh`. It runs a throwaway copy of Unpill and a test app
+  that uses no microphone, camera or screen, and checks that an app opened the usual way is
+  restarted, a second copy and a moved app are handled, a helper the app starts outlives it, an
+  app that keeps coming back is given up on, and switching off or removing an app leaves it
+  running and cleans up once it quits.
 
 Not tested: browsers, video call apps, sandboxed App Store apps and Apple's own apps. They may
 work. If you try one, an issue with the result is welcome.
@@ -121,7 +134,8 @@ Choose Uninstall Unpill from the Unpill menu. It removes the login item, the lau
 settings and the support folder, and moves Unpill to the Trash.
 
 Apps that are open with their pill hidden stay that way until you quit them. After that they open
-the usual way, with the pill.
+the usual way, with the pill. The launchd job of such an app stays loaded, doing nothing, until
+you log out.
 
 ## Credits
 

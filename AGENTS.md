@@ -5,6 +5,9 @@
 - `./build.sh` builds `build/Unpill.app` with `swiftc` (no Xcode project).
 - `./build.sh install` also replaces `/Applications/Unpill.app` and opens it.
 - `./build.sh release` signs ad hoc and writes `build/Unpill-<version>.zip` for a download.
+- `./scripts/e2e.sh` runs the end to end checks (about three minutes). It uses a throwaway copy
+  of Unpill under its own identifier and a test app with no microphone, camera or screen use, so
+  an installed Unpill is not touched. Run it after any change to `Model.swift` or `Launcher.swift`.
 
 ## Invariants
 
@@ -12,6 +15,9 @@
   instead of quitting it. Quit the app first, then unload.
 - Only quit an app politely (`terminate()`), never by force. If it stays open it is asking the
   user something, and the row keeps its Restart button.
+- Never quit an app before knowing what will be started in its place, and never quit a copy that
+  already runs under Unpill because another copy opened.
+- Only a copy that has just opened is restarted without the user asking.
 - Detect launches from `NSWorkspace.runningApplications`, not `didLaunchApplicationNotification`.
   The notification is never sent for apps without a Dock icon.
 - A local build signs with the Apple Development identity if the Mac has one, so the Open at Login
@@ -33,5 +39,7 @@
   sign it again ad hoc. It then has its own settings, jobs and login item.
 - Removing the settings domain leaves an empty file that macOS writes about two seconds after the
   app quits. That is why uninstall deletes the file from a small shell command after it has gone.
-- `defaults write com.firas.unpill apps` accepts an `arguments` array per app. No interface sets
-  it. It exists so a test app can be started in a given mode.
+- `open` hands its own environment to the app it opens. A test app that reopens itself from under
+  `screen` must drop `STY` first, or the new copy looks as if Unpill had started it.
+- `Bundle(path:)` keeps an app's Info.plist for as long as Unpill runs. Read it from disk
+  (`Launcher.bundleID(in:)`, `Launcher.executable(in:)`) so an updated or moved app is seen.

@@ -11,7 +11,7 @@ import AppKit
 /// `sh -c`, `time` and `script` hid the pill for screen capture too; `env` and a direct start don't,
 /// because then nothing stays running above the app.
 enum Launcher {
-    enum Failure: Error { case noExecutable, launchdRefused }
+    enum Failure: Error { case launchdRefused }
 
     private static let domain = "gui/\(getuid())"
 
@@ -33,6 +33,39 @@ enum Launcher {
         jobsFolder.appendingPathComponent(label(for: bundleID) + ".plist")
     }
 
+    /// The apps that have a job file, whether or not they are still on the list.
+    static func jobIDs() -> [String] {
+        let prefix = label(for: "")
+        let files = (try? FileManager.default.contentsOfDirectory(at: jobsFolder, includingPropertiesForKeys: nil)) ?? []
+        return files.filter { $0.pathExtension == "plist" }
+            .map { $0.deletingPathExtension().lastPathComponent }
+            .filter { $0.hasPrefix(prefix) }
+            .map { String($0.dropFirst(prefix.count)) }
+    }
+
+    // MARK: Reading an app
+
+    /// An app's Info.plist, read from disk each time. `Bundle` keeps its first answer for as long
+    /// as Unpill runs, which goes stale when the app is updated or replaced.
+    private static func info(in bundle: URL) -> NSDictionary? {
+        NSDictionary(contentsOf: bundle.appendingPathComponent("Contents/Info.plist"))
+    }
+
+    static func bundleID(in bundle: URL) -> String? {
+        info(in: bundle)?["CFBundleIdentifier"] as? String
+    }
+
+    /// The file to start, or nil if the bundle has none that can run.
+    static func executable(in bundle: URL) -> String? {
+        guard let info = info(in: bundle) else { return nil }
+        let name = info["CFBundleExecutable"] as? String ?? bundle.deletingPathExtension().lastPathComponent
+        guard !name.isEmpty, !name.contains("/") else { return nil }
+        let path = bundle.appendingPathComponent("Contents/MacOS").appendingPathComponent(name).path
+        return FileManager.default.isExecutableFile(atPath: path) ? path : nil
+    }
+
+    // MARK: Running copies
+
     static func running(_ bundleID: String) -> [NSRunningApplication] {
         NSRunningApplication.runningApplications(withBundleIdentifier: bundleID).filter { !$0.isTerminated }
     }
@@ -42,29 +75,31 @@ enum Launcher {
         var pid = app.processIdentifier
         for _ in 0..<4 {
             guard let parent = Procs.parent(of: pid), parent > 1 else { return false }
-            if Procs.arguments(of: parent).contains(session(for: bundleID)) { return true }
+            let arguments = Procs.arguments(of: parent)
+            if let flag = arguments.firstIndex(of: "-S"), arguments.indices.contains(flag + 1),
+               arguments[flag + 1] == session(for: bundleID) { return true }
             pid = parent
         }
         return false
     }
 
+    // MARK: Jobs
+
     /// Starts the app through a launchd job. Call it only while no copy of the app is running,
     /// because replacing a job that is still running would kill the app instead of quitting it.
-    static func start(_ app: ManagedApp, environment: [String: String] = [:]) async throws {
-        guard let executable = Bundle(path: app.path)?.executablePath else { throw Failure.noExecutable }
+    static func start(_ bundleID: String, executable: String, environment: [String: String] = [:]) async throws {
         var job: [String: Any] = [
-            "Label": label(for: app.bundleID),
-            "ProgramArguments": ["/usr/bin/screen", "-c", "/dev/null", "-D", "-m", "-S", session(for: app.bundleID), executable]
-                + app.arguments,
+            "Label": label(for: bundleID),
+            "ProgramArguments": ["/usr/bin/screen", "-c", "/dev/null", "-D", "-m", "-S", session(for: bundleID), executable],
             "RunAtLoad": true,
             "ProcessType": "Interactive",
         ]
         if !environment.isEmpty { job["EnvironmentVariables"] = environment }
-        let file = jobFile(for: app.bundleID)
+        let file = jobFile(for: bundleID)
         try FileManager.default.createDirectory(at: jobsFolder, withIntermediateDirectories: true)
         try PropertyListSerialization.data(fromPropertyList: job, format: .xml, options: 0).write(to: file, options: .atomic)
 
-        await launchctl("bootout", "\(domain)/\(label(for: app.bundleID))")
+        await launchctl("bootout", "\(domain)/\(label(for: bundleID))")
         // launchd can take a moment to let go of the old job, and refuses the new one until it has.
         for _ in 0..<12 {
             if await launchctl("bootstrap", domain, file.path) == 0 { return }
@@ -73,23 +108,19 @@ enum Launcher {
         throw Failure.launchdRefused
     }
 
-    /// Deletes the job's file. Unloading the job from launchd as well would kill a copy that is
-    /// still running under it, so pass `unload` only once that copy has quit.
-    static func forget(_ bundleID: String, unload: Bool) async {
-        if unload { await launchctl("bootout", "\(domain)/\(label(for: bundleID))") }
+    /// Unloads the app's job and deletes its file. Unloading kills whatever still runs under the
+    /// job, so call it only once the app has quit.
+    static func forget(_ bundleID: String) async {
+        await launchctl("bootout", "\(domain)/\(label(for: bundleID))")
         try? FileManager.default.removeItem(at: jobFile(for: bundleID))
     }
 
     /// Removes every job file. Jobs whose app is still running under them stay loaded until that
     /// app quits, because unloading one would kill its app. launchd drops them at logout.
     static func forgetEverything() async {
-        let files = (try? FileManager.default.contentsOfDirectory(at: jobsFolder, includingPropertiesForKeys: nil)) ?? []
-        for file in files where file.pathExtension == "plist" {
-            let jobLabel = file.deletingPathExtension().lastPathComponent
-            guard jobLabel.hasPrefix(label(for: "")) else { continue }
-            let bundleID = String(jobLabel.dropFirst(label(for: "").count))
+        for bundleID in jobIDs() {
             let stillRunning = running(bundleID).contains { startedByUnpill($0, bundleID: bundleID) }
-            if !stillRunning { await launchctl("bootout", "\(domain)/\(jobLabel)") }
+            if !stillRunning { await launchctl("bootout", "\(domain)/\(label(for: bundleID))") }
         }
         try? FileManager.default.removeItem(at: supportFolder)
     }

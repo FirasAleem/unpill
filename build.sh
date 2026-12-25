@@ -27,7 +27,7 @@ iconutil -c icns build/AppIcon.iconset -o "$app/Contents/Resources/AppIcon.icns"
 # identity carries its owner's Apple ID inside the signature.
 identity=-
 if [ "${1:-}" != release ]; then
-    found=$(security find-identity -v -p codesigning 2>/dev/null | awk -F'"' '/Apple Development/ { print $2; exit }')
+    found=$(security find-identity -v -p codesigning 2>/dev/null | awk '/Apple Development/ { print $2; exit }')
     identity=${found:--}
 fi
 codesign --force --sign "$identity" "$app"
@@ -41,8 +41,13 @@ fi
 if [ "${1:-}" = install ]; then
     osascript -e 'quit app id "com.firas.unpill"' 2>/dev/null || true
     # Opening the new copy while the old one is still quitting fails, so wait for it to go.
-    while pgrep -xq Unpill; do sleep 0.2; done
+    tries=50
+    while pgrep -f /Applications/Unpill.app/Contents/MacOS/Unpill >/dev/null; do
+        tries=$((tries - 1))
+        [ "$tries" -gt 0 ] || { echo "Unpill is still open. Quit it, then run this again." >&2; exit 1; }
+        sleep 0.2
+    done
     rm -rf /Applications/Unpill.app
-    cp -R "$app" /Applications/Unpill.app
+    ditto "$app" /Applications/Unpill.app
     open /Applications/Unpill.app
 fi

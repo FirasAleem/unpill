@@ -4,6 +4,8 @@ struct ContentView: View {
     @ObservedObject var model: Model
 
     var body: some View {
+        // A long list scrolls. A short one is shown whole, in a window that fits it.
+        let long = model.apps.count > 8
         Form {
             Section {
                 BeforeAndAfter()
@@ -39,9 +41,10 @@ struct ContentView: View {
             }
         }
         .formStyle(.grouped)
-        .scrollDisabled(true)
+        .scrollDisabled(!long)
         .frame(width: 480)
-        .fixedSize(horizontal: false, vertical: true)
+        .fixedSize(horizontal: false, vertical: !long)
+        .frame(height: long ? 640 : nil)
     }
 }
 
@@ -110,7 +113,7 @@ private struct AppRow: View {
                 if status == .restarting {
                     ProgressView().controlSize(.small)
                 } else if model.needsRestart(app) {
-                    Button("Restart") { model.restart(app) }
+                    Button(status == .gaveUp ? "Try Again" : "Restart") { model.restart(app) }
                         .help("Quit \(app.name) and open it again")
                 }
                 Menu {
@@ -133,14 +136,13 @@ private struct AppRow: View {
         }
         .toggleStyle(.switch)
         .controlSize(.mini)
-        .disabled(status == .missing)
     }
 
     private var detail: String {
         switch status {
-        case .missing: return "This app is no longer where it was"
+        case .missing: return "Can’t find this app any more"
         case .restarting: return "Restarting…"
-        case .failed: return "Couldn’t restart it without the pill"
+        case .gaveUp: return "Couldn’t open it without the pill"
         case .notOpen: return "Not open"
         case .pillHidden: return app.enabled ? "Pill hidden" : "Restart to show the pill again"
         case .pillShowing: return app.enabled ? "Restart to hide the pill" : "Pill showing"

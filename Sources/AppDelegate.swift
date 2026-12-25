@@ -1,4 +1,5 @@
 import AppKit
+import ServiceManagement
 import SwiftUI
 
 @MainActor
@@ -97,14 +98,15 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     }
 
     /// macOS marks the launch when it opens a login item. As a second sign, a launch in the first
-    /// five minutes of the login session counts too.
+    /// five minutes of the login session counts too, but only while Unpill is a login item:
+    /// otherwise it was opened by hand, and then it shows its window.
     private static func wasOpenedAtLogin() -> Bool {
         let event = NSAppleEventManager.shared().currentAppleEvent
         if event?.eventID == kAEOpenApplication,
            event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem {
             return true
         }
-        guard let login = Procs.consoleLoginDate() else { return false }
+        guard SMAppService.mainApp.status == .enabled, let login = Procs.consoleLoginDate() else { return false }
         return (0..<300).contains(Date().timeIntervalSince(login))
     }
 

@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 @MainActor
 final class Model: ObservableObject {
-    enum Status { case missing, notOpen, pillHidden, pillShowing, restarting, failed }
+    enum Status { case missing, notOpen, pillHidden, pillShowing, restarting, gaveUp }
 
     @Published private(set) var apps: [ManagedApp] = []
     @Published private(set) var status: [String: Status] = [:]
@@ -18,8 +18,11 @@ final class Model: ObservableObject {
     private let defaults = UserDefaults.standard
     private let startedAtLogin: Bool
     private let started = Date()
+    /// Apps that are being quit and started again right now.
     private var restarting: Set<String> = []
-    private var failed: Set<String> = []
+    /// Apps Unpill no longer restarts by itself. One leaves this set when it runs with its pill
+    /// hidden, or when the user asks again.
+    private var gaveUp: Set<String> = []
     private var takeovers: [String: [Date]] = [:]
     private var watcher: NSKeyValueObservation?
 
@@ -41,8 +44,16 @@ final class Model: ObservableObject {
             Task { @MainActor in self?.runningAppsChanged(opened: opened) }
         }
         refresh()
+        sweepJobs()
         if startedAtLogin {
-            for app in apps where app.enabled && status[app.bundleID] == .pillShowing { takeOver(app) }
+            // Only copies that opened in the last two minutes. Anything that has been open for
+            // longer is in use, and waits for its Restart button.
+            for app in apps where app.enabled {
+                let justOpened = strays(of: app.bundleID).contains { copy in
+                    copy.launchDate.map { Date().timeIntervalSince($0) < 120 } ?? false
+                }
+                if justOpened { takeOver(app) }
+            }
         }
     }
 
@@ -59,41 +70,44 @@ final class Model: ObservableObject {
     }
 
     func add(_ url: URL) {
-        guard let id = Bundle(url: url)?.bundleIdentifier, id != Bundle.main.bundleIdentifier,
-              !apps.contains(where: { $0.bundleID == id }) else { return }
+        guard let id = Launcher.bundleID(in: url), ManagedApp.isUsable(bundleID: id),
+              id != Bundle.main.bundleIdentifier, !apps.contains(where: { $0.bundleID == id }) else { return }
         apps.append(ManagedApp(bundleID: id, path: url.path, enabled: true))
         save()
     }
 
     func remove(_ app: ManagedApp) {
         apps.removeAll { $0.bundleID == app.bundleID }
-        failed.remove(app.bundleID)
+        gaveUp.remove(app.bundleID)
+        takeovers[app.bundleID] = nil
         save()
-        let stillUnderUnpill = status[app.bundleID] == .pillHidden
-        Task { await Launcher.forget(app.bundleID, unload: !stillUnderUnpill) }
+        sweepJobs()
     }
 
     func setEnabled(_ enabled: Bool, for app: ManagedApp) {
         guard let index = apps.firstIndex(where: { $0.bundleID == app.bundleID }) else { return }
         apps[index].enabled = enabled
-        failed.remove(app.bundleID)
+        gaveUp.remove(app.bundleID)
         save()
+        sweepJobs()
     }
 
     /// True when the running copy doesn't match the switch, so only a restart can apply it.
     func needsRestart(_ app: ManagedApp) -> Bool {
         switch status[app.bundleID] {
-        case .pillShowing, .failed: return app.enabled && !Launcher.running(app.bundleID).isEmpty
+        case .pillShowing, .gaveUp: return app.enabled
         case .pillHidden: return !app.enabled
         default: return false
         }
     }
 
     func restart(_ app: ManagedApp) {
-        Task { await replace(app, hidePill: app.enabled, quietly: true) }
+        guard restarting.insert(app.bundleID).inserted else { return }
+        Task { await replace(app, hidePill: app.enabled, quietly: true, takeover: false) }
     }
 
     func refresh() {
+        findMovedApps()
         var next: [String: Status] = [:]
         for app in apps {
             let id = app.bundleID
@@ -101,16 +115,39 @@ final class Model: ObservableObject {
             if restarting.contains(id) {
                 next[id] = .restarting
             } else if copies.contains(where: { Launcher.startedByUnpill($0, bundleID: id) }) {
+                gaveUp.remove(id)
                 next[id] = .pillHidden
-            } else if failed.contains(id) {
-                next[id] = .failed
             } else if !copies.isEmpty {
-                next[id] = .pillShowing
+                next[id] = gaveUp.contains(id) ? .gaveUp : .pillShowing
+            } else if !app.exists {
+                next[id] = .missing
             } else {
-                next[id] = app.exists ? .notOpen : .missing
+                next[id] = gaveUp.contains(id) ? .gaveUp : .notOpen
             }
         }
         status = next
+        opensAtLogin = SMAppService.mainApp.status == .enabled
+    }
+
+    /// An app that is no longer where the list has it is looked for again: first where a running
+    /// copy is, then wherever macOS knows that app to be.
+    private func findMovedApps() {
+        var found = false
+        for index in apps.indices where !apps[index].exists {
+            let id = apps[index].bundleID
+            let place = Launcher.running(id).compactMap(\.bundleURL).first ?? knownPlace(of: id)
+            guard let place, Launcher.bundleID(in: place) == id else { continue }
+            apps[index].path = place.path
+            found = true
+        }
+        if found { defaults.set(apps.map(\.propertyList), forKey: "apps") }
+    }
+
+    /// Where macOS knows the app to be. A copy in the Trash doesn't count.
+    private func knownPlace(of id: String) -> URL? {
+        guard let place = NSWorkspace.shared.urlForApplication(withBundleIdentifier: id),
+              !place.path.contains("/.Trash") else { return nil }
+        return place
     }
 
     // MARK: Open at login
@@ -118,19 +155,28 @@ final class Model: ObservableObject {
     func setOpensAtLogin(_ on: Bool) {
         do {
             if on { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
-            loginProblem = nil
-        } catch {
-            loginProblem = "macOS didn’t accept the change. Check Login Items in System Settings."
-        }
+        } catch {}
         opensAtLogin = SMAppService.mainApp.status == .enabled
+        // macOS can accept the request and still keep the item off until it is allowed in Settings.
+        loginProblem = opensAtLogin == on ? nil : "macOS didn’t accept the change. Check Login Items in System Settings."
     }
 
     // MARK: Starting and restarting apps
 
+    private func hidden(of id: String) -> [NSRunningApplication] {
+        Launcher.running(id).filter { Launcher.startedByUnpill($0, bundleID: id) }
+    }
+
+    /// Copies that were opened the usual way, so their pill shows.
+    private func strays(of id: String) -> [NSRunningApplication] {
+        Launcher.running(id).filter { !Launcher.startedByUnpill($0, bundleID: id) }
+    }
+
     private func runningAppsChanged(opened: [NSRunningApplication]) {
         refresh()
+        sweepJobs()
         for app in opened {
-            guard let id = app.bundleIdentifier, !restarting.contains(id),
+            guard let id = app.bundleIdentifier, !restarting.contains(id), !gaveUp.contains(id),
                   let managed = apps.first(where: { $0.bundleID == id }), managed.enabled,
                   !app.isTerminated, !Launcher.startedByUnpill(app, bundleID: id) else { continue }
             takeOver(managed)
@@ -140,47 +186,76 @@ final class Model: ObservableObject {
     /// An app on the list was opened the usual way, which brings its pill back. It has only just
     /// started, so quit it and start it again through Unpill.
     private func takeOver(_ app: ManagedApp) {
-        let recent = (takeovers[app.bundleID] ?? []).filter { Date().timeIntervalSince($0) < 60 }
+        let id = app.bundleID
+        guard !restarting.contains(id) else { return }
+        let recent = (takeovers[id] ?? []).filter { Date().timeIntervalSince($0) < 60 }
         // An app that keeps coming back the usual way would otherwise be restarted forever.
         guard recent.count < 2 else {
-            failed.insert(app.bundleID)
+            gaveUp.insert(id)
             refresh()
             return
         }
-        takeovers[app.bundleID] = recent + [Date()]
-        Task { await replace(app, hidePill: true, quietly: isLoginRush) }
+        takeovers[id] = recent + [Date()]
+        restarting.insert(id)
+        Task { await replace(app, hidePill: true, quietly: isLoginRush, takeover: true) }
     }
 
-    private func replace(_ app: ManagedApp, hidePill: Bool, quietly: Bool) async {
+    /// Quits the app and opens it again, with its pill hidden or the usual way. The caller has
+    /// already put the app in `restarting`.
+    private func replace(_ app: ManagedApp, hidePill: Bool, quietly: Bool, takeover: Bool) async {
         let id = app.bundleID
-        guard !restarting.contains(id) else { return }
-        restarting.insert(id)
-        failed.remove(id)
         refresh()
         defer {
             restarting.remove(id)
             refresh()
+            sweepJobs()
         }
 
-        // A polite quit: the app may still ask about unsaved work, and then it stays as it is.
         let copies = Launcher.running(id)
+        let opened = strays(of: id)
+        if takeover {
+            // Nothing to do if the copy that opened has gone again. And a copy that is already
+            // hidden is never quit over a second copy opening beside it.
+            guard !opened.isEmpty, opened.count == copies.count else { return }
+        }
+
+        // Before anything is quit, be sure there is something to start afterwards: the copy that
+        // is open, else the app where the list has it, else wherever macOS knows it to be.
+        let places = [copies.first?.bundleURL, app.exists ? app.url : nil, knownPlace(of: id)].compactMap { $0 }
+        let place = places.first { Launcher.bundleID(in: $0) == id && Launcher.executable(in: $0) != nil }
+        guard let place, let executable = Launcher.executable(in: place) else {
+            if hidePill { gaveUp.insert(id) }
+            return
+        }
+
+        // A polite quit, sent once the app can hear it: the app may still ask about unsaved work,
+        // and then it stays as it is.
+        _ = await wait(seconds: 3) { copies.allSatisfy { $0.isFinishedLaunching || $0.isTerminated } }
         copies.forEach { $0.terminate() }
         guard await wait(seconds: 8, until: { copies.allSatisfy(\.isTerminated) }) else { return }
 
-        if hidePill {
+        // The app may have been switched off or taken off the list while it was quitting.
+        let stillWanted = apps.first { $0.bundleID == id }?.enabled ?? false
+        if hidePill && stillWanted {
             let environment = quietly ? Self.quietEnvironment[id] ?? [:] : [:]
-            var up = (try? await Launcher.start(app, environment: environment)) != nil
-            if up {
-                up = await wait(seconds: 10) {
-                    Launcher.running(id).contains { Launcher.startedByUnpill($0, bundleID: id) }
-                }
-            }
-            if !up { failed.insert(id) }
+            var up = (try? await Launcher.start(id, executable: executable, environment: environment)) != nil
+            if up { up = await wait(seconds: 10) { !self.hidden(of: id).isEmpty } }
+            if !up { gaveUp.insert(id) }
         } else {
-            await Launcher.forget(id, unload: true)
+            await Launcher.forget(id)
             let configuration = NSWorkspace.OpenConfiguration()
             configuration.activates = false
-            _ = try? await NSWorkspace.shared.openApplication(at: app.url, configuration: configuration)
+            _ = try? await NSWorkspace.shared.openApplication(at: place, configuration: configuration)
+        }
+    }
+
+    /// Unloads and deletes the jobs nobody needs any more: those of apps that are switched off or
+    /// no longer on the list. A job whose app is still running under it is left until that app
+    /// quits, because unloading it would kill the app.
+    private func sweepJobs() {
+        let wanted = Set(apps.filter(\.enabled).map(\.bundleID))
+        for id in Launcher.jobIDs() where !wanted.contains(id) && !restarting.contains(id) && hidden(of: id).isEmpty {
+            Task { await Launcher.forget(id) }
         }
     }
 
@@ -219,14 +294,15 @@ final class Model: ObservableObject {
             defaults.removePersistentDomain(forName: id)
             let library = FileManager.default.urls(for: .libraryDirectory, in: .userDomainMask)[0]
             // Removing the domain only empties the settings file, and macOS writes the empty file
-            // out once more about two seconds after Unpill quits. So the file is deleted after that.
+            // out once more about two seconds after Unpill quits. The window's saved state can come
+            // back the same way. So both are deleted after Unpill has gone.
             let sweep = Process()
             sweep.executableURL = URL(fileURLWithPath: "/bin/sh")
-            sweep.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; sleep 5; rm -f \"$2\"; sleep 5; rm -f \"$2\"", "sh",
+            sweep.arguments = ["-c", "while kill -0 \"$1\" 2>/dev/null; do sleep 0.2; done; for n in 1 2; do sleep 5; rm -f \"$2\"; rm -rf \"$3\"; done", "sh",
                                String(ProcessInfo.processInfo.processIdentifier),
-                               library.appendingPathComponent("Preferences/\(id).plist").path]
+                               library.appendingPathComponent("Preferences/\(id).plist").path,
+                               library.appendingPathComponent("Saved Application State/\(id).savedState").path]
             try? sweep.run()
-            try? FileManager.default.removeItem(at: library.appendingPathComponent("Saved Application State/\(id).savedState"))
         }
         apps = []
         status = [:]
