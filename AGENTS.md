@@ -5,6 +5,10 @@
 - `./build.sh` builds `build/Unpill.app` with `swiftc` (no Xcode project).
 - `./build.sh install` also replaces `/Applications/Unpill.app` and opens it.
 - `./build.sh release` signs ad hoc and writes `build/Unpill-<version>.zip` for a download.
+- `./scripts/test.sh` runs the unit tests in `Tests/main.swift` (a few seconds). Decisions live
+  in `Sources/Rules.swift` as functions of their arguments so they can be tested: put a new
+  decision there, with a test, and keep `Model.swift` to carrying them out. The script lists the
+  source files it compiles.
 - `./scripts/e2e.sh` runs the end to end checks (about three minutes). It uses a throwaway copy
   of Unpill under its own identifier and a test app with no microphone, camera or screen use, so
   an installed Unpill is not touched. Run it after any change to `Model.swift` or `Launcher.swift`.

@@ -22,6 +22,7 @@ Fixes from an audit of the code. No new features.
 - The hidden `arguments` setting is gone.
 - `./build.sh install` no longer waits forever if Unpill will not quit.
 - `./scripts/e2e.sh` checks the restart rules end to end.
+- `./scripts/test.sh` runs unit tests for the rules, which now live in `Sources/Rules.swift`.
 
 ## 1.1 (25 December 2026)
 

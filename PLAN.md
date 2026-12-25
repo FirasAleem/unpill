@@ -88,6 +88,9 @@ An audit of the code, with a second reader, found these and they are fixed:
 - A long list made the window taller than the screen.
 
 `./scripts/e2e.sh` covers the restart rules: eleven checks, all pass on 1.2 and six fail on 1.1.
+`./scripts/test.sh` checks the rules themselves (`Sources/Rules.swift`), the saved list, the job
+Unpill writes and how an app is read from disk. Each of ten rules was broken on purpose once, and
+the tests failed every time.
 Remove from List, a missing app's row, a long list and Uninstall were checked by hand in a
 throwaway copy's window.
 

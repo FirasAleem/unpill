@@ -35,12 +35,16 @@ enum Launcher {
 
     /// The apps that have a job file, whether or not they are still on the list.
     static func jobIDs() -> [String] {
-        let prefix = label(for: "")
         let files = (try? FileManager.default.contentsOfDirectory(at: jobsFolder, includingPropertiesForKeys: nil)) ?? []
-        return files.filter { $0.pathExtension == "plist" }
-            .map { $0.deletingPathExtension().lastPathComponent }
-            .filter { $0.hasPrefix(prefix) }
-            .map { String($0.dropFirst(prefix.count)) }
+        return files.compactMap { bundleID(ofJobFile: $0.lastPathComponent) }
+    }
+
+    /// The app a job file belongs to, or nil if the file isn't one of ours.
+    static func bundleID(ofJobFile name: String) -> String? {
+        let prefix = label(for: "")
+        guard name.hasPrefix(prefix), name.hasSuffix(".plist") else { return nil }
+        let id = String(name.dropFirst(prefix.count).dropLast(".plist".count))
+        return ManagedApp.isUsable(bundleID: id) ? id : nil
     }
 
     // MARK: Reading an app
@@ -75,19 +79,24 @@ enum Launcher {
         var pid = app.processIdentifier
         for _ in 0..<4 {
             guard let parent = Procs.parent(of: pid), parent > 1 else { return false }
-            let arguments = Procs.arguments(of: parent)
-            if let flag = arguments.firstIndex(of: "-S"), arguments.indices.contains(flag + 1),
-               arguments[flag + 1] == session(for: bundleID) { return true }
+            if isOurSession(Procs.arguments(of: parent), bundleID: bundleID) { return true }
             pid = parent
         }
         return false
     }
 
+    /// True for the command line of the screen session Unpill starts this app under. The session
+    /// name has to be the whole value of `-S`: one app's identifier can begin with another's.
+    static func isOurSession(_ arguments: [String], bundleID: String) -> Bool {
+        guard let flag = arguments.firstIndex(of: "-S"), arguments.indices.contains(flag + 1) else { return false }
+        return arguments[flag + 1] == session(for: bundleID)
+    }
+
     // MARK: Jobs
 
-    /// Starts the app through a launchd job. Call it only while no copy of the app is running,
-    /// because replacing a job that is still running would kill the app instead of quitting it.
-    static func start(_ bundleID: String, executable: String, environment: [String: String] = [:]) async throws {
+    /// The launchd job that runs the app under `screen`. `-D -m` keeps screen in the foreground
+    /// with no terminal attached, so launchd sees the job as running for as long as the app does.
+    static func job(for bundleID: String, executable: String, environment: [String: String] = [:]) -> [String: Any] {
         var job: [String: Any] = [
             "Label": label(for: bundleID),
             "ProgramArguments": ["/usr/bin/screen", "-c", "/dev/null", "-D", "-m", "-S", session(for: bundleID), executable],
@@ -95,9 +104,16 @@ enum Launcher {
             "ProcessType": "Interactive",
         ]
         if !environment.isEmpty { job["EnvironmentVariables"] = environment }
+        return job
+    }
+
+    /// Starts the app through a launchd job. Call it only while no copy of the app is running,
+    /// because replacing a job that is still running would kill the app instead of quitting it.
+    static func start(_ bundleID: String, executable: String, environment: [String: String] = [:]) async throws {
         let file = jobFile(for: bundleID)
         try FileManager.default.createDirectory(at: jobsFolder, withIntermediateDirectories: true)
-        try PropertyListSerialization.data(fromPropertyList: job, format: .xml, options: 0).write(to: file, options: .atomic)
+        try PropertyListSerialization.data(fromPropertyList: job(for: bundleID, executable: executable, environment: environment),
+                                           format: .xml, options: 0).write(to: file, options: .atomic)
 
         await launchctl("bootout", "\(domain)/\(label(for: bundleID))")
         // launchd can take a moment to let go of the old job, and refuses the new one until it has.

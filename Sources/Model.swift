@@ -4,7 +4,7 @@ import UniformTypeIdentifiers
 
 @MainActor
 final class Model: ObservableObject {
-    enum Status { case missing, notOpen, pillHidden, pillShowing, restarting, gaveUp }
+    typealias Status = AppStatus
 
     @Published private(set) var apps: [ManagedApp] = []
     @Published private(set) var status: [String: Status] = [:]
@@ -49,9 +49,7 @@ final class Model: ObservableObject {
             // Only copies that opened in the last two minutes. Anything that has been open for
             // longer is in use, and waits for its Restart button.
             for app in apps where app.enabled {
-                let justOpened = strays(of: app.bundleID).contains { copy in
-                    copy.launchDate.map { Date().timeIntervalSince($0) < 120 } ?? false
-                }
+                let justOpened = strays(of: app.bundleID).contains { Rules.openedJustNow($0.launchDate, now: Date()) }
                 if justOpened { takeOver(app) }
             }
         }
@@ -94,11 +92,7 @@ final class Model: ObservableObject {
 
     /// True when the running copy doesn't match the switch, so only a restart can apply it.
     func needsRestart(_ app: ManagedApp) -> Bool {
-        switch status[app.bundleID] {
-        case .pillShowing, .gaveUp: return app.enabled
-        case .pillHidden: return !app.enabled
-        default: return false
-        }
+        Rules.needsRestart(status[app.bundleID], enabled: app.enabled)
     }
 
     func restart(_ app: ManagedApp) {
@@ -112,18 +106,11 @@ final class Model: ObservableObject {
         for app in apps {
             let id = app.bundleID
             let copies = Launcher.running(id)
-            if restarting.contains(id) {
-                next[id] = .restarting
-            } else if copies.contains(where: { Launcher.startedByUnpill($0, bundleID: id) }) {
-                gaveUp.remove(id)
-                next[id] = .pillHidden
-            } else if !copies.isEmpty {
-                next[id] = gaveUp.contains(id) ? .gaveUp : .pillShowing
-            } else if !app.exists {
-                next[id] = .missing
-            } else {
-                next[id] = gaveUp.contains(id) ? .gaveUp : .notOpen
-            }
+            let runsHidden = copies.contains { Launcher.startedByUnpill($0, bundleID: id) }
+            // Running with its pill hidden is what was wanted, so the app is no longer given up on.
+            if runsHidden && !restarting.contains(id) { gaveUp.remove(id) }
+            next[id] = Rules.status(restarting: restarting.contains(id), runsHidden: runsHidden,
+                                    runs: !copies.isEmpty, exists: app.exists, gaveUp: gaveUp.contains(id))
         }
         status = next
         opensAtLogin = SMAppService.mainApp.status == .enabled
@@ -188,14 +175,15 @@ final class Model: ObservableObject {
     private func takeOver(_ app: ManagedApp) {
         let id = app.bundleID
         guard !restarting.contains(id) else { return }
-        let recent = (takeovers[id] ?? []).filter { Date().timeIntervalSince($0) < 60 }
+        let now = Date()
+        let (allowed, recent) = Rules.takeover(after: takeovers[id] ?? [], now: now)
         // An app that keeps coming back the usual way would otherwise be restarted forever.
-        guard recent.count < 2 else {
+        guard allowed else {
             gaveUp.insert(id)
             refresh()
             return
         }
-        takeovers[id] = recent + [Date()]
+        takeovers[id] = recent + [now]
         restarting.insert(id)
         Task { await replace(app, hidePill: true, quietly: isLoginRush, takeover: true) }
     }
@@ -216,7 +204,7 @@ final class Model: ObservableObject {
         if takeover {
             // Nothing to do if the copy that opened has gone again. And a copy that is already
             // hidden is never quit over a second copy opening beside it.
-            guard !opened.isEmpty, opened.count == copies.count else { return }
+            guard Rules.takeoverGoesAhead(copies: copies.count, openedTheUsualWay: opened.count) else { return }
         }
 
         // Before anything is quit, be sure there is something to start afterwards: the copy that
@@ -253,10 +241,11 @@ final class Model: ObservableObject {
     /// no longer on the list. A job whose app is still running under it is left until that app
     /// quits, because unloading it would kill the app.
     private func sweepJobs() {
-        let wanted = Set(apps.filter(\.enabled).map(\.bundleID))
-        for id in Launcher.jobIDs() where !wanted.contains(id) && !restarting.contains(id) && hidden(of: id).isEmpty {
-            Task { await Launcher.forget(id) }
+        let enabled = Set(apps.filter(\.enabled).map(\.bundleID))
+        let unused = Rules.jobsToForget(jobs: Launcher.jobIDs(), enabled: enabled, restarting: restarting) {
+            !self.hidden(of: $0).isEmpty
         }
+        for id in unused { Task { await Launcher.forget(id) } }
     }
 
     private func wait(seconds: Double, until done: () -> Bool) async -> Bool {

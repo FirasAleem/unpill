@@ -119,7 +119,10 @@ All on macOS 27.3 (26C62) on an Apple silicon MacBook Pro, with System Integrity
   with no pill.
 - Install from nothing, uninstall while a hidden app was open and while none was, and the block
   macOS shows for a downloaded copy.
-- The restart rules, with `./scripts/e2e.sh`. It runs a throwaway copy of Unpill and a test app
+- The rules Unpill follows, with `./scripts/test.sh`: when it may restart an app, when it gives
+  up, which jobs it may unload, what it accepts on its list and what it will start. It takes a
+  few seconds, needs no Xcode and starts no apps.
+- The same rules against real processes, with `./scripts/e2e.sh`. It runs a throwaway copy of Unpill and a test app
   that uses no microphone, camera or screen, and checks that an app opened the usual way is
   restarted, a second copy and a moved app are handled, a helper the app starts outlives it, an
   app that keeps coming back is given up on, and switching off or removing an app leaves it

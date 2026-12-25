@@ -102,12 +102,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     /// otherwise it was opened by hand, and then it shows its window.
     private static func wasOpenedAtLogin() -> Bool {
         let event = NSAppleEventManager.shared().currentAppleEvent
-        if event?.eventID == kAEOpenApplication,
-           event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem {
-            return true
-        }
-        guard SMAppService.mainApp.status == .enabled, let login = Procs.consoleLoginDate() else { return false }
-        return (0..<300).contains(Date().timeIntervalSince(login))
+        let marked = event?.eventID == kAEOpenApplication
+            && event?.paramDescriptor(forKeyword: keyAEPropData)?.enumCodeValue == keyAELaunchedAsLogInItem
+        return Rules.countsAsLoginLaunch(markedByMacOS: marked,
+                                         isLoginItem: SMAppService.mainApp.status == .enabled,
+                                         sinceLogin: Procs.consoleLoginDate().map { Date().timeIntervalSince($0) })
     }
 
     private func makeMenu() -> NSMenu {
