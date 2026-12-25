@@ -14,9 +14,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
             NSApp.setActivationPolicy(.regular)
             NSApp.activate(ignoringOtherApps: true)
             let alert = NSAlert()
-            alert.messageText = "Move Unpill to the Applications folder first"
-            alert.informativeText = "macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there."
-            alert.addButton(withTitle: "Quit")
+            alert.messageText = Strings.moveFirst.text
+            alert.informativeText = Strings.moveFirstDetail.text
+            alert.addButton(withTitle: Strings.quit.text)
             alert.runModal()
             NSApp.terminate(nil)
             return
@@ -24,8 +24,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let atLogin = Self.wasOpenedAtLogin()
         NSApp.mainMenu = makeMenu()
         model = Model(startedAtLogin: atLogin)
-        // At login Unpill has nothing to show. Opened by hand, it shows its window.
-        if !atLogin { showWindow() }
+        // At login Unpill has nothing to show. Opened by hand, it shows its window. The end to end
+        // checks pass `-startHidden YES`, so their copy never takes the screen from whoever is
+        // using the Mac.
+        if !atLogin && !UserDefaults.standard.bool(forKey: "startHidden") { showWindow() }
     }
 
     func applicationShouldHandleReopen(_ sender: NSApplication, hasVisibleWindows: Bool) -> Bool {
@@ -53,12 +55,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         showWindow()
         let alert = NSAlert()
         alert.alertStyle = .warning
-        alert.messageText = "Uninstall Unpill?"
-        alert.informativeText = "This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill."
-        let confirm = alert.addButton(withTitle: "Uninstall")
+        alert.messageText = Strings.uninstallQuestion.text
+        alert.informativeText = Strings.uninstallDetail.text
+        let confirm = alert.addButton(withTitle: Strings.uninstall.text)
         confirm.hasDestructiveAction = true
         confirm.keyEquivalent = ""
-        alert.addButton(withTitle: "Cancel").keyEquivalent = "\r"
+        alert.addButton(withTitle: Strings.cancel.text).keyEquivalent = "\r"
         guard alert.runModal() == .alertFirstButtonReturn else { return }
 
         // Without its autosave name the window no longer writes its position into the settings
@@ -113,27 +115,27 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let main = NSMenu()
 
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: "About Unpill", action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: Strings.aboutUnpill.text, action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Uninstall Unpill…", action: #selector(uninstall(_:)), keyEquivalent: "").target = self
+        appMenu.addItem(withTitle: Strings.uninstallUnpill.text, action: #selector(uninstall(_:)), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Hide Unpill", action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
-        let others = appMenu.addItem(withTitle: "Hide Others", action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
+        appMenu.addItem(withTitle: Strings.hideUnpill.text, action: #selector(NSApplication.hide(_:)), keyEquivalent: "h")
+        let others = appMenu.addItem(withTitle: Strings.hideOthers.text, action: #selector(NSApplication.hideOtherApplications(_:)), keyEquivalent: "h")
         others.keyEquivalentModifierMask = [.command, .option]
-        appMenu.addItem(withTitle: "Show All", action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: Strings.showAll.text, action: #selector(NSApplication.unhideAllApplications(_:)), keyEquivalent: "")
         appMenu.addItem(.separator())
-        appMenu.addItem(withTitle: "Quit Unpill", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        appMenu.addItem(withTitle: Strings.quitUnpill.text, action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         main.addItem(submenu: appMenu, title: "Unpill")
 
-        let file = NSMenu(title: "File")
-        file.addItem(withTitle: "Add App…", action: #selector(addApp(_:)), keyEquivalent: "n").target = self
+        let file = NSMenu(title: Strings.file.text)
+        file.addItem(withTitle: Strings.addApp.text, action: #selector(addApp(_:)), keyEquivalent: "n").target = self
         file.addItem(.separator())
-        file.addItem(withTitle: "Close Window", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
-        main.addItem(submenu: file, title: "File")
+        file.addItem(withTitle: Strings.closeWindow.text, action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        main.addItem(submenu: file, title: Strings.file.text)
 
-        let windowMenu = NSMenu(title: "Window")
-        windowMenu.addItem(withTitle: "Minimize", action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
-        main.addItem(submenu: windowMenu, title: "Window")
+        let windowMenu = NSMenu(title: Strings.window.text)
+        windowMenu.addItem(withTitle: Strings.minimize.text, action: #selector(NSWindow.performMiniaturize(_:)), keyEquivalent: "m")
+        main.addItem(submenu: windowMenu, title: Strings.window.text)
         NSApp.windowsMenu = windowMenu
         return main
     }

@@ -51,6 +51,10 @@ No permissions are needed and no system setting is changed. SIP stays on.
 - A release is signed ad hoc and is not notarized. A personal Apple Development identity must
   never sign a release, because the signature carries its owner's Apple ID.
 - Unpill has no Dock icon while its window is closed. Opening the app again shows the window.
+- Translations are plain `.strings` files, one folder per language under `Localization`, and not
+  a String Catalog. A catalog has to be compiled by a tool that only comes with the full Xcode,
+  and Unpill has to build with the Command Line Tools alone. English text is the key, kept in
+  `Sources/Strings.swift`.
 
 ## Checked on macOS 27.3 (24 December 2026)
 
@@ -93,6 +97,14 @@ Unpill writes and how an app is read from disk. Each of ten rules was broken on 
 the tests failed every time.
 Remove from List, a missing app's row, a long list and Uninstall were checked by hand in a
 throwaway copy's window.
+
+## Checked for 1.3 (25 December 2026, not released)
+
+A throwaway copy with a test Spanish folder, opened with `-AppleLanguages "(es)"`: the window, the
+menus and the About panel showed the Spanish lines, and a line with no translation stayed English.
+Opened in English, and in French with no French folder, everything was English. The More button
+read "Más para Calculadora" and "More for Calculator", and still shows only its icon. No real
+translation ships yet.
 
 ## Not checked yet
 

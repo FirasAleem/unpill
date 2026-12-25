@@ -13,7 +13,7 @@ struct ContentView: View {
 
             Section {
                 if model.apps.isEmpty {
-                    Text("No apps yet. Add one to hide its pill.")
+                    Text(Strings.noApps.text)
                         .foregroundStyle(.secondary)
                 }
                 ForEach(model.apps) { app in
@@ -21,23 +21,23 @@ struct ContentView: View {
                 }
                 HStack {
                     Spacer()
-                    Button("Add App…") { model.chooseApp() }
+                    Button(Strings.addApp.text) { model.chooseApp() }
                 }
             } header: {
-                Text("Hide the Pill For")
+                Text(Strings.listHeader.text)
             } footer: {
-                Text("While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app.")
+                Text(Strings.listFooter.text)
             }
 
             Section {
-                Toggle("Open at Login", isOn: Binding(get: { model.opensAtLogin }, set: { model.setOpensAtLogin($0) }))
+                Toggle(Strings.openAtLogin.text, isOn: Binding(get: { model.opensAtLogin }, set: { model.setOpensAtLogin($0) }))
                     .controlSize(.mini)
                     .toggleStyle(.switch)
                 if let problem = model.loginProblem {
                     Text(problem).font(.callout).foregroundStyle(.secondary)
                 }
             } footer: {
-                Text("Unpill keeps working after you close this window. An app on the list that opens the usual way is restarted once, right as it opens, so its pill stays hidden.")
+                Text(Strings.loginFooter.text)
             }
         }
         .formStyle(.grouped)
@@ -86,7 +86,7 @@ private struct BeforeAndAfter: View {
         .frame(maxWidth: .infinity)
         .padding(.vertical, 6)
         .accessibilityElement()
-        .accessibilityLabel("Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left.")
+        .accessibilityLabel(Strings.picture.text)
     }
 }
 
@@ -113,20 +113,20 @@ private struct AppRow: View {
                 if status == .restarting {
                     ProgressView().controlSize(.small)
                 } else if model.needsRestart(app) {
-                    Button(status == .gaveUp ? "Try Again" : "Restart") { model.restart(app) }
-                        .help("Quit \(app.name) and open it again")
+                    Button((status == .gaveUp ? Strings.tryAgain : .restart).text) { model.restart(app) }
+                        .help(Strings.restartHelp.text(app.name))
                 }
                 Menu {
-                    Button("Show in Finder") { NSWorkspace.shared.activateFileViewerSelecting([app.url]) }
+                    Button(Strings.showInFinder.text) { NSWorkspace.shared.activateFileViewerSelecting([app.url]) }
                     Divider()
-                    Button("Remove from List", role: .destructive) { model.remove(app) }
+                    Button(Strings.removeFromList.text, role: .destructive) { model.remove(app) }
                 } label: {
-                    Image(systemName: "ellipsis.circle")
+                    // The title is what assistive tools read: a label set on the menu is not passed on.
+                    Label(Strings.moreFor.text(app.name), systemImage: "ellipsis.circle").labelStyle(.iconOnly)
                 }
                 .menuStyle(.borderlessButton)
                 .menuIndicator(.hidden)
                 .fixedSize()
-                .accessibilityLabel("More for \(app.name)")
             }
             .padding(.vertical, 2)
             // Only the switch is mini. And a form lines the switch up with the label's first line
@@ -139,13 +139,15 @@ private struct AppRow: View {
     }
 
     private var detail: String {
+        let text: Strings
         switch status {
-        case .missing: return "Can’t find this app any more"
-        case .restarting: return "Restarting…"
-        case .gaveUp: return "Couldn’t open it without the pill"
-        case .notOpen: return "Not open"
-        case .pillHidden: return app.enabled ? "Pill hidden" : "Restart to show the pill again"
-        case .pillShowing: return app.enabled ? "Restart to hide the pill" : "Pill showing"
+        case .missing: text = .missing
+        case .restarting: text = .restarting
+        case .gaveUp: text = .gaveUp
+        case .notOpen: text = .notOpen
+        case .pillHidden: text = app.enabled ? .pillHidden : .restartToShow
+        case .pillShowing: text = app.enabled ? .restartToHide : .pillShowing
         }
+        return text.text
     }
 }

@@ -111,12 +111,16 @@ itself in its Info.plist (`LSEnvironment`) are not set.
 
 ## What has been tested
 
-All on macOS 27.3 (26C62) on an Apple silicon MacBook Pro, with System Integrity Protection on.
+On macOS 27.3 (26C62) on an Apple silicon MacBook Pro, with System Integrity Protection on,
+unless a line says otherwise.
 
 - Microphone: FluidVoice 1.6.15. Dictation shows the orange dot and no pill, also after a restart
   of the Mac with both apps opening at login.
 - Camera and screen capture: a small test app that does nothing else. Each is filed as System
   with no pill.
+- Reported by a user ([issue 1](https://github.com/FirasAleem/unpill/issues/1)): DockView 2,
+  which records the screen for its Dock previews, on a Mac mini M4 with macOS 27.3.1 (26C91).
+  Only the purple dot shows and the previews keep working.
 - Install from nothing, uninstall while a hidden app was open and while none was, and the block
   macOS shows for a downloaded copy.
 - The rules Unpill follows, with `./scripts/test.sh`: when it may restart an app, when it gives
@@ -139,6 +143,11 @@ settings and the support folder, and moves Unpill to the Trash.
 Apps that are open with their pill hidden stay that way until you quit them. After that they open
 the usual way, with the pill. The launchd job of such an app stays loaded, doing nothing, until
 you log out.
+
+## Translating
+
+Unpill is in English only so far, and a translation is welcome. It is one folder with two small
+text files, and needs no Xcode. The steps are in [Localization/README.md](Localization/README.md).
 
 ## Credits
 

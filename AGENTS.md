@@ -9,6 +9,10 @@
   in `Sources/Rules.swift` as functions of their arguments so they can be tested: put a new
   decision there, with a test, and keep `Model.swift` to carrying them out. The script lists the
   source files it compiles.
+- Text the user sees is a case of `Strings` in `Sources/Strings.swift`, with the same line in
+  `Localization/en.lproj/Localizable.strings`. The unit tests fail if the two differ, if another
+  language is incomplete, or if a text is written straight into the interface code.
+  `Localization/README.md` has the steps.
 - `./scripts/e2e.sh` runs the end to end checks (about three minutes). It uses a throwaway copy
   of Unpill under its own identifier and a test app with no microphone, camera or screen use, so
   an installed Unpill is not touched. Run it after any change to `Model.swift` or `Launcher.swift`.
@@ -43,6 +47,9 @@
   sign it again ad hoc. It then has its own settings, jobs and login item.
 - Removing the settings domain leaves an empty file that macOS writes about two seconds after the
   app quits. That is why uninstall deletes the file from a small shell command after it has gone.
+- Unpill brings its window to the front when it is opened by hand, also under `open -g`. A test
+  copy that someone else's screen should not notice is started with `--args -startHidden YES`.
+- To see one language without changing the Mac's: `open build/Unpill.app --args -AppleLanguages "(es)"`.
 - `open` hands its own environment to the app it opens. A test app that reopens itself from under
   `screen` must drop `STY` first, or the new copy looks as if Unpill had started it.
 - `Bundle(path:)` keeps an app's Info.plist for as long as Unpill runs. Read it from disk

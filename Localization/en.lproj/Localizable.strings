@@ -1,0 +1,54 @@
+/* Unpill, English. To translate: copy this folder to <language>.lproj, for example es.lproj,
+   and change only the text on the right of each = sign. Keep every %@ where the name of
+   an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "No apps yet. Add one to hide its pill.";
+"Add App…" = "Add App…";
+"Hide the Pill For" = "Hide the Pill For";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app.";
+"Open at Login" = "Open at Login";
+"Unpill keeps working after you close this window. An app on the list that opens the usual way is restarted once, right as it opens, so its pill stays hidden." = "Unpill keeps working after you close this window. An app on the list that opens the usual way is restarted once, right as it opens, so its pill stays hidden.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS didn’t accept the change. Check Login Items in System Settings.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left.";
+
+/* A row */
+"Restart" = "Restart";
+"Try Again" = "Try Again";
+"Quit %@ and open it again" = "Quit %@ and open it again";
+"Show in Finder" = "Show in Finder";
+"Remove from List" = "Remove from List";
+"More for %@" = "More for %@";
+"Can’t find this app any more" = "Can’t find this app any more";
+"Restarting…" = "Restarting…";
+"Couldn’t open it without the pill" = "Couldn’t open it without the pill";
+"Not open" = "Not open";
+"Pill hidden" = "Pill hidden";
+"Pill showing" = "Pill showing";
+"Restart to hide the pill" = "Restart to hide the pill";
+"Restart to show the pill again" = "Restart to show the pill again";
+
+/* Choosing an app */
+"Add" = "Add";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Choose an app whose microphone, camera and screen pill you want hidden.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Move Unpill to the Applications folder first";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there.";
+"Quit" = "Quit";
+"Uninstall Unpill?" = "Uninstall Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill.";
+"Uninstall" = "Uninstall";
+"Cancel" = "Cancel";
+
+/* The menu bar */
+"About Unpill" = "About Unpill";
+"Uninstall Unpill…" = "Uninstall Unpill…";
+"Hide Unpill" = "Hide Unpill";
+"Hide Others" = "Hide Others";
+"Show All" = "Show All";
+"Quit Unpill" = "Quit Unpill";
+"File" = "File";
+"Close Window" = "Close Window";
+"Window" = "Window";
+"Minimize" = "Minimize";

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3 (not released yet)
+
+- Unpill can be translated. All of its text is in `Sources/Strings.swift`, and each language is a
+  folder of plain `.strings` files under `Localization`, which the build copies into the app.
+  English is the only language so far. `Localization/README.md` has the steps for adding one.
+- `./scripts/test.sh` checks that every language has every text, that none is empty, that a text
+  which names an app still does, and that no text is written straight into the interface code.
+- The More button of a row is named after its app for VoiceOver, for example "More for Notes".
+  Before, it was read as "More" alone.
+- The end to end checks start their copy of Unpill without its window (`-startHidden YES`), so
+  they no longer take the screen from whoever is using the Mac.
+- README: a user's test report for DockView 2 on macOS 27.3.1.
+
 ## 1.2 (25 December 2026)
 
 Fixes from an audit of the code. No new features.

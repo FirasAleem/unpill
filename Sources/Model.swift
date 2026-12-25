@@ -61,8 +61,8 @@ final class Model: ObservableObject {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.applicationBundle]
         panel.directoryURL = URL(fileURLWithPath: "/Applications")
-        panel.prompt = "Add"
-        panel.message = "Choose an app whose microphone, camera and screen pill you want hidden."
+        panel.prompt = Strings.choosePrompt.text
+        panel.message = Strings.chooseMessage.text
         guard panel.runModal() == .OK, let url = panel.url else { return }
         add(url)
     }
@@ -145,7 +145,7 @@ final class Model: ObservableObject {
         } catch {}
         opensAtLogin = SMAppService.mainApp.status == .enabled
         // macOS can accept the request and still keep the item off until it is allowed in Settings.
-        loginProblem = opensAtLogin == on ? nil : "macOS didn’t accept the change. Check Login Items in System Settings."
+        loginProblem = opensAtLogin == on ? nil : Strings.loginProblem.text
     }
 
     // MARK: Starting and restarting apps

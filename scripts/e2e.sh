@@ -52,7 +52,8 @@ stop_unpill() { pkill -f "$unpill/Contents/MacOS/Unpill" 2>/dev/null; wait_for 1
 # there also makes the copy skip its first run, so it never registers a login item.
 set_list() { defaults write "$UNPILL_ID" apps -array "$@"; }
 entry() { echo "{ bundleID = \"$PROBE_ID\"; path = \"$1\"; enabled = $2; }"; }
-start_unpill() { open -g -n "$unpill"; wait_for 10 unpill_runs || return 1; sleep 1; }
+# -startHidden: the copy works without opening its window, so the checks never take the screen.
+start_unpill() { open -g -n "$unpill" --args -startHidden YES; wait_for 10 unpill_runs || return 1; sleep 1; }
 # Each check starts from a fresh copy, so one check's restarts don't count against the next.
 fresh() { quit_probes; stop_unpill; set_list "$(entry "$1" 1)"; start_unpill; }
 job_gone() { ! launchctl print "$JOB" >/dev/null 2>&1 && [ ! -e "$JOBFILE" ]; }

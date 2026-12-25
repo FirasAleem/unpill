@@ -14,6 +14,12 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources" build/AppIcon.iconset
 swiftc -O -swift-version 5 -target arm64-apple-macos14.0 Sources/*.swift -o "$app/Contents/MacOS/Unpill"
 cp Info.plist "$app/Contents/Info.plist"
 
+# Translations. macOS quietly shows English for a file it cannot read, so check each one here.
+for strings in Localization/*.lproj/*.strings; do
+    plutil -lint "$strings" >/dev/null || { echo "$strings is not a valid strings file." >&2; exit 1; }
+done
+cp -R Localization/*.lproj "$app/Contents/Resources/"
+
 swift scripts/make-icon.swift build/icon.png
 for s in 16 32 128 256 512; do
     sips -z $s $s build/icon.png --out build/AppIcon.iconset/icon_${s}x${s}.png >/dev/null

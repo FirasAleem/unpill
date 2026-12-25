@@ -11,5 +11,6 @@ out=$(mktemp -d "${TMPDIR:-/tmp}/unpill-unit.XXXXXX")
 trap 'rm -rf "$out"' EXIT
 swiftc -swift-version 5 -target arm64-apple-macos14.0 \
     Sources/Rules.swift Sources/ManagedApp.swift Sources/Launcher.swift Sources/Procs.swift \
+    Sources/Strings.swift \
     Tests/main.swift -o "$out/tests"
 "$out/tests"

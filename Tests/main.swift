@@ -253,6 +253,71 @@ group("an app's name loses only the .app at its end") {
     expect(ManagedApp(bundleID: "a.b", path: app.path, enabled: true).name == "Mapp.application Tool", "got \(ManagedApp(bundleID: "a.b", path: app.path, enabled: true).name)")
 }
 
+// MARK: Translations
+
+let localization = URL(fileURLWithPath: "Localization")
+
+func table(_ language: String, _ name: String) -> [String: String]? {
+    NSDictionary(contentsOf: localization.appendingPathComponent("\(language).lproj/\(name).strings")) as? [String: String]
+}
+
+func appNames(in text: String) -> Int { text.components(separatedBy: "%@").count - 1 }
+
+let english = Set(Strings.allCases.map(\.rawValue))
+let languages = ((try? FileManager.default.contentsOfDirectory(atPath: localization.path)) ?? [])
+    .filter { $0.hasSuffix(".lproj") }.map { String($0.dropLast(6)) }.sorted()
+
+group("translations: the English file lists every text Unpill shows, and nothing else") {
+    let file = table("en", "Localizable") ?? [:]
+    expect(Set(file.keys) == english, "differs by \(Set(file.keys).symmetricDifference(english).sorted())")
+    expect(file.allSatisfy { $0.key == $0.value }, "an English text differs from its key")
+}
+
+group("translations: every language has every text, and names the app where English does") {
+    expect(languages.contains("en"), "Localization/en.lproj is missing")
+    for language in languages {
+        guard let texts = table(language, "Localizable") else {
+            expect(false, "\(language): Localizable.strings is missing or is not a strings file")
+            continue
+        }
+        let missing = english.subtracting(texts.keys).sorted()
+        let unknown = Set(texts.keys).subtracting(english).sorted()
+        expect(missing.isEmpty, "\(language): no translation for \(missing)")
+        expect(unknown.isEmpty, "\(language): not a text Unpill shows: \(unknown)")
+        for (key, text) in texts where english.contains(key) {
+            expect(!text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty, "\(language): empty translation for \"\(key)\"")
+            expect(appNames(in: text) == appNames(in: key), "\(language): \"\(key)\" needs %@ exactly \(appNames(in: key)) time(s)")
+            // Only a text with %@ is run through a formatter, where any other % would be read as one.
+            if appNames(in: key) > 0 {
+                let rest = text.replacingOccurrences(of: "%@", with: "").replacingOccurrences(of: "%%", with: "")
+                expect(!rest.contains("%"), "\(language): \"\(key)\" has a % that is not %@. Write %% for a percent sign")
+            }
+        }
+        let about = Set((table(language, "InfoPlist") ?? [:]).keys)
+        expect(about == ["NSHumanReadableCopyright"], "\(language): InfoPlist.strings needs NSHumanReadableCopyright and nothing else")
+    }
+}
+
+group("a text that names an app puts the name in") {
+    expect(Strings.restartHelp.text("Notes") == "Quit Notes and open it again", "got \(Strings.restartHelp.text("Notes"))")
+    expect(Strings.moreFor.text("100% Pure") == "More for 100% Pure", "a % in the app's name is kept as it is")
+}
+
+group("no text is written into the interface code, where it could not be translated") {
+    // The places a text reaches the screen from. The app's own name is the one thing left as it is.
+    let shown = try NSRegularExpression(pattern: #"(\b(Text|Button|Toggle|Label|NSMenu)\(\s*(title:\s*)?|\b(withTitle|title|messageText|informativeText|message|prompt)\s*[:=]\s*|\.(help|accessibilityLabel)\(\s*)"([^"]*)""#)
+    for file in ["AppDelegate.swift", "ContentView.swift", "Model.swift"] {
+        let source = try String(contentsOfFile: "Sources/\(file)", encoding: .utf8)
+        for (number, line) in source.components(separatedBy: "\n").enumerated() {
+            let range = NSRange(line.startIndex..., in: line)
+            for match in shown.matches(in: line, range: range) {
+                let literal = (line as NSString).substring(with: match.range(at: match.numberOfRanges - 1))
+                expect(literal == "Unpill" || literal.isEmpty, "\(file):\(number + 1) shows \"\(literal)\" without going through Strings")
+            }
+        }
+    }
+}
+
 try? FileManager.default.removeItem(at: scratch)
 print()
 print(failures == 0 ? "All \(checks) checks passed." : "\(failures) of \(checks) checks failed.")
