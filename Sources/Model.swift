@@ -24,6 +24,8 @@ final class Model: ObservableObject {
     /// hidden, or when the user asks again.
     private var gaveUp: Set<String> = []
     private var takeovers: [String: [Date]] = [:]
+    /// Apps with a copy that opened beside the hidden one and was left alone for that reason.
+    private var leftAlone: Set<String> = []
     private var watcher: NSKeyValueObservation?
 
     /// At login, apps that open themselves are seconds old and have nothing to lose by a restart.
@@ -40,8 +42,12 @@ final class Model: ObservableObject {
         // for apps without a Dock icon, and dictation and menu bar apps are exactly those.
         watcher = NSWorkspace.shared.observe(\.runningApplications, options: [.old, .new]) { [weak self] _, change in
             let before = Set((change.oldValue ?? []).map(\.processIdentifier))
+            let after = Set((change.newValue ?? []).map(\.processIdentifier))
             let opened = (change.newValue ?? []).filter { !before.contains($0.processIdentifier) }
-            Task { @MainActor in self?.runningAppsChanged(opened: opened) }
+            // Only that something quit: macOS often no longer says which app a copy that has
+            // gone belonged to.
+            let someQuit = !before.isSubset(of: after)
+            Task { @MainActor in self?.runningAppsChanged(opened: opened, someQuit: someQuit) }
         }
         refresh()
         sweepJobs()
@@ -159,13 +165,24 @@ final class Model: ObservableObject {
         Launcher.running(id).filter { !Launcher.startedByUnpill($0, bundleID: id) }
     }
 
-    private func runningAppsChanged(opened: [NSRunningApplication]) {
+    private func runningAppsChanged(opened: [NSRunningApplication], someQuit: Bool) {
         refresh()
         sweepJobs()
         for app in opened {
             guard let id = app.bundleIdentifier, !restarting.contains(id), !gaveUp.contains(id),
                   let managed = apps.first(where: { $0.bundleID == id }), managed.enabled,
                   !app.isTerminated, !Launcher.startedByUnpill(app, bundleID: id) else { continue }
+            takeOver(managed)
+        }
+        // An app that updates itself opens the new version before the old one quits, so the new
+        // copy was left alone when it opened. Once the hidden copy has gone, it is its turn.
+        guard someQuit else { return }
+        for id in Array(leftAlone) {
+            let hiddenLeft = hidden(of: id).count
+            if hiddenLeft == 0 { leftAlone.remove(id) }
+            guard !restarting.contains(id), !gaveUp.contains(id),
+                  let managed = apps.first(where: { $0.bundleID == id }), managed.enabled,
+                  Rules.takesOverFromQuitCopy(hiddenLeft: hiddenLeft, opened: strays(of: id).map(\.launchDate), now: Date()) else { continue }
             takeOver(managed)
         }
     }
@@ -175,6 +192,13 @@ final class Model: ObservableObject {
     private func takeOver(_ app: ManagedApp) {
         let id = app.bundleID
         guard !restarting.contains(id) else { return }
+        // A copy that opens beside a hidden one is left alone, and that is not a try: it must not
+        // use up one of the restarts the app is allowed.
+        let opened = strays(of: id).count
+        guard Rules.takeoverGoesAhead(copies: Launcher.running(id).count, openedTheUsualWay: opened) else {
+            if opened > 0 { leftAlone.insert(id) }
+            return
+        }
         let now = Date()
         let (allowed, recent) = Rules.takeover(after: takeovers[id] ?? [], now: now)
         // An app that keeps coming back the usual way would otherwise be restarted forever.

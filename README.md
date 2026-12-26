@@ -75,6 +75,9 @@ own login item), its pill would come back. So Unpill quits that copy right as it
 it again without the pill. This takes about a second. Unpill only does this to a copy that has just
 opened. An app you have been using is never restarted without you clicking Restart.
 
+The same happens when an app updates itself and comes back the usual way: Unpill restarts the new
+version once, so its pill stays hidden.
+
 ## How it works
 
 Control Center draws the pill for the app it holds responsible for the use. If launchd starts a
@@ -104,7 +107,9 @@ itself in its Info.plist (`LSEnvironment`) are not set.
   gives up after at most two tries and says so in the row. It then leaves that app alone until you
   click Try Again.
 - If a second copy of an app opens while one is already running with its pill hidden, Unpill
-  leaves both alone. The second copy shows its pill.
+  leaves both alone. The second copy shows its pill. If the hidden copy then quits while the
+  second one is less than two minutes old, as happens when an app updates itself, Unpill restarts
+  the second copy without the pill.
 - If you move an app, Unpill finds it again. If you delete it, its row says so and you can take it
   off the list.
 - None of this is documented by Apple. A macOS update can change it at any time.
@@ -128,7 +133,8 @@ unless a line says otherwise.
   few seconds, needs no Xcode and starts no apps.
 - The same rules against real processes, with `./scripts/e2e.sh`. It runs a throwaway copy of Unpill and a test app
   that uses no microphone, camera or screen, and checks that an app opened the usual way is
-  restarted, a second copy and a moved app are handled, a helper the app starts outlives it, an
+  restarted, a second copy and a moved app are handled, a new copy that opens before the hidden
+  one quits (an app updating itself) is hidden again, a helper the app starts outlives it, an
   app that keeps coming back is given up on, and switching off or removing an app leaves it
   running and cleans up once it quits.
 

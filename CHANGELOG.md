@@ -2,6 +2,13 @@
 
 ## 1.3 (not released yet)
 
+- An app that updates itself keeps its pill hidden. Some apps open the new version a few seconds
+  before the old one quits (FluidVoice did, updating to 1.6.16). Unpill left the new copy alone
+  because a hidden copy was still running, and never looked again, so the pill was back until
+  the next restart of the app. It now restarts the new copy once the hidden one has gone, if the
+  new copy is less than two minutes old.
+- A copy that is left alone beside a hidden one no longer uses up one of the two restarts an app
+  gets per minute.
 - Unpill can be translated. All of its text is in `Sources/Strings.swift`, and each language is a
   folder of plain `.strings` files under `Localization`, which the build copies into the app.
   English is the only language so far. `Localization/README.md` has the steps for adding one.
@@ -11,6 +18,8 @@
   Before, it was read as "More" alone.
 - The end to end checks start their copy of Unpill without its window (`-startHidden YES`), so
   they no longer take the screen from whoever is using the Mac.
+- The end to end checks cover the update case, and now watch the hidden app itself. Before, a
+  helper in the script handed back the `screen` session above it.
 - README: a user's test report for DockView 2 on macOS 27.3.1.
 
 ## 1.2 (25 December 2026)

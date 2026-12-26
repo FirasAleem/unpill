@@ -25,7 +25,9 @@
   user something, and the row keeps its Restart button.
 - Never quit an app before knowing what will be started in its place, and never quit a copy that
   already runs under Unpill because another copy opened.
-- Only a copy that has just opened is restarted without the user asking.
+- Only a copy that has just opened is restarted without the user asking. That includes the copy
+  an app leaves behind when it updates itself: it opened beside the hidden one, was left alone,
+  and is restarted once the hidden one has quit (`Model.leftAlone`, `Rules.takesOverFromQuitCopy`).
 - Detect launches from `NSWorkspace.runningApplications`, not `didLaunchApplicationNotification`.
   The notification is never sent for apps without a Dock icon.
 - A local build signs with the Apple Development identity if the Mac has one, so the Open at Login
@@ -52,5 +54,10 @@
 - To see one language without changing the Mac's: `open build/Unpill.app --args -AppleLanguages "(es)"`.
 - `open` hands its own environment to the app it opens. A test app that reopens itself from under
   `screen` must drop `STY` first, or the new copy looks as if Unpill had started it.
+- When an app quits, the change to `runningApplications` often no longer says which app it was
+  (the old entry has no bundle identifier). So Unpill remembers which apps to look at again and
+  only takes "something quit" from the change.
+- `sh` has no local variables. A helper in `scripts/e2e.sh` that reuses a caller's loop variable
+  changes it for the caller (this once made `hidden_probe` return the `screen` session's pid).
 - `Bundle(path:)` keeps an app's Info.plist for as long as Unpill runs. Read it from disk
   (`Launcher.bundleID(in:)`, `Launcher.executable(in:)`) so an updated or moved app is seen.

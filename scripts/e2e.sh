@@ -23,12 +23,13 @@ pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; failures=$((failures + 1)); }
 probes() { pgrep -x UnpillProbe; }
 # True when one of the three processes above this one is Unpill's screen session.
+# (sh has no local variables: `up` must not be a name a caller loops with.)
 hidden() {
-    p=$1
+    up=$1
     for _ in 1 2 3; do
-        p=$(ps -o ppid= -p "$p" 2>/dev/null | tr -d ' ')
-        [ -n "$p" ] && [ "$p" -gt 1 ] || return 1
-        ps -o command= -p "$p" 2>/dev/null | grep -q -- "-S unpill.$PROBE_ID " && return 0
+        up=$(ps -o ppid= -p "$up" 2>/dev/null | tr -d ' ')
+        [ -n "$up" ] && [ "$up" -gt 1 ] || return 1
+        ps -o command= -p "$up" 2>/dev/null | grep -q -- "-S unpill.$PROBE_ID " && return 0
     done
     return 1
 }
@@ -107,12 +108,19 @@ sleep 5
 if [ -n "$first" ] && kill -0 "$first" 2>/dev/null; then pass "second copy opened: the hidden copy kept running"
 else fail "second copy opened: the hidden copy was quit"; fi
 
+# An app that updates itself opens the new version a moment before the old one quits. Once the
+# hidden copy has gone, the copy that has only just opened takes its place.
+kill "$first" 2>/dev/null
+only_hidden() { p=$(hidden_probe) && [ "$p" != "$first" ] && ! usual_probe >/dev/null; }
+if wait_for 20 only_hidden; then pass "hidden copy quit beside a new one (an update): the new one was restarted hidden"
+else fail "hidden copy quit beside a new one (an update): the new one kept its pill"; fi
+
 # 3. An app that was moved still works: Unpill restarts the copy that was opened.
 fresh "$probe"
 mv "$probe" "$work/B/UnpillProbe.app"
 probe="$work/B/UnpillProbe.app"
 open -g "$probe"
-if wait_for 15 hidden_probe && ps -o command= -p "$(hidden_probe)" | grep -q "$work/B/"; then
+if wait_for 15 hidden_probe && grep -q "^$(hidden_probe) hidden $work/B/" "$work/B/probe.log"; then
     pass "moved to another folder: restarted from where it is now"
 else
     fail "moved to another folder: quit and not started again"

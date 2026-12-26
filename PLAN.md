@@ -110,8 +110,12 @@ translation ships yet.
 
 - The Open Anyway step for a downloaded copy, and the alert that asks to move a copy that macOS
   runs from a temporary place (it needs a copy that passed that step).
-- Sandboxed App Store apps, browsers, video call apps, Apple's own apps, and real apps that
-  update or relaunch themselves (the test app's helper outlives it, but no real updater was run).
+- Sandboxed App Store apps, browsers, video call apps and Apple's own apps.
+- A real app updating itself under 1.3. The failure was seen once, under 1.2, when FluidVoice
+  updated itself to 1.6.16: the new copy opened five seconds before the hidden one quit and kept
+  its pill. The fix is checked with the test app only, which opens a second copy and then quits
+  the hidden one. An updater that quits the old copy first was never a problem: the new copy is
+  then the only one and is restarted like any app opened the usual way.
 - Apps that start through a small launcher program of their own.
 
 ## Ideas

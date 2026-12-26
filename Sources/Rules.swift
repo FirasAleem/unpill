@@ -8,7 +8,8 @@ enum AppStatus: Equatable { case missing, notOpen, pillHidden, pillShowing, rest
 enum Rules {
     /// An app that keeps coming back the usual way is restarted this many times a minute, no more.
     static let takeoversAMinute = 2
-    /// At login, only copies younger than this are restarted without asking.
+    /// Only a copy younger than this is restarted without asking: at login, and when it is left
+    /// behind by the copy with the hidden pill.
     static let justOpened: TimeInterval = 120
     /// How long after login a launch of Unpill itself still counts as its login launch.
     static let loginRush: TimeInterval = 300
@@ -44,10 +45,17 @@ enum Rules {
         openedTheUsualWay > 0 && openedTheUsualWay == copies
     }
 
-    /// At login, an app that has been open for a while is in use and is left to its Restart button.
+    /// An app that has been open for a while is in use and is left to its Restart button.
     static func openedJustNow(_ launchDate: Date?, now: Date) -> Bool {
         guard let launchDate else { return false }
         return now.timeIntervalSince(launchDate) < justOpened
+    }
+
+    /// An app that updates itself opens the new version a moment before the old one quits. While
+    /// both run, the new copy is left alone. Once no copy with a hidden pill is left, a copy that
+    /// has only just opened takes its place. `opened` holds when each remaining copy was opened.
+    static func takesOverFromQuitCopy(hiddenLeft: Int, opened: [Date?], now: Date) -> Bool {
+        hiddenLeft == 0 && opened.contains { openedJustNow($0, now: now) }
     }
 
     /// The jobs to unload and delete: those of apps that are switched off or no longer on the

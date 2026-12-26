@@ -253,6 +253,20 @@ group("an app's name loses only the .app at its end") {
     expect(ManagedApp(bundleID: "a.b", path: app.path, enabled: true).name == "Mapp.application Tool", "got \(ManagedApp(bundleID: "a.b", path: app.path, enabled: true).name)")
 }
 
+// MARK: An app that updates itself
+
+group("update: the new copy takes over once the hidden copy has quit") {
+    expect(Rules.takesOverFromQuitCopy(hiddenLeft: 0, opened: [ago(5)], now: now), "opened 5 s before the old copy quit")
+    expect(Rules.takesOverFromQuitCopy(hiddenLeft: 0, opened: [ago(3600), ago(5)], now: now), "one of two has only just opened")
+}
+
+group("update: nothing is restarted while a hidden copy is left, or for a copy that is in use") {
+    expect(!Rules.takesOverFromQuitCopy(hiddenLeft: 1, opened: [ago(5)], now: now), "a hidden copy still runs")
+    expect(!Rules.takesOverFromQuitCopy(hiddenLeft: 0, opened: [], now: now), "nothing is left running")
+    expect(!Rules.takesOverFromQuitCopy(hiddenLeft: 0, opened: [ago(Rules.justOpened + 1)], now: now), "open for longer than two minutes")
+    expect(!Rules.takesOverFromQuitCopy(hiddenLeft: 0, opened: [nil], now: now), "no known time of opening")
+}
+
 // MARK: Translations
 
 let localization = URL(fileURLWithPath: "Localization")
