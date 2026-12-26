@@ -1,7 +1,7 @@
 # Translating Unpill
 
-All of Unpill's text is in one folder per language. English is `en.lproj`, and it is the only
-language so far. A new language is one more folder with the same two files.
+All of Unpill's text is in one folder per language. English is `en.lproj` and Spanish is
+`es.lproj`. A new language is one more folder with the same two files.
 
 1. Copy `en.lproj` to a folder named after your language, for example `es.lproj` for Spanish,
    `pt-BR.lproj` for Brazilian Portuguese or `zh-Hans.lproj` for Simplified Chinese.

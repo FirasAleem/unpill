@@ -1,7 +1,9 @@
 # Changelog
 
-## 1.3 (not released yet)
+## 1.3 (26 December 2026)
 
+- Spanish, translated by [trhuxtonr](https://github.com/trhuxtonr). Unpill follows the language
+  of the Mac.
 - An app that updates itself keeps its pill hidden. Some apps open the new version a few seconds
   before the old one quits (FluidVoice did, updating to 1.6.16). Unpill left the new copy alone
   because a hidden copy was still running, and never looked again, so the pill was back until
@@ -11,7 +13,7 @@
   gets per minute.
 - Unpill can be translated. All of its text is in `Sources/Strings.swift`, and each language is a
   folder of plain `.strings` files under `Localization`, which the build copies into the app.
-  English is the only language so far. `Localization/README.md` has the steps for adding one.
+  `Localization/README.md` has the steps for adding one.
 - `./scripts/test.sh` checks that every language has every text, that none is empty, that a text
   which names an app still does, and that no text is written straight into the interface code.
 - The More button of a row is named after its app for VoiceOver, for example "More for Notes".

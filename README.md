@@ -33,7 +33,7 @@ Unpill needs macOS 27.3 or later on an Apple silicon Mac.
 Unpill is not notarized by Apple, because that needs a paid developer membership. So macOS blocks
 it the first time and you have to allow it once by hand.
 
-1. Download `Unpill-1.2.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
+1. Download `Unpill-1.3.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
    and open the zip.
 2. Drag Unpill into your Applications folder.
 3. Open Unpill. macOS says "Unpill" Not Opened, because Apple could not verify it. Click Done.
@@ -139,7 +139,8 @@ unless a line says otherwise.
   running and cleans up once it quits.
 
 Not tested: browsers, video call apps, sandboxed App Store apps and Apple's own apps. They may
-work. If you try one, an issue with the result is welcome.
+work. If you try one, an issue with the result is welcome. The fix for apps that update
+themselves is checked with the test app, not yet with a real update.
 
 ## Uninstall
 
@@ -152,8 +153,9 @@ you log out.
 
 ## Translating
 
-Unpill is in English only so far, and a translation is welcome. It is one folder with two small
-text files, and needs no Xcode. The steps are in [Localization/README.md](Localization/README.md).
+Unpill is in English and Spanish. It follows the language of your Mac. Another translation is
+welcome: it is one folder with two small text files, and needs no Xcode. The steps are in
+[Localization/README.md](Localization/README.md).
 
 ## Credits
 
@@ -162,6 +164,7 @@ text files, and needs no Xcode. The steps are in [Localization/README.md](Locali
   pill ([issue 18](https://github.com/stuible/disbar/issues/18)). No code is shared between the two.
 - [trhuxtonr](https://github.com/trhuxtonr) described the `screen` trick in that thread, for the
   screen recording pill of DockView, and notes it was used before that for DisplayLink Manager.
+  The Spanish translation is theirs too.
 
 ## License
 

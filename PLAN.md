@@ -98,13 +98,20 @@ the tests failed every time.
 Remove from List, a missing app's row, a long list and Uninstall were checked by hand in a
 throwaway copy's window.
 
-## Checked for 1.3 (25 December 2026, not released)
+## Checked for 1.3 (25 and 26 December 2026)
 
 A throwaway copy with a test Spanish folder, opened with `-AppleLanguages "(es)"`: the window, the
 menus and the About panel showed the Spanish lines, and a line with no translation stayed English.
 Opened in English, and in French with no French folder, everything was English. The More button
-read "Más para Calculadora" and "More for Calculator", and still shows only its icon. No real
-translation ships yet.
+read "Más para Calculadora" and "More for Calculator", and still shows only its icon.
+
+The Spanish translation that ships (pull request 2): `./scripts/test.sh` passes with it, 286
+checks, and a throwaway copy opened in Spanish showed the window and the menus translated with
+nothing cut off. The alerts and the About panel were not looked at here; the translator reports
+having checked them on a Mac set to Spanish.
+
+Apps that update themselves: the new end to end check fails on the 1.2 code (the new copy keeps
+its pill) and passes with the fix. On the release commit `./scripts/e2e.sh` passes all 12 checks.
 
 ## Not checked yet
 
