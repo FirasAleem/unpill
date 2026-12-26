@@ -1,0 +1,54 @@
+/* Unpill, Spanish (español). Translated from en.lproj: only the text on the right of each =
+   sign is changed, and every %@ where the name of an app belongs is kept.
+   See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Todavía no hay apps. Añade una para ocultar su píldora.";
+"Add App…" = "Añadir app…";
+"Hide the Pill For" = "Ocultar la píldora en";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Mientras la píldora de una app está oculta, macOS deja de nombrar esa app cuando usa el micrófono, la cámara o la pantalla. El punto de color de la barra de menús, o la luz verde junto a una cámara integrada, sigue indicando que algo está en uso, y el Centro de control lo muestra como Sistema. Para esa app también pierdes el menú de modo de micrófono de la píldora.";
+"Open at Login" = "Abrir al iniciar sesión";
+"Unpill keeps working after you close this window. An app on the list that opens the usual way is restarted once, right as it opens, so its pill stays hidden." = "Unpill sigue funcionando después de cerrar esta ventana. Si una app de la lista se abre de la forma habitual, se reinicia una vez justo al abrirse, para que su píldora siga oculta.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS no ha aceptado el cambio. Revisa Ítems de inicio en Ajustes del Sistema.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill quita de la barra de menús las píldoras de la cámara, el micrófono y la pantalla compartida. Solo queda el pequeño punto de color.";
+
+/* A row */
+"Restart" = "Reiniciar";
+"Try Again" = "Reintentar";
+"Quit %@ and open it again" = "Cerrar %@ y volver a abrirla";
+"Show in Finder" = "Mostrar en el Finder";
+"Remove from List" = "Quitar de la lista";
+"More for %@" = "Más opciones de %@";
+"Can’t find this app any more" = "Ya no se encuentra esta app";
+"Restarting…" = "Reiniciando…";
+"Couldn’t open it without the pill" = "No se ha podido abrir sin la píldora";
+"Not open" = "No está abierta";
+"Pill hidden" = "Píldora oculta";
+"Pill showing" = "Píldora visible";
+"Restart to hide the pill" = "Reiníciala para ocultar la píldora";
+"Restart to show the pill again" = "Reiníciala para volver a mostrar la píldora";
+
+/* Choosing an app */
+"Add" = "Añadir";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Elige una app cuya píldora de micrófono, cámara y pantalla quieras ocultar.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Mueve primero Unpill a la carpeta Aplicaciones";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS está ejecutando esta copia desde una ubicación temporal, así que Unpill no puede abrirse al iniciar sesión desde aquí. Sal, arrastra Unpill a Aplicaciones en el Finder y ábrelo desde ahí.";
+"Quit" = "Salir";
+"Uninstall Unpill?" = "¿Desinstalar Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Se eliminarán los ajustes de Unpill y su ítem de inicio, y Unpill se moverá a la Papelera. Las apps que estén abiertas con la píldora oculta seguirán así hasta que las cierres. Después se abrirán de la forma habitual, con la píldora.";
+"Uninstall" = "Desinstalar";
+"Cancel" = "Cancelar";
+
+/* The menu bar */
+"About Unpill" = "Acerca de Unpill";
+"Uninstall Unpill…" = "Desinstalar Unpill…";
+"Hide Unpill" = "Ocultar Unpill";
+"Hide Others" = "Ocultar otros";
+"Show All" = "Mostrar todo";
+"Quit Unpill" = "Salir de Unpill";
+"File" = "Archivo";
+"Close Window" = "Cerrar ventana";
+"Window" = "Ventana";
+"Minimize" = "Minimizar";
