@@ -8,7 +8,8 @@
 - `./scripts/test.sh` runs the unit tests in `Tests/main.swift` (a few seconds). Decisions live
   in `Sources/Rules.swift` as functions of their arguments so they can be tested: put a new
   decision there, with a test, and keep `Model.swift` to carrying them out. The script lists the
-  source files it compiles.
+  source files it compiles. It also runs `Tests/ManualRestarts` (`Sources/RestartPermission.swift`)
+  and `Tests/RowPresentation` (`Sources/RowPresentation.swift`), each compiled on its own.
 - Text the user sees is a case of `Strings` in `Sources/Strings.swift`, with the same line in
   `Localization/en.lproj/Localizable.strings`. The unit tests fail if the two differ, if another
   language is incomplete, or if a text is written straight into the interface code.
@@ -25,6 +26,8 @@
   user something, and the row keeps its Restart button.
 - Never quit an app before knowing what will be started in its place, and never quit a copy that
   already runs under Unpill because another copy opened.
+- Every automatic restart asks `ManagedApp.allowsAutomaticRestarts`, not `enabled`, or an app set to
+  Only Restart When I Ask loses the file or link it was opened with.
 - Only a copy that has just opened is restarted without the user asking. That includes the copy
   an app leaves behind when it updates itself: it opened beside the hidden one, was left alone,
   and is restarted once the hidden one has quit (`Model.leftAlone`, `Rules.takesOverFromQuitCopy`).

@@ -33,7 +33,7 @@ Unpill needs macOS 27.3 or later on an Apple silicon Mac.
 Unpill is not notarized by Apple, because that needs a paid developer membership. So macOS blocks
 it the first time and you have to allow it once by hand.
 
-1. Download `Unpill-1.3.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
+1. Download `Unpill-1.4.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
    and open the zip.
 2. Drag Unpill into your Applications folder.
 3. Open Unpill. macOS says "Unpill" Not Opened, because Apple could not verify it. Click Done.
@@ -82,6 +82,10 @@ opened. An app you have been using is never restarted without you clicking Resta
 
 The same happens when an app updates itself and comes back the usual way: Unpill restarts the new
 version once, so its pill stays hidden.
+
+If you don't want that for an app, choose Only Restart When I Ask in the **…** menu of its row.
+Unpill then never restarts it by itself. This is meant for browsers and document apps, which would
+otherwise lose the file or link they were opened with.
 
 ## How it works
 
@@ -146,12 +150,14 @@ unless a line says otherwise.
   that uses no microphone, camera or screen, and checks that an app opened the usual way is
   restarted, a second copy and a moved app are handled, a new copy that opens before the hidden
   one quits (an app updating itself) is hidden again, a helper the app starts outlives it, an
-  app that keeps coming back is given up on, and switching off or removing an app leaves it
-  running and cleans up once it quits.
+  app that keeps coming back is given up on, switching off or removing an app leaves it
+  running and cleans up once it quits, and an app set to Only Restart When I Ask keeps the file
+  or link it was opened with.
 
 Not tested: browsers, video call apps, sandboxed App Store apps and Apple's own apps. They may
 work. If you try one, an issue with the result is welcome. The fix for apps that update
-themselves is checked with the test app, not yet with a real update.
+themselves is checked with the test app, not yet with a real update. Only Restart When I Ask is
+checked with the test app too, not with a real browser or editor.
 
 ## Uninstall
 
@@ -175,7 +181,7 @@ welcome: it is one folder with two small text files, and needs no Xcode. The ste
   pill ([issue 18](https://github.com/stuible/disbar/issues/18)). No code is shared between the two.
 - [trhuxtonr](https://github.com/trhuxtonr) described the `screen` trick in that thread, for the
   screen recording pill of DockView, and notes it was used before that for DisplayLink Manager.
-  The Spanish translation is theirs too.
+  The Spanish translation of 1.3 is theirs too. The few lines added since are not.
 
 ## License
 

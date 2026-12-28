@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.4 (28 December 2026)
+
+- Only Restart When I Ask, in the menu of an app's row. An automatic restart loses the file or link
+  an app was opened with. With this on, Unpill leaves that app alone when it opens, at login and
+  after an update, and only its Restart button restarts it. It is off by default, and apps already
+  on your list behave as before.
+- Removing an app that still runs through Unpill now asks first, and says how to get the app's
+  name and microphone modes back: quit it and open it normally. Other apps are still removed with
+  one click.
+- The row says how an app was opened, Running through Unpill or Opened normally, instead of Pill
+  hidden or Pill showing. Unpill knows the first, not whether a pill is on screen right now. While
+  it doesn't know yet, the row says so instead of Not open.
+- The new lines are in Spanish too, but no native speaker has read them yet.
+- The end to end checks open the test app with a real file and a real link, and check that the
+  process that got them keeps running. They also only ever stop processes they started.
+
 ## 1.3 (26 December 2026)
 
 - Spanish, translated by [trhuxtonr](https://github.com/trhuxtonr). Unpill follows the language
