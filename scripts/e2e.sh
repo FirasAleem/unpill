@@ -1,7 +1,7 @@
 #!/bin/sh
 # End to end checks. They run a throwaway copy of Unpill under its own identifier, with a test app
 # that uses no microphone, camera or screen. An installed Unpill and its apps are not touched.
-# The copy's window opens in the background while the checks run. Takes about two minutes.
+# The copy runs without a window. Takes about three minutes.
 #   ./scripts/e2e.sh
 set -u
 cd "$(dirname "$0")/.."
@@ -21,7 +21,12 @@ unpill="$work/Unpill.app"
 
 pass() { echo "PASS  $1"; }
 fail() { echo "FAIL  $1"; failures=$((failures + 1)); }
-probes() { pgrep -x UnpillProbe; }
+# Match the probe's own PID records even when the process name has no directory.
+probes() {
+    for candidate in $(pgrep -x UnpillProbe); do
+        if grep -qs "^$candidate " "$work/A/probe.log" "$work/B/probe.log"; then echo "$candidate"; fi
+    done
+}
 # True when one of the three processes above this one is Unpill's screen session.
 # (sh has no local variables: `up` must not be a name a caller loops with.)
 hidden() {
@@ -41,7 +46,7 @@ wait_for() {
     while [ "$n" -gt 0 ]; do "$@" >/dev/null 2>&1 && return 0; sleep 0.2; n=$((n - 1)); done
     return 1
 }
-no_probes() { ! probes >/dev/null; }
+no_probes() { [ -z "$(probes)" ]; }
 quit_probes() { for p in $(probes); do kill "$p" 2>/dev/null; done; wait_for 10 no_probes; }
 starts() { grep -c " $1 " "$2/probe.log" 2>/dev/null || true; }
 
@@ -59,10 +64,16 @@ start_unpill() { open -g -n "$unpill" --args -startHidden YES; wait_for 10 unpil
 fresh() { quit_probes; stop_unpill; set_list "$(entry "$1" 1)"; start_unpill; }
 job_gone() { ! launchctl print "$JOB" >/dev/null 2>&1 && [ ! -e "$JOBFILE" ]; }
 
+helper_running() {
+    [ -f "$work/B/child.pid" ] || return 1
+    helper=$(cat "$work/B/child.pid")
+    [ "$(ps -p "$helper" -o command=)" = "/bin/sleep 41" ]
+}
+
 cleanup() {
     stop_unpill
     quit_probes
-    pkill -f "sleep 41" 2>/dev/null
+    if helper_running; then kill "$helper" 2>/dev/null; fi
     launchctl bootout "$JOB" 2>/dev/null
     sleep 3    # macOS writes the settings file once more after the app has gone
     defaults delete "$UNPILL_ID" >/dev/null 2>&1
@@ -133,11 +144,11 @@ else fail "moved to another folder: the list still has the old place"; fi
 fresh "$probe"
 touch "$work/B/child.flag"
 open -g "$probe"
-wait_for 15 pgrep -f "sleep 41"
+wait_for 15 helper_running
 sleep 3
-if pgrep -f "sleep 41" >/dev/null; then pass "helper started by a hidden app: outlived the app"
+if helper_running; then pass "helper started by a hidden app: outlived the app"
 else fail "helper started by a hidden app: died with the app"; fi
-pkill -f "sleep 41" 2>/dev/null
+if helper_running; then kill "$helper" 2>/dev/null; fi
 rm -f "$work/B/child.flag"
 
 # 5. An app that keeps coming back the usual way is given up on, and stays given up on.
@@ -173,6 +184,27 @@ for change in "switched off" "taken off the list"; do
     quit_probes
     if wait_for 10 job_gone; then pass "$change while hidden: job and file gone once it quit"
     else fail "$change while hidden: job or file left behind"; fi
+done
+
+# 7. A file or link opens the opted-in app normally. The same process must still have it
+# after the launch observer has had time to request a restart.
+stop_unpill
+set_list "{ bundleID = \"$PROBE_ID\"; path = \"$probe\"; enabled = 1; manualRestartsOnly = 1; }"
+start_unpill || { fail "manual restarts: Unpill did not start"; exit 1; }
+document="$work/B/Notes + 100%.txt"
+touch "$document"
+for item in "$document" "unpill-test://example.invalid/open?q=two%20words#section"; do
+    rm -f "$work/B/received"
+    open -g -a "$probe" "$item"
+    wait_for 10 test -f "$work/B/received"
+    sleep 4
+    pid=$(usual_probe)
+    if [ -n "$pid" ] && [ "$(cat "$work/B/received")" = "$pid $item" ] && ! hidden_probe >/dev/null; then
+        pass "manual restarts: original process kept ${item##*/}"
+    else
+        fail "manual restarts: original process or opening event lost for ${item##*/}"
+    fi
+    quit_probes
 done
 
 echo

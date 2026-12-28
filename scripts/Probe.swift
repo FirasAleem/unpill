@@ -12,8 +12,9 @@ func run(_ tool: String, _ arguments: [String], wait: Bool) {
     let process = Process()
     process.executableURL = URL(fileURLWithPath: tool)
     process.arguments = arguments
-    try? process.run()
+    do { try process.run() } catch { exit(1) }
     if wait { process.waitUntilExit() }
+    else { try? String(process.processIdentifier).write(to: folder.appendingPathComponent("child.pid"), atomically: true, encoding: .utf8) }
 }
 
 let line = "\(getpid()) \(underUnpill ? "hidden" : "usual") \(Bundle.main.bundlePath)\n"
@@ -36,7 +37,17 @@ if underUnpill, flag("child.flag") {
     exit(0)
 }
 
+// Record what Launch Services actually delivered, along with the process that received it.
+final class Receiver: NSObject, NSApplicationDelegate {
+    func application(_ application: NSApplication, open urls: [URL]) {
+        guard let url = urls.first else { return }
+        let value = url.isFileURL ? url.path : url.absoluteString
+        try? "\(getpid()) \(value)".write(to: folder.appendingPathComponent("received"), atomically: true, encoding: .utf8)
+    }
+}
+let receiver = Receiver()
 let app = NSApplication.shared
+app.delegate = receiver
 app.setActivationPolicy(.accessory)
 // Never outlive a test run.
 DispatchQueue.main.asyncAfter(deadline: .now() + 300) { exit(0) }
