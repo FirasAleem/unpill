@@ -25,8 +25,11 @@ enum Strings: String, CaseIterable {
     case restarting = "Restarting…"
     case gaveUp = "Couldn’t open it without the pill"
     case notOpen = "Not open"
-    case pillHidden = "Pill hidden"
-    case pillShowing = "Pill showing"
+    case checkingStatus = "Checking app status…"
+    case removeQuestion = "Remove %@ from the list?"
+    case removalExplanation = "Removing it won’t request a restart. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports."
+    case runningThroughUnpill = "Running through Unpill"
+    case openedNormally = "Opened normally"
     case restartToHide = "Restart to hide the pill"
     case restartToShow = "Restart to show the pill again"
 

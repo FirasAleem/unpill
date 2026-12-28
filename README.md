@@ -64,8 +64,13 @@ That builds the app, copies it to Applications and opens it. Full Xcode is not n
 3. Close the window. Unpill keeps running out of sight, with no Dock icon and no menu bar icon.
    Open the app again to get the window back.
 
-To bring an app's pill back, switch it off and click Restart. Nothing is left behind. Taking an
-app off the list never quits it either: it keeps running as it is until you quit it.
+The status under an app’s name describes how it opened, not whether it is currently using the
+microphone, camera, or screen. “Running through Unpill” and “Opened normally” are launch states.
+
+To restore the usual indicators, switch the app off and click Restart when you are ready, or quit
+and reopen it normally. Remove from List stops managing future launches and does not request a
+restart. If a copy is still running through Unpill, the removal dialog explains how to restore
+its normal attribution before you decide.
 
 Unpill turns on Open at Login the first time you open it, because it only works while it is
 running. You can switch that off in the window.

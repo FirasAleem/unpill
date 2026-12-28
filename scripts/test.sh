@@ -14,3 +14,9 @@ swiftc -swift-version 5 -target arm64-apple-macos14.0 \
     Sources/Strings.swift \
     Tests/main.swift -o "$out/tests"
 "$out/tests"
+
+# The list's status messages, removal decision, and localized confirmation.
+swiftc -swift-version 5 -target arm64-apple-macos14.0 \
+    Sources/Rules.swift Sources/Strings.swift Sources/RowPresentation.swift \
+    Tests/RowPresentation/main.swift -o "$out/list-tests"
+"$out/list-tests"

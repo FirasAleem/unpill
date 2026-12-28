@@ -94,7 +94,9 @@ private struct AppRow: View {
     let app: ManagedApp
     @ObservedObject var model: Model
 
-    private var status: Model.Status { model.status[app.bundleID] ?? .notOpen }
+    @State private var confirmRemoval = false
+
+    private var status: Model.Status? { model.status[app.bundleID] }
 
     var body: some View {
         // The switch is the row, as in System Settings, so assistive tools read it as one control
@@ -107,7 +109,7 @@ private struct AppRow: View {
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(app.name)
-                    Text(detail).font(.callout).foregroundStyle(.secondary)
+                    Text(RowPresentation.detail(status, enabled: app.enabled).text).font(.callout).foregroundStyle(.secondary)
                 }
                 Spacer()
                 if status == .restarting {
@@ -119,7 +121,13 @@ private struct AppRow: View {
                 Menu {
                     Button(Strings.showInFinder.text) { NSWorkspace.shared.activateFileViewerSelecting([app.url]) }
                     Divider()
-                    Button(Strings.removeFromList.text, role: .destructive) { model.remove(app) }
+                    Button(Strings.removeFromList.text, role: .destructive) {
+                        if RowPresentation.explainRemoval(status) {
+                            confirmRemoval = true
+                        } else {
+                            model.remove(app)
+                        }
+                    }
                 } label: {
                     // The title is what assistive tools read: a label set on the menu is not passed on.
                     Label(Strings.moreFor.text(app.name), systemImage: "ellipsis.circle").labelStyle(.iconOnly)
@@ -136,18 +144,11 @@ private struct AppRow: View {
         }
         .toggleStyle(.switch)
         .controlSize(.mini)
-    }
-
-    private var detail: String {
-        let text: Strings
-        switch status {
-        case .missing: text = .missing
-        case .restarting: text = .restarting
-        case .gaveUp: text = .gaveUp
-        case .notOpen: text = .notOpen
-        case .pillHidden: text = app.enabled ? .pillHidden : .restartToShow
-        case .pillShowing: text = app.enabled ? .restartToHide : .pillShowing
+        .alert(Strings.removeQuestion.text(app.name), isPresented: $confirmRemoval) {
+            Button(Strings.cancel.text, role: .cancel) {}
+            Button(Strings.removeFromList.text, role: .destructive) { model.remove(app) }
+        } message: {
+            Text(Strings.removalExplanation.text)
         }
-        return text.text
     }
 }

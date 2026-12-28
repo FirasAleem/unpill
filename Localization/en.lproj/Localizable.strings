@@ -23,8 +23,11 @@
 "Restarting…" = "Restarting…";
 "Couldn’t open it without the pill" = "Couldn’t open it without the pill";
 "Not open" = "Not open";
-"Pill hidden" = "Pill hidden";
-"Pill showing" = "Pill showing";
+"Checking app status…" = "Checking app status…";
+"Remove %@ from the list?" = "Remove %@ from the list?";
+"Removing it won’t request a restart. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Removing it won’t request a restart. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports.";
+"Running through Unpill" = "Running through Unpill";
+"Opened normally" = "Opened normally";
 "Restart to hide the pill" = "Restart to hide the pill";
 "Restart to show the pill again" = "Restart to show the pill again";
 
