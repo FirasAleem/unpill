@@ -60,6 +60,12 @@ No permissions are needed and no system setting is changed. SIP stays on.
   a String Catalog. A catalog has to be compiled by a tool that only comes with the full Xcode,
   and Unpill has to build with the Command Line Tools alone. English text is the key, kept in
   `Sources/Strings.swift`.
+- Unpill ships the languages macOS ships, and no more: in any other language the rest of the Mac
+  would be in a different one. System terms and standard menu items are macOS's own, read from its
+  string tables. "Pill" is the word for a capsule in most languages, because the word for a pill
+  often means the contraceptive one.
+- A machine translated file says so in its first lines and in the README, until a native speaker
+  has read it.
 
 ## Checked on macOS 27.3 (24 December 2026)
 
@@ -133,13 +139,29 @@ was not a real update: no updater replaced the app in between.
   row, Remove from List took it away, and FluidVoice kept running both times. The dialog and the
   window were looked at in English and Spanish.
 
+## Checked for 1.5 (28 December 2026)
+
+- Every new language was translated, then read against the English by a separate reviewer, both
+  language models. The reviews corrected several errors of meaning, most often "removing it does
+  not require a restart" for "does not restart the app".
+- `./scripts/test.sh`: 3,472 checks of the rules and translations, 98 of Only Restart When I Ask
+  and 162 of the row texts and the remove dialog. They now cover every folder in `Localization`.
+- The window with each possible status, the empty list and the three dialogs were drawn to image
+  files in all 35 languages and looked at: nothing is cut off. Arabic and Hebrew were drawn right to
+  left by setting `AppleTextDirection` and `NSForceRightToLeftWritingDirection` for the drawing.
+- Regional settings find their language: Swiss German gets German, Hong Kong gets Traditional
+  Chinese, Portuguese without a country gets the Brazilian one.
+
 ## Not checked yet
 
 - The Open Anyway step for a downloaded copy, and the alert that asks to move a copy that macOS
   runs from a temporary place (it needs a copy that passed that step).
 - Sandboxed App Store apps, browsers, video call apps and Apple's own apps. That includes Only
   Restart When I Ask with a real browser or editor.
-- The Spanish lines added in 1.4, by a native speaker.
+- Any language other than English by a native speaker, apart from the Spanish of 1.3.
+- A Mac that is set to Arabic or Hebrew. If only Unpill is set to one of them, the window buttons
+  may stay on the left and leave a gap beside the title. macOS places both.
+- The menus and the About panel in the new languages.
 - A real app updating itself under 1.3. The failure was seen once, under 1.2, when FluidVoice
   updated itself to 1.6.16: the new copy opened five seconds before the hidden one quit and kept
   its pill. The fix is checked with the test app and by replaying the sequence with FluidVoice by

@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5 (28 December 2026)
+
+- Unpill now comes in every language macOS does: 33 more, next to English and Spanish. Regional
+  versions such as Canadian French use the main one. The new ones are machine translated with
+  macOS's own names for things, and no native speaker has checked them yet. Corrections are welcome.
+- In Arabic and Hebrew the window runs from right to left, and the arrows in the picture at the top
+  now do too.
+- The note about browsers and document apps says where Only Restart When I Ask is: behind the …
+  button in the list. "In its menu" could be read as the menu of the browser itself.
+- The dialog for removing an app says plainly that removing it won't restart the app.
+
 ## 1.4 (28 December 2026)
 
 - Only Restart When I Ask, in the menu of an app's row. An automatic restart loses the file or link

@@ -55,6 +55,9 @@
 - Unpill brings its window to the front when it is opened by hand, also under `open -g`. A test
   copy that someone else's screen should not notice is started with `--args -startHidden YES`.
 - To see one language without changing the Mac's: `open build/Unpill.app --args -AppleLanguages "(es)"`.
+  For Arabic and Hebrew add `-AppleTextDirection YES -NSForceRightToLeftWritingDirection YES`, or
+  the window stays laid out from left to right.
+- A changed or new English text changes its key, so it needs all 35 languages in the same commit.
 - `open` hands its own environment to the app it opens. A test app that reopens itself from under
   `screen` must drop `STY` first, or the new copy looks as if Unpill had started it.
 - When an app quits, the change to `runningApplications` often no longer says which app it was

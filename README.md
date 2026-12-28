@@ -33,7 +33,7 @@ Unpill needs macOS 27.3 or later on an Apple silicon Mac.
 Unpill is not notarized by Apple, because that needs a paid developer membership. So macOS blocks
 it the first time and you have to allow it once by hand.
 
-1. Download `Unpill-1.4.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
+1. Download `Unpill-1.5.zip` from the [latest release](https://github.com/FirasAleem/unpill/releases/latest)
    and open the zip.
 2. Drag Unpill into your Applications folder.
 3. Open Unpill. macOS says "Unpill" Not Opened, because Apple could not verify it. Click Done.
@@ -170,8 +170,16 @@ you log out.
 
 ## Translating
 
-Unpill is in English and Spanish. It follows the language of your Mac. Another translation is
-welcome: it is one folder with two small text files, and needs no Xcode. The steps are in
+Unpill follows the language of your Mac. It is in English and in the other languages macOS comes
+in: Arabic, Catalan, Chinese (Simplified and Traditional), Croatian, Czech, Danish, Dutch, Finnish,
+French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay,
+Norwegian, Polish, Portuguese (Brazil and Portugal), Romanian, Russian, Slovak, Slovenian, Spanish,
+Swedish, Thai, Turkish, Ukrainian and Vietnamese.
+
+Spanish was translated by a person, apart from a few newer lines. All the others are machine
+translated, with macOS's own names for things like Control Center, and no native speaker has
+checked them yet. If something reads wrong in your language, an issue or a pull request is very
+welcome. A language is one folder with two small text files, and needs no Xcode. The steps are in
 [Localization/README.md](Localization/README.md).
 
 ## Credits
