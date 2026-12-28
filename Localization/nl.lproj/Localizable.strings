@@ -45,6 +45,9 @@
 "Uninstall" = "Verwijder";
 "Cancel" = "Annuleer";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Wel de stip, niet de capsule.";
+
 /* The menu bar */
 "About Unpill" = "Over Unpill";
 "Uninstall Unpill…" = "Verwijder Unpill…";

@@ -45,6 +45,9 @@
 "Uninstall" = "アンインストール";
 "Cancel" = "キャンセル";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "ドットは見せる。カプセルは見せない。";
+
 /* The menu bar */
 "About Unpill" = "Unpillについて";
 "Uninstall Unpill…" = "Unpillをアンインストール…";

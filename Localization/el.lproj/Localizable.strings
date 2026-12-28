@@ -45,6 +45,9 @@
 "Uninstall" = "Απεγκατάσταση";
 "Cancel" = "Ακύρωση";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Δείχνει την κουκκίδα, όχι την κάψουλα.";
+
 /* The menu bar */
 "About Unpill" = "Πληροφορίες – Unpill";
 "Uninstall Unpill…" = "Απεγκατάσταση «Unpill»…";

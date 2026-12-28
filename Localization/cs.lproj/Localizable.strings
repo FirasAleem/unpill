@@ -45,6 +45,9 @@
 "Uninstall" = "Odinstalovat";
 "Cancel" = "Zrušit";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Tečka ano, kapsle ne.";
+
 /* The menu bar */
 "About Unpill" = "O aplikaci Unpill";
 "Uninstall Unpill…" = "Odinstalovat aplikaci Unpill…";

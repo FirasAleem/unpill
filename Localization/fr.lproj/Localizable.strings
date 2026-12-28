@@ -45,6 +45,9 @@
 "Uninstall" = "Désinstaller";
 "Cancel" = "Annuler";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Le point, oui. La capsule, non.";
+
 /* The menu bar */
 "About Unpill" = "À propos d’Unpill";
 "Uninstall Unpill…" = "Désinstaller Unpill…";

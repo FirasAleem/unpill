@@ -64,6 +64,8 @@ No permissions are needed and no system setting is changed. SIP stays on.
   would be in a different one. System terms and standard menu items are macOS's own, read from its
   string tables. "Pill" is the word for a capsule in most languages, because the word for a pill
   often means the contraceptive one.
+- The copyright line is the one in LICENSE, set in Info.plist and not translated. The motto above it
+  in the About panel is a text like any other.
 - A machine translated file says so in its first lines and in the README, until a native speaker
   has read it.
 
@@ -161,7 +163,8 @@ was not a real update: no updater replaced the app in between.
 - Any language other than English by a native speaker, apart from the Spanish of 1.3.
 - A Mac that is set to Arabic or Hebrew. If only Unpill is set to one of them, the window buttons
   may stay on the left and leave a gap beside the title. macOS places both.
-- The menus and the About panel in the new languages.
+- The menus in the new languages. The About panel was looked at in English, Arabic, Greek and
+  Hungarian.
 - A real app updating itself under 1.3. The failure was seen once, under 1.2, when FluidVoice
   updated itself to 1.6.16: the new copy opened five seconds before the hidden one quit and kept
   its pill. The fix is checked with the test app and by replaying the sequence with FluidVoice by

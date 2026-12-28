@@ -45,6 +45,9 @@
 "Uninstall" = "Desinstal·la";
 "Cancel" = "Cancel·la";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "El punt sí, la píndola no.";
+
 /* The menu bar */
 "About Unpill" = "Sobre l’app Unpill";
 "Uninstall Unpill…" = "Desinstal·la l’app Unpill…";

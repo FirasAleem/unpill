@@ -45,6 +45,9 @@
 "Uninstall" = "Yüklemeyi Kaldır";
 "Cancel" = "Vazgeç";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Nokta kalır, kapsül gider.";
+
 /* The menu bar */
 "About Unpill" = "Unpill Hakkında";
 "Uninstall Unpill…" = "Unpill Yüklemesini Kaldır…";

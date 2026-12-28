@@ -45,6 +45,9 @@
 "Uninstall" = "إلغاء التثبيت";
 "Cancel" = "إلغاء";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "يُظهر النقطة، لا الكبسولة.";
+
 /* The menu bar */
 "About Unpill" = "حول Unpill";
 "Uninstall Unpill…" = "إلغاء تثبيت Unpill…";

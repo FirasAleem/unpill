@@ -45,6 +45,9 @@
 "Uninstall" = "הסרה";
 "Cancel" = "ביטול";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "מציג את הנקודה, לא את הקפסולה.";
+
 /* The menu bar */
 "About Unpill" = "מידע על ״Unpill״";
 "Uninstall Unpill…" = "הסרת ״Unpill״…";

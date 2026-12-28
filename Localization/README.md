@@ -1,7 +1,7 @@
 # Translating Unpill
 
 All of Unpill's text is in one folder per language. English is `en.lproj`, Spanish is `es.lproj`
-and so on. A new language is one more folder with the same two files.
+and so on. A new language is one more folder with the same file.
 
 ## Correcting a language
 
@@ -14,7 +14,7 @@ the note at the top as well. An issue with the better wording is just as good as
 
 1. Copy `en.lproj` to a folder named after your language, for example `es.lproj` for Spanish,
    `pt-BR.lproj` for Brazilian Portuguese or `zh-Hans.lproj` for Simplified Chinese.
-2. In `Localizable.strings` and `InfoPlist.strings`, translate the text on the right of each `=`.
+2. In `Localizable.strings`, translate the text on the right of each `=`.
    Leave the left side as it is: it is how Unpill finds the line.
 3. Some lines contain `%@`. That is where the name of an app goes, so keep it in the translation.
 4. Check your work. This fails with a list if a line is missing, empty or has lost its `%@`:

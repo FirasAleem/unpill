@@ -45,6 +45,9 @@
 "Uninstall" = "Gỡ cài đặt";
 "Cancel" = "Hủy";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Hiện chấm, không hiện viên nang.";
+
 /* The menu bar */
 "About Unpill" = "Giới thiệu về Unpill";
 "Uninstall Unpill…" = "Gỡ cài đặt Unpill…";

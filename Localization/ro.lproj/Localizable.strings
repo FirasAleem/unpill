@@ -45,6 +45,9 @@
 "Uninstall" = "Dezinstalați";
 "Cancel" = "Anulați";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Rămâne punctul, dispare pastila.";
+
 /* The menu bar */
 "About Unpill" = "Despre Unpill";
 "Uninstall Unpill…" = "Dezinstalați Unpill…";

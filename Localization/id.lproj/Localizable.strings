@@ -45,6 +45,9 @@
 "Uninstall" = "Copot";
 "Cancel" = "Batalkan";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Titiknya tampak, kapsulnya tidak.";
+
 /* The menu bar */
 "About Unpill" = "Mengenai Unpill";
 "Uninstall Unpill…" = "Copot Unpill…";

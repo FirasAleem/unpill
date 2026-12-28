@@ -45,6 +45,9 @@
 "Uninstall" = "Eltávolítás";
 "Cancel" = "Mégsem";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "A pontot mutatja, nem a kapszulát.";
+
 /* The menu bar */
 "About Unpill" = "Az Unpill névjegye";
 "Uninstall Unpill…" = "Az Unpill eltávolítása…";

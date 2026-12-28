@@ -45,6 +45,9 @@
 "Uninstall" = "अनइंस्टॉल करें";
 "Cancel" = "रद्द करें";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "बिंदु दिखाए, कैप्सूल नहीं।";
+
 /* The menu bar */
 "About Unpill" = "Unpill परिचय";
 "Uninstall Unpill…" = "Unpill अनइंस्टॉल करें…";

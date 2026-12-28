@@ -45,6 +45,9 @@
 "Uninstall" = "Avinstaller";
 "Cancel" = "Avbryt";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Viser prikken, ikke kapselen.";
+
 /* The menu bar */
 "About Unpill" = "Om Unpill";
 "Uninstall Unpill…" = "Avinstaller Unpill…";

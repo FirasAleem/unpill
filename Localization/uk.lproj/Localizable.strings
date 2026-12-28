@@ -45,6 +45,9 @@
 "Uninstall" = "Деінсталювати";
 "Cancel" = "Скасувати";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Крапка є, капсули немає.";
+
 /* The menu bar */
 "About Unpill" = "Про програму «Unpill»";
 "Uninstall Unpill…" = "Деінсталювати Unpill…";

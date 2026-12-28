@@ -179,7 +179,7 @@ Swedish, Thai, Turkish, Ukrainian and Vietnamese.
 Spanish was translated by a person, apart from a few newer lines. All the others are machine
 translated, with macOS's own names for things like Control Center, and no native speaker has
 checked them yet. If something reads wrong in your language, an issue or a pull request is very
-welcome. A language is one folder with two small text files, and needs no Xcode. The steps are in
+welcome. A language is one folder with one small text file, and needs no Xcode. The steps are in
 [Localization/README.md](Localization/README.md).
 
 ## Credits

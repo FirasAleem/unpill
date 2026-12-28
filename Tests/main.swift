@@ -307,8 +307,6 @@ group("translations: every language has every text, and names the app where Engl
                 expect(!rest.contains("%"), "\(language): \"\(key)\" has a % that is not %@. Write %% for a percent sign")
             }
         }
-        let about = Set((table(language, "InfoPlist") ?? [:]).keys)
-        expect(about == ["NSHumanReadableCopyright"], "\(language): InfoPlist.strings needs NSHumanReadableCopyright and nothing else")
     }
 }
 

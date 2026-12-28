@@ -45,6 +45,9 @@
 "Uninstall" = "Удалить";
 "Cancel" = "Отменить";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Точка есть, капсулы нет.";
+
 /* The menu bar */
 "About Unpill" = "О приложении «Unpill»";
 "Uninstall Unpill…" = "Удалить Unpill…";

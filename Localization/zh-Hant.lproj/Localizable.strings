@@ -45,6 +45,9 @@
 "Uninstall" = "解除安裝";
 "Cancel" = "取消";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "留下圓點，收起膠囊。";
+
 /* The menu bar */
 "About Unpill" = "關於Unpill";
 "Uninstall Unpill…" = "解除安裝Unpill…";

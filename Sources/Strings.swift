@@ -47,6 +47,9 @@ enum Strings: String, CaseIterable {
     case uninstall = "Uninstall"
     case cancel = "Cancel"
 
+    // The line under the version in About Unpill
+    case motto = "Shows the dot, not the pill."
+
     // The menu bar
     case aboutUnpill = "About Unpill"
     case uninstallUnpill = "Uninstall Unpill…"

@@ -45,6 +45,9 @@
 "Uninstall" = "ถอนการติดตั้ง";
 "Cancel" = "ยกเลิก";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "เห็นแค่จุด ไม่เห็นแคปซูล";
+
 /* The menu bar */
 "About Unpill" = "เกี่ยวกับ Unpill";
 "Uninstall Unpill…" = "ถอนการติดตั้ง Unpill…";

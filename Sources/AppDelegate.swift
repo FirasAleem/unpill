@@ -46,6 +46,19 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         NSApp.setActivationPolicy(.accessory)
     }
 
+    /// The standard panel, with the motto between the version and the copyright line. The
+    /// copyright line comes from Info.plist and is the same in every language.
+    @objc func showAbout(_ sender: Any?) {
+        let centered = NSMutableParagraphStyle()
+        centered.alignment = .center
+        let motto = NSAttributedString(string: Strings.motto.text, attributes: [
+            .font: NSFont.systemFont(ofSize: NSFont.smallSystemFontSize),
+            .foregroundColor: NSColor.labelColor,
+            .paragraphStyle: centered,
+        ])
+        NSApp.orderFrontStandardAboutPanel(options: [.credits: motto])
+    }
+
     @objc func addApp(_ sender: Any?) {
         showWindow()
         model.chooseApp()
@@ -115,7 +128,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let main = NSMenu()
 
         let appMenu = NSMenu()
-        appMenu.addItem(withTitle: Strings.aboutUnpill.text, action: #selector(NSApplication.orderFrontStandardAboutPanel(_:)), keyEquivalent: "")
+        appMenu.addItem(withTitle: Strings.aboutUnpill.text, action: #selector(showAbout(_:)), keyEquivalent: "").target = self
         appMenu.addItem(.separator())
         appMenu.addItem(withTitle: Strings.uninstallUnpill.text, action: #selector(uninstall(_:)), keyEquivalent: "").target = self
         appMenu.addItem(.separator())

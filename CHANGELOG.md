@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- About Unpill shows the copyright line, © 2026 Firas A. MIT License, under the motto.
+- A translation is one text file instead of two.
+
 ## 1.5 (28 December 2026)
 
 - Unpill now comes in every language macOS does: 33 more, next to English and Spanish. Regional

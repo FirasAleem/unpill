@@ -45,6 +45,9 @@
 "Uninstall" = "Odstrani";
 "Cancel" = "Prekliči";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "Pika ostane, kapsula izgine.";
+
 /* The menu bar */
 "About Unpill" = "O aplikaciji Unpill";
 "Uninstall Unpill…" = "Odstrani aplikacijo Unpill …";

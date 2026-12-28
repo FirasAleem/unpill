@@ -45,6 +45,9 @@
 "Uninstall" = "제거";
 "Cancel" = "취소";
 
+/* The line under the version in About Unpill */
+"Shows the dot, not the pill." = "점은 보이고, 캡슐은 안 보이고.";
+
 /* The menu bar */
 "About Unpill" = "Unpill에 관하여";
 "Uninstall Unpill…" = "Unpill 제거…";
