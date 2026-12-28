@@ -1,0 +1,58 @@
+/* Unpill, Dutch (Nederlands). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Nog geen apps. Voeg een app toe om de capsule ervan te verbergen.";
+"Add App…" = "Voeg app toe…";
+"Hide the Pill For" = "Verberg de capsule voor";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Zolang de capsule van een app is verborgen, vermeldt macOS de naam van die app niet meer wanneer de app de microfoon, de camera of het scherm gebruikt. De gekleurde stip in de menubalk, of het groene lampje naast een ingebouwde camera, laat nog steeds zien dat er iets in gebruik is, en in het bedieningspaneel staat dit vermeld als 'Systeem'. Ook heb je voor die app het microfoonmodusmenu van de capsule niet meer.";
+"Only Restart When I Ask" = "Herstart alleen als ik erom vraag";
+"Open at Login" = "Open bij inloggen";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill blijft actief als dit venster wordt gesloten. Ingeschakelde apps worden normaal gesproken één keer herstart wanneer ze worden geopend. Klik voor een browser of een app waarmee je documenten opent op de bijbehorende knop '…' in de lijst hierboven en kies 'Herstart alleen als ik erom vraag', zodat Unpill het openen van een bestand of link niet onderbreekt.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS heeft de wijziging niet geaccepteerd. Controleer 'Inlogonderdelen' in Systeeminstellingen.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill verwijdert de capsules voor camera, microfoon en schermdeling uit de menubalk. Alleen de kleine gekleurde stip blijft over.";
+
+/* A row */
+"Restart" = "Herstart";
+"Try Again" = "Probeer opnieuw";
+"Quit %@ and open it again" = "Stop %@ en open de app opnieuw";
+"Show in Finder" = "Toon in Finder";
+"Remove from List" = "Verwijder uit lijst";
+"More for %@" = "Meer opties voor %@";
+"Can’t find this app any more" = "Deze app is niet meer te vinden";
+"Restarting…" = "Herstarten…";
+"Couldn’t open it without the pill" = "Openen zonder de capsule is niet gelukt";
+"Not open" = "Niet geopend";
+"Checking app status…" = "Status van app controleren…";
+"Remove %@ from the list?" = "%@ uit de lijst verwijderen?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Als je de app uit de lijst verwijdert, wordt de app niet herstart. Als er een exemplaar actief is via Unpill, stop je dat en open je de app weer normaal wanneer het je uitkomt. De naam van de app staat dan weer in het bedieningspaneel en de microfoonmodi die de app ondersteunt, zijn weer beschikbaar.";
+"Running through Unpill" = "Actief via Unpill";
+"Opened normally" = "Normaal geopend";
+"Restart to hide the pill" = "Herstart om de capsule te verbergen";
+"Restart to show the pill again" = "Herstart om de capsule weer te tonen";
+
+/* Choosing an app */
+"Add" = "Voeg toe";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Kies een app waarvan je de capsule voor microfoon, camera en scherm wilt verbergen.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Verplaats Unpill eerst naar de map 'Apps'";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS voert deze kopie uit vanaf een tijdelijke plek, dus Unpill kan van hieruit niet bij het inloggen worden geopend. Stop Unpill, sleep de app in de Finder naar de map 'Apps' en open de app vervolgens vanuit die map.";
+"Quit" = "Stop";
+"Uninstall Unpill?" = "Unpill verwijderen?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Hiermee worden de instellingen en het inlogonderdeel van Unpill verwijderd en wordt Unpill naar de prullenmand verplaatst. Apps die zijn geopend met een verborgen capsule, blijven zo totdat je ze stopt. Daarna worden ze weer op de gebruikelijke manier geopend, met de capsule.";
+"Uninstall" = "Verwijder";
+"Cancel" = "Annuleer";
+
+/* The menu bar */
+"About Unpill" = "Over Unpill";
+"Uninstall Unpill…" = "Verwijder Unpill…";
+"Hide Unpill" = "Verberg Unpill";
+"Hide Others" = "Verberg andere";
+"Show All" = "Toon alle";
+"Quit Unpill" = "Stop Unpill";
+"File" = "Archief";
+"Close Window" = "Sluit venster";
+"Window" = "Venster";
+"Minimize" = "Minimaliseer";

@@ -11,7 +11,7 @@ enum Strings: String, CaseIterable {
     case listFooter = "While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app."
     case manualRestartsOnly = "Only Restart When I Ask"
     case openAtLogin = "Open at Login"
-    case loginFooter = "Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, choose Only Restart When I Ask in its menu so Unpill won’t interrupt a file or link as it opens."
+    case loginFooter = "Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens."
     case loginProblem = "macOS didn’t accept the change. Check Login Items in System Settings."
     case picture = "Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left."
 
@@ -28,7 +28,7 @@ enum Strings: String, CaseIterable {
     case notOpen = "Not open"
     case checkingStatus = "Checking app status…"
     case removeQuestion = "Remove %@ from the list?"
-    case removalExplanation = "Removing it won’t request a restart. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports."
+    case removalExplanation = "Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports."
     case runningThroughUnpill = "Running through Unpill"
     case openedNormally = "Opened normally"
     case restartToHide = "Restart to hide the pill"

@@ -1,0 +1,58 @@
+/* Unpill, Portuguese, Portugal (português europeu). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Ainda não há aplicações. Adicione uma para ocultar a respetiva cápsula.";
+"Add App…" = "Adicionar aplicação…";
+"Hide the Pill For" = "Ocultar a cápsula de";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Enquanto a cápsula de uma aplicação está oculta, o macOS deixa de indicar o nome dessa aplicação quando esta utiliza o microfone, a câmara ou o ecrã. O ponto colorido na barra de menus, ou a luz verde junto a uma câmara integrada, continua a mostrar que algo está a ser utilizado, e a Central de controlo apresenta essa utilização como “Sistema”. Nessa aplicação, perde também o menu do modo do microfone incluído na cápsula.";
+"Only Restart When I Ask" = "Reiniciar só quando eu pedir";
+"Open at Login" = "Abrir ao iniciar sessão";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "O Unpill continua ativo depois de fechar esta janela. Normalmente, as aplicações ativadas são reiniciadas uma vez ao abrir. No caso de um navegador ou de uma aplicação de documentos, clique no respetivo botão “…” na lista acima e escolha “Reiniciar só quando eu pedir”, para que o Unpill não interrompa a abertura de um ficheiro ou de uma hiperligação.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "O macOS não aceitou a alteração. Consulte “Início de sessão e extensões” nas Definições do Sistema.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "O Unpill remove da barra de menus as cápsulas da câmara, do microfone e da partilha de ecrã. Fica apenas o pequeno ponto colorido.";
+
+/* A row */
+"Restart" = "Reiniciar";
+"Try Again" = "Voltar a tentar";
+"Quit %@ and open it again" = "Sair de %@ e voltar a abrir";
+"Show in Finder" = "Mostrar no Finder";
+"Remove from List" = "Remover da lista";
+"More for %@" = "Mais opções para %@";
+"Can’t find this app any more" = "Já não é possível encontrar esta aplicação";
+"Restarting…" = "A reiniciar…";
+"Couldn’t open it without the pill" = "Não foi possível abrir sem a cápsula";
+"Not open" = "Não está aberta";
+"Checking app status…" = "A verificar o estado da aplicação…";
+"Remove %@ from the list?" = "Remover %@ da lista?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Remover a aplicação da lista não a reinicia. Se uma cópia aberta através do Unpill estiver em execução, saia dessa cópia e volte a abrir a aplicação normalmente quando lhe for conveniente. Assim, o nome da aplicação volta a aparecer na Central de controlo e os modos do microfone que a aplicação suporta voltam a estar disponíveis.";
+"Running through Unpill" = "Aberta através do Unpill";
+"Opened normally" = "Aberta normalmente";
+"Restart to hide the pill" = "Reinicie para ocultar a cápsula";
+"Restart to show the pill again" = "Reinicie para voltar a mostrar a cápsula";
+
+/* Choosing an app */
+"Add" = "Adicionar";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Escolha uma aplicação cuja cápsula do microfone, da câmara e do ecrã pretende ocultar.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Mova primeiro o Unpill para a pasta Aplicações";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "O macOS está a executar esta cópia a partir de um local temporário, pelo que o Unpill não pode abrir ao iniciar sessão a partir desse local. Saia do Unpill, arraste-o para a pasta Aplicações no Finder e abra-o a partir dessa pasta.";
+"Quit" = "Sair";
+"Uninstall Unpill?" = "Desinstalar o Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Esta ação remove as definições do Unpill e o respetivo elemento de início de sessão, e move o Unpill para o Lixo. As aplicações que estiverem abertas com a cápsula oculta permanecem assim até sair delas. Depois disso, abrem da forma habitual, com a cápsula.";
+"Uninstall" = "Desinstalar";
+"Cancel" = "Cancelar";
+
+/* The menu bar */
+"About Unpill" = "Acerca do Unpill";
+"Uninstall Unpill…" = "Desinstalar Unpill…";
+"Hide Unpill" = "Ocultar Unpill";
+"Hide Others" = "Ocultar restantes";
+"Show All" = "Mostrar tudo";
+"Quit Unpill" = "Sair do Unpill";
+"File" = "Ficheiro";
+"Close Window" = "Fechar janela";
+"Window" = "Janela";
+"Minimize" = "Minimizar";

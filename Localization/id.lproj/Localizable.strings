@@ -1,0 +1,58 @@
+/* Unpill, Indonesian (Bahasa Indonesia). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Belum ada app. Tambahkan app untuk menyembunyikan kapsulnya.";
+"Add App…" = "Tambah App…";
+"Hide the Pill For" = "Sembunyikan Kapsul untuk";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Saat kapsul suatu app disembunyikan, macOS tidak lagi menyebutkan nama app tersebut ketika app menggunakan mikrofon, kamera, atau layar. Titik berwarna di bar menu, atau lampu hijau di samping kamera internal, tetap menunjukkan bahwa ada sesuatu yang sedang digunakan, dan Pusat Kontrol mencantumkannya sebagai “Sistem”. Anda juga kehilangan menu mode mik di kapsul untuk app tersebut.";
+"Only Restart When I Ask" = "Hanya Luncurkan Ulang Jika Saya Minta";
+"Open at Login" = "Buka saat Masuk";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill tetap aktif saat jendela ini ditutup. App yang diaktifkan biasanya diluncurkan ulang sekali saat dibuka. Untuk browser atau app dokumen, klik tombol “…” milik app tersebut di daftar di atas, lalu pilih “Hanya Luncurkan Ulang Jika Saya Minta” agar Unpill tidak mengganggu file atau tautan yang sedang dibuka.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS tidak menerima perubahan ini. Periksa Item Masuk di Pengaturan Sistem.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill menghilangkan kapsul kamera, mikrofon, dan berbagi layar dari bar menu. Hanya titik kecil berwarna yang tersisa.";
+
+/* A row */
+"Restart" = "Luncurkan Ulang";
+"Try Again" = "Coba Lagi";
+"Quit %@ and open it again" = "Tutup “%@” dan buka kembali";
+"Show in Finder" = "Tampilkan pada Finder";
+"Remove from List" = "Hapus dari Daftar";
+"More for %@" = "Pilihan lainnya untuk “%@”";
+"Can’t find this app any more" = "App ini tidak dapat ditemukan lagi";
+"Restarting…" = "Meluncurkan ulang…";
+"Couldn’t open it without the pill" = "Gagal dibuka tanpa kapsul";
+"Not open" = "Tidak terbuka";
+"Checking app status…" = "Memeriksa status app…";
+"Remove %@ from the list?" = "Hapus “%@” dari daftar?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Menghapus app dari daftar tidak akan meluncurkan ulang app. Jika app sedang berjalan melalui Unpill, tutup lalu buka kembali seperti biasa saat Anda siap. Nama app akan muncul lagi di Pusat Kontrol, begitu pula mode mik yang didukung app tersebut.";
+"Running through Unpill" = "Berjalan melalui Unpill";
+"Opened normally" = "Dibuka seperti biasa";
+"Restart to hide the pill" = "Luncurkan ulang untuk menyembunyikan kapsul";
+"Restart to show the pill again" = "Luncurkan ulang untuk menampilkan kapsul lagi";
+
+/* Choosing an app */
+"Add" = "Tambah";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Pilih app yang ingin Anda sembunyikan kapsul mikrofon, kamera, dan layarnya.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Pindahkan Unpill ke folder Aplikasi terlebih dahulu";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS menjalankan salinan ini dari lokasi sementara, sehingga Unpill tidak dapat dibuka saat masuk dari sini. Tutup Unpill, seret ke folder Aplikasi di Finder, lalu buka dari sana.";
+"Quit" = "Tutup";
+"Uninstall Unpill?" = "Copot Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Tindakan ini menghapus pengaturan dan item masuk Unpill, lalu memindahkan Unpill ke Tong Sampah. App yang terbuka dengan kapsul tersembunyi akan tetap seperti itu hingga Anda menutupnya. Setelah itu, app akan terbuka seperti biasa, dengan kapsulnya.";
+"Uninstall" = "Copot";
+"Cancel" = "Batalkan";
+
+/* The menu bar */
+"About Unpill" = "Mengenai Unpill";
+"Uninstall Unpill…" = "Copot Unpill…";
+"Hide Unpill" = "Sembunyikan Unpill";
+"Hide Others" = "Sembunyikan Lainnya";
+"Show All" = "Tampilkan Semua";
+"Quit Unpill" = "Tutup Unpill";
+"File" = "File";
+"Close Window" = "Tutup Jendela";
+"Window" = "Jendela";
+"Minimize" = "Minikan";

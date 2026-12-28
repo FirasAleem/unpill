@@ -1,7 +1,16 @@
 # Translating Unpill
 
-All of Unpill's text is in one folder per language. English is `en.lproj` and Spanish is
-`es.lproj`. A new language is one more folder with the same two files.
+All of Unpill's text is in one folder per language. English is `en.lproj`, Spanish is `es.lproj`
+and so on. A new language is one more folder with the same two files.
+
+## Correcting a language
+
+Most languages are machine translated, and the first lines of the file say so. If you speak one of
+them, change whatever reads wrong on the right of the `=` in its `Localizable.strings`, then
+continue with step 4 below. Fixing a single line helps too. If you have read the whole file, change
+the note at the top as well. An issue with the better wording is just as good as a pull request.
+
+## Adding a language
 
 1. Copy `en.lproj` to a folder named after your language, for example `es.lproj` for Spanish,
    `pt-BR.lproj` for Brazilian Portuguese or `zh-Hans.lproj` for Simplified Chinese.
@@ -34,6 +43,12 @@ Every text is a case of `Strings` in `Sources/Strings.swift`, and its English wo
 key. Add the case, add the same line to `en.lproj/Localizable.strings`, and use it as
 `Strings.yourCase.text`. The test fails if the two lists differ, or if a text is written straight
 into the interface code. Other languages then need the new line too.
+
+Two texts depend on each other: the note under Open at Login names the menu item Only Restart When I
+Ask, and the test checks that it does so word for word in every language.
+
+In Arabic and Hebrew the invisible characters U+2068 and U+2069 around `%@` keep an app name that
+ends in a symbol, such as Disney+, in the right order. Leave them there.
 
 ## Why not a String Catalog
 

@@ -25,7 +25,9 @@ for (state, off, on, warn) in cases {
 }
 
 let expected = Set(Strings.allCases.map(\.rawValue))
-for language in ["en", "es"] {
+let languages = try FileManager.default.contentsOfDirectory(atPath: "Localization").filter { $0.hasSuffix(".lproj") }.map { String($0.dropLast(6)) }.sorted()
+expect(languages.contains("en") && languages.count > 1, "no translations found")
+for language in languages {
     let path = URL(fileURLWithPath: "Localization/\(language).lproj/Localizable.strings")
     let table = try PropertyListSerialization.propertyList(from: Data(contentsOf: path), format: nil) as! [String: String]
     expect(Set(table.keys) == expected, "\(language) has the wrong keys")

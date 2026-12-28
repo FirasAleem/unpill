@@ -1,0 +1,58 @@
+/* Unpill, Vietnamese (Tiếng Việt). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Chưa có ứng dụng nào. Hãy thêm ứng dụng để ẩn viên nang của ứng dụng đó.";
+"Add App…" = "Thêm ứng dụng…";
+"Hide the Pill For" = "Ẩn viên nang cho";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Khi viên nang của một ứng dụng bị ẩn, macOS không còn nêu tên ứng dụng đó mỗi khi ứng dụng sử dụng micrô, camera hoặc màn hình. Chấm màu trên thanh menu hoặc đèn màu lục bên cạnh camera tích hợp vẫn cho biết có thứ gì đó đang được sử dụng và Trung tâm điều khiển sẽ liệt kê mục đó là “Hệ thống”. Bạn cũng không còn menu chế độ mic trong viên nang cho ứng dụng đó.";
+"Only Restart When I Ask" = "Chỉ khởi chạy lại khi tôi yêu cầu";
+"Open at Login" = "Mở khi đăng nhập";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill vẫn bật khi bạn đóng cửa sổ này. Các ứng dụng được bật trong danh sách thường khởi chạy lại một lần khi mở. Với trình duyệt hoặc ứng dụng tài liệu, hãy bấm vào nút “…” của ứng dụng đó trong danh sách ở trên và chọn “Chỉ khởi chạy lại khi tôi yêu cầu” để Unpill không làm gián đoạn việc mở tệp hoặc liên kết.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS không chấp nhận thay đổi. Hãy kiểm tra Mục đăng nhập trong Cài đặt hệ thống.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill loại bỏ các viên nang camera, micrô và chia sẻ màn hình khỏi thanh menu. Chỉ còn lại chấm màu nhỏ.";
+
+/* A row */
+"Restart" = "Khởi chạy lại";
+"Try Again" = "Thử lại";
+"Quit %@ and open it again" = "Thoát “%@” và mở lại";
+"Show in Finder" = "Hiển thị trong Finder";
+"Remove from List" = "Xóa khỏi danh sách";
+"More for %@" = "Tùy chọn khác cho “%@”";
+"Can’t find this app any more" = "Không còn tìm thấy ứng dụng này";
+"Restarting…" = "Đang khởi chạy lại…";
+"Couldn’t open it without the pill" = "Không thể mở với viên nang bị ẩn";
+"Not open" = "Chưa mở";
+"Checking app status…" = "Đang kiểm tra trạng thái ứng dụng…";
+"Remove %@ from the list?" = "Xóa “%@” khỏi danh sách?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Việc xóa khỏi danh sách sẽ không khởi chạy lại ứng dụng. Nếu ứng dụng đang chạy qua Unpill, hãy thoát và mở lại theo cách thông thường khi bạn sẵn sàng. Khi đó, tên ứng dụng sẽ hiển thị lại trong Trung tâm điều khiển và bạn có thể dùng lại các chế độ mic mà ứng dụng hỗ trợ.";
+"Running through Unpill" = "Đang chạy qua Unpill";
+"Opened normally" = "Đã mở theo cách thông thường";
+"Restart to hide the pill" = "Khởi chạy lại để ẩn viên nang";
+"Restart to show the pill again" = "Khởi chạy lại để hiển thị lại viên nang";
+
+/* Choosing an app */
+"Add" = "Thêm";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Chọn ứng dụng mà bạn muốn ẩn viên nang micrô, camera và màn hình.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Trước tiên, hãy chuyển Unpill vào thư mục Ứng dụng";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS đang chạy bản sao này từ một vị trí tạm thời nên Unpill không thể mở khi đăng nhập từ đây. Hãy thoát Unpill, kéo Unpill vào thư mục Ứng dụng trong Finder, rồi mở từ đó.";
+"Quit" = "Thoát";
+"Uninstall Unpill?" = "Gỡ cài đặt Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Thao tác này sẽ xóa cài đặt và mục đăng nhập của Unpill, đồng thời chuyển Unpill vào Thùng rác. Những ứng dụng đang mở với viên nang bị ẩn sẽ giữ nguyên như vậy cho đến khi bạn thoát. Sau đó, chúng sẽ mở theo cách thông thường và có viên nang.";
+"Uninstall" = "Gỡ cài đặt";
+"Cancel" = "Hủy";
+
+/* The menu bar */
+"About Unpill" = "Giới thiệu về Unpill";
+"Uninstall Unpill…" = "Gỡ cài đặt Unpill…";
+"Hide Unpill" = "Ẩn Unpill";
+"Hide Others" = "Ẩn các Mục khác";
+"Show All" = "Hiển thị tất cả";
+"Quit Unpill" = "Thoát Unpill";
+"File" = "Tệp";
+"Close Window" = "Đóng cửa sổ";
+"Window" = "Cửa sổ";
+"Minimize" = "Thu nhỏ";

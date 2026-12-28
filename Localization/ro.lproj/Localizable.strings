@@ -1,0 +1,58 @@
+/* Unpill, Romanian (română). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Nicio aplicație deocamdată. Adăugați una pentru a-i ascunde pastila.";
+"Add App…" = "Adăugați o aplicație…";
+"Hide the Pill For" = "Ascundeți pastila pentru";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Cât timp pastila unei aplicații este ascunsă, macOS nu mai indică numele aplicației respective când aceasta utilizează microfonul, camera sau ecranul. Punctul colorat din bara de meniu sau lumina verde de lângă o cameră integrată arată în continuare că ceva este în uz, iar Centrul de control afișează această utilizare ca „Sistem”. Pentru aplicația respectivă pierdeți și meniul cu modurile de microfon din pastilă.";
+"Only Restart When I Ask" = "Relansați doar la cererea mea";
+"Open at Login" = "Deschideți la login";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill rămâne în funcțiune după închiderea acestei ferestre. În mod normal, aplicațiile activate sunt relansate o dată, la deschidere. Pentru un browser sau o aplicație de documente, faceți clic pe butonul „…” corespunzător din lista de mai sus și alegeți „Relansați doar la cererea mea”, pentru ca Unpill să nu întrerupă deschiderea unui fișier sau a unui link.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS nu a acceptat modificarea. Verificați „Lansare la login și extensii” în Configurări sistem.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill elimină din bara de meniu pastilele pentru cameră, microfon și partajarea ecranului. Rămâne doar punctul mic colorat.";
+
+/* A row */
+"Restart" = "Relansați";
+"Try Again" = "Reîncercați";
+"Quit %@ and open it again" = "Închideți aplicația %@ și redeschideți-o";
+"Show in Finder" = "Afișați în Finder";
+"Remove from List" = "Eliminați din listă";
+"More for %@" = "Mai multe opțiuni pentru %@";
+"Can’t find this app any more" = "Această aplicație nu mai poate fi găsită";
+"Restarting…" = "Se relansează…";
+"Couldn’t open it without the pill" = "Nu a putut fi deschisă fără pastilă";
+"Not open" = "Nu este deschisă";
+"Checking app status…" = "Se verifică starea aplicației…";
+"Remove %@ from the list?" = "Doriți să eliminați %@ din listă?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Eliminarea din listă nu relansează aplicația. Dacă rulează o copie deschisă prin Unpill, închideți-o și redeschideți-o în mod obișnuit când doriți. Astfel, numele aplicației va apărea din nou în Centrul de control și vor reveni modurile de microfon acceptate de aplicație.";
+"Running through Unpill" = "Deschisă prin Unpill";
+"Opened normally" = "Deschisă în mod obișnuit";
+"Restart to hide the pill" = "Relansați pentru a ascunde pastila";
+"Restart to show the pill again" = "Relansați pentru a afișa din nou pastila";
+
+/* Choosing an app */
+"Add" = "Adăugați";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Alegeți o aplicație pentru care doriți să ascundeți pastila microfonului, a camerei și a ecranului.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Mutați mai întâi Unpill în dosarul Aplicații";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS rulează această copie dintr-o locație temporară, așa că Unpill nu se poate deschide de aici la login. Închideți aplicația Unpill, trageți-o în dosarul Aplicații din Finder, apoi deschideți-o de acolo.";
+"Quit" = "Închideți aplicația";
+"Uninstall Unpill?" = "Doriți să dezinstalați Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Această acțiune elimină configurările aplicației Unpill și articolul ei de lansare la login și mută aplicația în Coș. Aplicațiile deschise cu pastila ascunsă rămân așa până când le închideți. După aceea, se deschid ca de obicei, cu pastila.";
+"Uninstall" = "Dezinstalați";
+"Cancel" = "Anulați";
+
+/* The menu bar */
+"About Unpill" = "Despre Unpill";
+"Uninstall Unpill…" = "Dezinstalați Unpill…";
+"Hide Unpill" = "Ascundeți Unpill";
+"Hide Others" = "Ascundeți restul";
+"Show All" = "Afișați tot";
+"Quit Unpill" = "Închideți aplicația Unpill";
+"File" = "Fișier";
+"Close Window" = "Închideți fereastra";
+"Window" = "Fereastră";
+"Minimize" = "Minimizați";

@@ -1,0 +1,58 @@
+/* Unpill, Korean (한국어). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "아직 앱이 없습니다. 앱을 추가하여 해당 앱의 캡슐을 가리십시오.";
+"Add App…" = "앱 추가…";
+"Hide the Pill For" = "캡슐을 가릴 앱";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "앱의 캡슐이 가려져 있는 동안에는 해당 앱이 마이크, 카메라 또는 화면을 사용해도 macOS가 더 이상 앱 이름을 표시하지 않습니다. 메뉴 막대의 색상 점이나 내장 카메라 옆의 녹색 표시등은 무언가가 사용 중임을 계속 보여 주며, 제어 센터에는 ‘시스템’으로 표시됩니다. 또한 해당 앱에서는 캡슐에 있는 마이크 모드 메뉴도 사용할 수 없게 됩니다.";
+"Only Restart When I Ask" = "내가 요청할 때만 재실행";
+"Open at Login" = "로그인 시 열기";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "이 윈도우를 닫아도 Unpill은 계속 켜져 있습니다. 활성화한 앱은 열릴 때 보통 한 번 재실행됩니다. 브라우저나 문서 앱의 경우 위 목록에서 해당 앱의 ‘…’ 버튼을 클릭하고 ‘내가 요청할 때만 재실행’을 선택하면 파일이나 링크가 열리는 동안 Unpill이 방해하지 않습니다.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS에서 변경 사항을 허용하지 않았습니다. 시스템 설정에서 로그인 항목을 확인하십시오.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill은 메뉴 막대에서 카메라, 마이크 및 화면 공유 캡슐을 없앱니다. 작은 색상 점만 남습니다.";
+
+/* A row */
+"Restart" = "재실행";
+"Try Again" = "다시 시도";
+"Quit %@ and open it again" = "‘%@’ 앱을 종료하고 다시 열기";
+"Show in Finder" = "Finder에서 보기";
+"Remove from List" = "목록에서 제거";
+"More for %@" = "‘%@’ 앱의 추가 옵션";
+"Can’t find this app any more" = "이 앱을 더 이상 찾을 수 없음";
+"Restarting…" = "재실행 중…";
+"Couldn’t open it without the pill" = "캡슐 없이 열지 못함";
+"Not open" = "열려 있지 않음";
+"Checking app status…" = "앱 상태 확인 중…";
+"Remove %@ from the list?" = "목록에서 ‘%@’ 앱을 제거하겠습니까?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "목록에서 제거해도 앱이 재실행되지 않습니다. 앱이 Unpill을 통해 실행 중이라면 편할 때 종료한 다음 일반적인 방법으로 다시 여십시오. 그러면 제어 센터에 앱 이름이 다시 표시되고 앱이 지원하는 마이크 모드도 다시 사용할 수 있습니다.";
+"Running through Unpill" = "Unpill을 통해 실행 중";
+"Opened normally" = "일반적인 방법으로 열림";
+"Restart to hide the pill" = "재실행하면 캡슐이 가려짐";
+"Restart to show the pill again" = "재실행하면 캡슐이 다시 표시됨";
+
+/* Choosing an app */
+"Add" = "추가";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "마이크, 카메라 및 화면 캡슐을 가릴 앱을 선택하십시오.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "먼저 Unpill을 응용 프로그램 폴더로 이동하십시오";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS가 이 Unpill을 임시 위치에서 실행하고 있으므로 여기에서는 로그인 시 열 수 없습니다. Unpill을 종료하고 Finder에서 응용 프로그램 폴더로 드래그한 다음 그곳에서 여십시오.";
+"Quit" = "종료";
+"Uninstall Unpill?" = "Unpill을 제거하겠습니까?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Unpill의 설정과 로그인 항목이 제거되고 Unpill이 휴지통으로 이동합니다. 캡슐이 가려진 상태로 열려 있는 앱은 종료할 때까지 그대로 유지됩니다. 그 후에는 일반적인 방법으로 열리며 캡슐이 표시됩니다.";
+"Uninstall" = "제거";
+"Cancel" = "취소";
+
+/* The menu bar */
+"About Unpill" = "Unpill에 관하여";
+"Uninstall Unpill…" = "Unpill 제거…";
+"Hide Unpill" = "Unpill 가리기";
+"Hide Others" = "기타 가리기";
+"Show All" = "모두 보기";
+"Quit Unpill" = "Unpill 종료";
+"File" = "파일";
+"Close Window" = "윈도우 닫기";
+"Window" = "윈도우";
+"Minimize" = "최소화";

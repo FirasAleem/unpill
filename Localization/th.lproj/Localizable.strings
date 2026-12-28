@@ -1,0 +1,58 @@
+/* Unpill, Thai (ไทย). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "ยังไม่มีแอป เพิ่มแอปเพื่อซ่อนแคปซูลของแอปนั้น";
+"Add App…" = "เพิ่มแอป…";
+"Hide the Pill For" = "ซ่อนแคปซูลสำหรับ";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "ขณะที่แคปซูลของแอปซ่อนอยู่ macOS จะไม่บอกชื่อแอปนั้นอีกต่อไปเมื่อแอปใช้ไมโครโฟน กล้อง หรือหน้าจอ จุดสีในแถบเมนูหรือไฟสีเขียวข้างกล้องในตัวจะยังคงแสดงว่ามีบางอย่างถูกใช้อยู่ และศูนย์ควบคุมจะแสดงรายการนั้นเป็น “ระบบ” นอกจากนี้ คุณจะไม่มีเมนูโหมดไมค์ในแคปซูลสำหรับแอปนั้นด้วย";
+"Only Restart When I Ask" = "เปิดใหม่เมื่อฉันสั่งเท่านั้น";
+"Open at Login" = "เปิดเมื่อเข้าสู่ระบบ";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill จะยังคงเปิดใช้อยู่เมื่อปิดหน้าต่างนี้ โดยปกติแล้ว แอปที่เปิดสวิตช์ไว้จะถูกปิดแล้วเปิดใหม่หนึ่งครั้งเมื่อคุณเปิดแอป สำหรับเบราว์เซอร์หรือแอปเอกสาร ให้คลิกปุ่ม “…” ของแอปนั้นในลิสต์ด้านบน แล้วเลือก “เปิดใหม่เมื่อฉันสั่งเท่านั้น” เพื่อไม่ให้ Unpill ขัดจังหวะขณะเปิดไฟล์หรือลิงก์";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS ไม่ยอมรับการเปลี่ยนแปลง ให้ตรวจสอบรายการเข้าสู่ระบบในการตั้งค่าระบบ";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill จะเอาแคปซูลของกล้อง ไมโครโฟน และการแชร์หน้าจอออกจากแถบเมนู เหลือไว้เพียงจุดสีเล็กๆ";
+
+/* A row */
+"Restart" = "เปิดใหม่";
+"Try Again" = "ลองอีกครั้ง";
+"Quit %@ and open it again" = "ออกจาก “%@” แล้วเปิดใหม่";
+"Show in Finder" = "แสดงใน Finder";
+"Remove from List" = "เอาออกจากลิสต์";
+"More for %@" = "ตัวเลือกเพิ่มเติมสำหรับ “%@”";
+"Can’t find this app any more" = "ไม่พบแอปนี้แล้ว";
+"Restarting…" = "กำลังเปิดใหม่…";
+"Couldn’t open it without the pill" = "เปิดโดยไม่มีแคปซูลไม่สำเร็จ";
+"Not open" = "ไม่ได้เปิดอยู่";
+"Checking app status…" = "กำลังตรวจสอบสถานะแอป…";
+"Remove %@ from the list?" = "เอา “%@” ออกจากลิสต์หรือไม่";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "การเอาออกจากลิสต์จะไม่สั่งให้แอปเปิดใหม่ ถ้าแอปกำลังทำงานผ่าน Unpill อยู่ ให้ออกจากแอปแล้วเปิดอีกครั้งตามปกติเมื่อคุณพร้อม ศูนย์ควบคุมจะกลับมาแสดงชื่อแอป และโหมดไมค์ที่แอปรองรับจะกลับมาใช้ได้อีกครั้ง";
+"Running through Unpill" = "กำลังทำงานผ่าน Unpill";
+"Opened normally" = "เปิดอยู่ตามปกติ";
+"Restart to hide the pill" = "เปิดใหม่เพื่อซ่อนแคปซูล";
+"Restart to show the pill again" = "เปิดใหม่เพื่อแสดงแคปซูลอีกครั้ง";
+
+/* Choosing an app */
+"Add" = "เพิ่ม";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "เลือกแอปที่คุณต้องการซ่อนแคปซูลของไมโครโฟน กล้อง และหน้าจอ";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "ย้าย Unpill ไปยังโฟลเดอร์แอปพลิเคชันก่อน";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS กำลังเรียกใช้ Unpill สำเนานี้จากตำแหน่งชั่วคราว จึงไม่สามารถเปิดเมื่อเข้าสู่ระบบจากที่นี่ได้ ให้ออกจาก Unpill แล้วลากไปยังโฟลเดอร์แอปพลิเคชันใน Finder จากนั้นเปิดจากที่นั่น";
+"Quit" = "ออก";
+"Uninstall Unpill?" = "ถอนการติดตั้ง Unpill หรือไม่";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "การดำเนินการนี้จะเอาการตั้งค่าและรายการเข้าสู่ระบบของ Unpill ออก แล้วย้าย Unpill ไปยังถังขยะ แอปที่เปิดอยู่โดยซ่อนแคปซูลไว้จะยังคงเป็นเช่นนั้นจนกว่าคุณจะออกจากแอป หลังจากนั้นแอปจะเปิดตามปกติพร้อมแคปซูล";
+"Uninstall" = "ถอนการติดตั้ง";
+"Cancel" = "ยกเลิก";
+
+/* The menu bar */
+"About Unpill" = "เกี่ยวกับ Unpill";
+"Uninstall Unpill…" = "ถอนการติดตั้ง Unpill…";
+"Hide Unpill" = "ซ่อน Unpill";
+"Hide Others" = "ซ่อนอื่นๆ";
+"Show All" = "แสดงทั้งหมด";
+"Quit Unpill" = "ออกจาก Unpill";
+"File" = "ไฟล์";
+"Close Window" = "ปิดหน้าต่าง";
+"Window" = "หน้าต่าง";
+"Minimize" = "ย่อ";

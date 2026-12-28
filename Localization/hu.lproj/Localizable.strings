@@ -1,0 +1,58 @@
+/* Unpill, Hungarian (magyar). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Még nincsenek appok. Adjon hozzá egyet a kapszulája elrejtéséhez.";
+"Add App…" = "App hozzáadása…";
+"Hide the Pill For" = "Kapszula elrejtése ezeknél";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Amíg egy app kapszulája el van rejtve, a macOS nem nevezi meg az appot, amikor az a mikrofont, a kamerát vagy a képernyőt használja. A menüsoron látható színes pont vagy a beépített kamera melletti zöld fény továbbra is jelzi, hogy valami használatban van, a Vezérlőközpontban pedig ez „Rendszer” néven jelenik meg. Az adott appnál a kapszula mikrofonmód-választó menüje sem lesz elérhető.";
+"Only Restart When I Ask" = "Újraindítás csak a kérésemre";
+"Open at Login" = "Megnyitás bejelentkezéskor";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Az Unpill bekapcsolva marad, amikor ez az ablak bezárul. A bekapcsolt appok megnyitáskor általában egyszer újraindulnak. Böngésző vagy dokumentumokat megnyitó app esetén kattintson az app „…” gombjára a fenti listában, és válassza az „Újraindítás csak a kérésemre” lehetőséget, hogy az Unpill ne szakítsa meg egy fájl vagy link megnyitását.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "A macOS nem fogadta el a módosítást. Ellenőrizze az Indítóelemek részt a Rendszerbeállításokban.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Az Unpill eltávolítja a menüsorról a kamera, a mikrofon és a képernyőmegosztás kapszuláját. Csak a kis színes pont marad.";
+
+/* A row */
+"Restart" = "Újraindítás";
+"Try Again" = "Újrapróbálkozás";
+"Quit %@ and open it again" = "Kilépés a(z) „%@” appból és ismételt megnyitás";
+"Show in Finder" = "Megjelenítés a Finderben";
+"Remove from List" = "Eltávolítás a listáról";
+"More for %@" = "További lehetőségek: %@";
+"Can’t find this app any more" = "Ez az app már nem található";
+"Restarting…" = "Újraindítás…";
+"Couldn’t open it without the pill" = "Nem sikerült megnyitni a kapszula nélkül";
+"Not open" = "Nincs megnyitva";
+"Checking app status…" = "App állapotának ellenőrzése…";
+"Remove %@ from the list?" = "Eltávolítja a(z) „%@” appot a listáról?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Az eltávolítás nem indítja újra az appot. Ha az app egy példánya az Unpillen keresztül fut, lépjen ki belőle, és nyissa meg újra az appot a szokásos módon, amikor Önnek megfelel. Ezután a Vezérlőközpontban újra megjelenik az app neve, és ismét elérhetők lesznek az app által támogatott mikrofonmódok.";
+"Running through Unpill" = "Az Unpillen keresztül fut";
+"Opened normally" = "A szokásos módon megnyitva";
+"Restart to hide the pill" = "Újraindítás a kapszula elrejtéséhez";
+"Restart to show the pill again" = "Újraindítás a kapszula megjelenítéséhez";
+
+/* Choosing an app */
+"Add" = "Hozzáadás";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Válasszon ki egy appot, amelynek el szeretné rejteni a mikrofont, kamerát és képernyőt jelző kapszuláját.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Először helyezze át az Unpill appot az Alkalmazások mappába";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "A macOS egy ideiglenes helyről futtatja ezt a példányt, ezért az Unpill innen nem nyílhat meg bejelentkezéskor. Lépjen ki az Unpill appból, húzza át a Finderben az Alkalmazások mappába, majd nyissa meg onnan.";
+"Quit" = "Kilépés";
+"Uninstall Unpill?" = "Eltávolítja az Unpill appot?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Ez törli az Unpill beállításait és indítóelemét, az Unpill appot pedig áthelyezi a kukába. Az elrejtett kapszulával futó appok így maradnak, amíg ki nem lép belőlük. Ezután a szokásos módon, kapszulával nyílnak meg.";
+"Uninstall" = "Eltávolítás";
+"Cancel" = "Mégsem";
+
+/* The menu bar */
+"About Unpill" = "Az Unpill névjegye";
+"Uninstall Unpill…" = "Az Unpill eltávolítása…";
+"Hide Unpill" = "Az Unpill elrejtése";
+"Hide Others" = "A többi elrejtése";
+"Show All" = "Összes megjelenítése";
+"Quit Unpill" = "Kilépés az Unpill appból";
+"File" = "Fájl";
+"Close Window" = "Ablak bezárása";
+"Window" = "Ablak";
+"Minimize" = "Minimalizálás";

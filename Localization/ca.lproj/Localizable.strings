@@ -1,0 +1,58 @@
+/* Unpill, Catalan (català). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Encara no hi ha cap app. Afegeix-ne una per ocultar-ne la píndola.";
+"Add App…" = "Afegeix una app…";
+"Hide the Pill For" = "Oculta la píndola per a";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Mentre la píndola d’una app està oculta, el macOS deixa de mostrar el nom d’aquesta app quan utilitza el micròfon, la càmera o la pantalla. El punt de color de la barra de menús, o el llum verd del costat d’una càmera integrada, continua indicant que hi ha alguna cosa en ús, i el Centre de control ho mostra com a “Sistema”. En aquesta app també perds el menú del mode de micròfon de la píndola.";
+"Only Restart When I Ask" = "Reinicia només quan jo ho demani";
+"Open at Login" = "Obre en iniciar la sessió";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "L’Unpill continua funcionant quan es tanca aquesta finestra. Normalment, les apps activades es reinicien una vegada en obrir-se. En el cas d’un navegador o d’una app de documents, fes clic al seu botó “…” a la llista de dalt i tria “Reinicia només quan jo ho demani” perquè l’Unpill no interrompi l’obertura d’un arxiu o d’un enllaç.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "El macOS no ha acceptat el canvi. Comprova “Ítems d’inici de sessió i extensions” a Configuració del sistema.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "L’Unpill elimina de la barra de menús les píndoles de la càmera, el micròfon i la pantalla compartida. Només hi queda el petit punt de color.";
+
+/* A row */
+"Restart" = "Reinicia";
+"Try Again" = "Reintenta";
+"Quit %@ and open it again" = "Surt de l’app %@ i torna-la a obrir";
+"Show in Finder" = "Mostra al Finder";
+"Remove from List" = "Treu de la llista";
+"More for %@" = "Més opcions per a %@";
+"Can’t find this app any more" = "Ja no es troba aquesta app";
+"Restarting…" = "S’està reiniciant…";
+"Couldn’t open it without the pill" = "No s’ha pogut obrir sense la píndola";
+"Not open" = "No està oberta";
+"Checking app status…" = "S’està comprovant l’estat de l’app…";
+"Remove %@ from the list?" = "Vols treure %@ de la llista?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Treure l’app de la llista no farà que es reiniciï. Si s’està executant una còpia oberta mitjançant l’Unpill, surt-ne i torna-la a obrir normalment quan et vagi bé. Així, el nom de l’app tornarà a aparèixer al Centre de control i es recuperaran els modes de micròfon que l’app admeti.";
+"Running through Unpill" = "Oberta mitjançant l’Unpill";
+"Opened normally" = "Oberta normalment";
+"Restart to hide the pill" = "Reinicia-la per ocultar la píndola";
+"Restart to show the pill again" = "Reinicia-la per tornar a mostrar la píndola";
+
+/* Choosing an app */
+"Add" = "Afegeix";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Tria una app de la qual vulguis ocultar la píndola del micròfon, la càmera i la pantalla.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Primer mou l’Unpill a la carpeta Apps";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "El macOS està executant aquesta còpia des d’una ubicació temporal, de manera que, des d’aquí, l’Unpill no es pot obrir en iniciar la sessió. Surt de l’Unpill, arrossega’l a la carpeta Apps del Finder i obre’l des d’allà.";
+"Quit" = "Surt";
+"Uninstall Unpill?" = "Vols desinstal·lar l’Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "S’eliminaran la configuració de l’Unpill i el seu ítem d’inici de sessió, i l’Unpill es traslladarà a la paperera. Les apps que estiguin obertes amb la píndola oculta continuaran així fins que en surtis. Després s’obriran de la manera habitual, amb la píndola.";
+"Uninstall" = "Desinstal·la";
+"Cancel" = "Cancel·la";
+
+/* The menu bar */
+"About Unpill" = "Sobre l’app Unpill";
+"Uninstall Unpill…" = "Desinstal·la l’app Unpill…";
+"Hide Unpill" = "Oculta l’app Unpill";
+"Hide Others" = "Oculta la resta";
+"Show All" = "Mostra‑ho tot";
+"Quit Unpill" = "Surt de l’app Unpill";
+"File" = "Arxiu";
+"Close Window" = "Tanca la finestra";
+"Window" = "Finestra";
+"Minimize" = "Minimitza";

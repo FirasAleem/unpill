@@ -76,7 +76,7 @@ private struct BeforeAndAfter: View {
                     .padding(.horizontal, 10)
                     .frame(height: 22)
                     .background(.black, in: Capsule())
-                    Image(systemName: "arrow.right")
+                    Image(systemName: "arrow.forward")
                         .font(.system(size: 10, weight: .semibold))
                         .foregroundStyle(.tertiary)
                     Circle().fill(kind.color).frame(width: 6, height: 6)

@@ -72,7 +72,9 @@ import Foundation
             check(RestartPermission.needsNormalReopen(automatic: true, current: record), "after an irreversible quit, reopen normally if opted out")
         }
         check(!RestartPermission.needsNormalReopen(automatic: false, current: manual), "an explicitly requested restart still follows the enabled switch")
-        for language in ["en", "es"] {
+        let languages = try FileManager.default.contentsOfDirectory(atPath: "Localization").filter { $0.hasSuffix(".lproj") }.map { String($0.dropLast(6)) }.sorted()
+        check(languages.contains("en") && languages.count > 1, "translations found")
+        for language in languages {
             let file = URL(fileURLWithPath: "Localization/\(language).lproj/Localizable.strings")
             let table = try PropertyListSerialization.propertyList(from: Data(contentsOf: file), format: nil) as! [String:String]
             check(Set(table.keys) == Set(Strings.allCases.map(\.rawValue)), "\(language) table is complete")

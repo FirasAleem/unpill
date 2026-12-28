@@ -1,0 +1,58 @@
+/* Unpill, Hebrew (עברית). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "אין עדיין יישומים. ניתן להוסיף יישום כדי להסתיר את הקפסולה שלו.";
+"Add App…" = "הוספת יישום…";
+"Hide the Pill For" = "הסתרת הקפסולה עבור";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "כשהקפסולה של יישום מוסתרת, מערכת macOS אינה מציינת עוד את שם היישום כשהוא משתמש במיקרופון, במצלמה או במסך. הנקודה הצבעונית בשורת התפריטים, או הנורית הירוקה שליד מצלמה מובנית, עדיין מראה שמשהו נמצא בשימוש, ו״מרכז הבקרה״ מציג אותו בשם ״מערכת״. בנוסף, תפריט מצב המיקרופון שבקפסולה לא יהיה זמין עבור אותו יישום.";
+"Only Restart When I Ask" = "הפעלה מחדש רק לבקשתי";
+"Open at Login" = "פתיחה בעת ההתחברות";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "היישום Unpill נשאר פעיל גם כשחלון זה נסגר. בדרך כלל, כשנפתח יישום שהמתג שלו פועל, Unpill מפעיל אותו מחדש פעם אחת. אם מדובר בדפדפן או ביישום מסמכים, יש ללחוץ על הכפתור ״…״ שלו ברשימה שלמעלה ולבחור ״הפעלה מחדש רק לבקשתי״, כדי ש-Unpill לא יפריע לפתיחה של קובץ או קישור.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "מערכת macOS לא קיבלה את השינוי. יש לבדוק את ״פריטי התחברות״ ב״הגדרות המערכת״.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "היישום Unpill מסיר משורת התפריטים את הקפסולות של המצלמה, המיקרופון ושיתוף המסך. נשארת רק הנקודה הצבעונית הקטנה.";
+
+/* A row */
+"Restart" = "הפעלה מחדש";
+"Try Again" = "ניסיון נוסף";
+"Quit %@ and open it again" = "סיום ״⁨%@⁩״ ופתיחה מחדש";
+"Show in Finder" = "הצגה ב-Finder";
+"Remove from List" = "הסרה מהרשימה";
+"More for %@" = "אפשרויות נוספות עבור ״⁨%@⁩״";
+"Can’t find this app any more" = "לא ניתן עוד למצוא יישום זה";
+"Restarting…" = "מפעיל מחדש…";
+"Couldn’t open it without the pill" = "לא ניתן היה לפתוח אותו ללא הקפסולה";
+"Not open" = "לא פתוח";
+"Checking app status…" = "בודק את מצב היישום…";
+"Remove %@ from the list?" = "להסיר את ״⁨%@⁩״ מהרשימה?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "ההסרה מהרשימה לא תפעיל מחדש את היישום. אם היישום פועל דרך Unpill, יש לסיים אותו ולפתוח אותו שוב כרגיל בזמן הנוח לך. לאחר מכן שם היישום יופיע שוב ב״מרכז הבקרה״, ומצבי המיקרופון שהיישום תומך בהם יחזרו להיות זמינים.";
+"Running through Unpill" = "פועל דרך Unpill";
+"Opened normally" = "נפתח כרגיל";
+"Restart to hide the pill" = "יש להפעיל מחדש כדי להסתיר את הקפסולה";
+"Restart to show the pill again" = "יש להפעיל מחדש כדי להציג שוב את הקפסולה";
+
+/* Choosing an app */
+"Add" = "הוספה";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "יש לבחור יישום שברצונך להסתיר את הקפסולה שלו בעת שימוש במיקרופון, במצלמה או במסך.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "תחילה יש להעביר את Unpill לתיקיית ״יישומים״";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "מערכת macOS מפעילה עותק זה ממיקום זמני, ולכן לא ניתן לפתוח מכאן את Unpill בעת ההתחברות. יש לסיים את Unpill, לגרור אותו לתיקיית ״יישומים״ ב-Finder ואז לפתוח אותו משם.";
+"Quit" = "סיום";
+"Uninstall Unpill?" = "להסיר את ״Unpill״?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "פעולה זו תסיר את ההגדרות ואת פריט ההתחברות של Unpill, ותעביר את Unpill לפח האשפה. יישומים פתוחים שהקפסולה שלהם מוסתרת יישארו כך עד לסיום פעולתם. לאחר מכן הם ייפתחו כרגיל, עם הקפסולה.";
+"Uninstall" = "הסרה";
+"Cancel" = "ביטול";
+
+/* The menu bar */
+"About Unpill" = "מידע על ״Unpill״";
+"Uninstall Unpill…" = "הסרת ״Unpill״…";
+"Hide Unpill" = "הסתרת ״Unpill״";
+"Hide Others" = "הסתרת יישומים אחרים";
+"Show All" = "הצגת כל היישומים";
+"Quit Unpill" = "סיום ״Unpill״";
+"File" = "קובץ";
+"Close Window" = "סגירת החלון";
+"Window" = "חלון";
+"Minimize" = "מזעור";

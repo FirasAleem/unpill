@@ -1,0 +1,58 @@
+/* Unpill, Russian (русский). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Приложений пока нет. Добавьте приложение, чтобы скрыть его капсулу.";
+"Add App…" = "Добавить приложение…";
+"Hide the Pill For" = "Скрывать капсулу для приложений";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Пока капсула приложения скрыта, macOS больше не указывает его название, когда оно использует микрофон, камеру или экран. Цветная точка в строке меню или зеленый индикатор рядом со встроенной камерой по-прежнему показывает, что что-то используется, а в Пункте управления это отображается как «Система». Кроме того, для этого приложения становится недоступно меню режимов микрофона, которое есть в капсуле.";
+"Only Restart When I Ask" = "Перезапускать только по моей команде";
+"Open at Login" = "Открывать при входе";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill продолжает работать после закрытия этого окна. Включенные приложения обычно один раз перезапускаются при открытии. Для браузера или приложения, работающего с документами, нажмите его кнопку «…» в списке выше и выберите «Перезапускать только по моей команде», чтобы Unpill не прервал открытие файла или ссылки.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS не приняла изменение. Проверьте раздел «Объекты входа» в Системных настройках.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill убирает из строки меню капсулы камеры, микрофона и общего экрана. Остается только маленькая цветная точка.";
+
+/* A row */
+"Restart" = "Перезапустить";
+"Try Again" = "Повторить";
+"Quit %@ and open it again" = "Завершить приложение «%@» и открыть его снова";
+"Show in Finder" = "Показать в Finder";
+"Remove from List" = "Удалить из списка";
+"More for %@" = "Другие действия для приложения «%@»";
+"Can’t find this app any more" = "Это приложение больше не удается найти";
+"Restarting…" = "Перезапуск…";
+"Couldn’t open it without the pill" = "Не удалось открыть без капсулы";
+"Not open" = "Не открыто";
+"Checking app status…" = "Проверка состояния приложения…";
+"Remove %@ from the list?" = "Удалить приложение «%@» из списка?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "При удалении из списка приложение не перезапускается. Если его копия запущена через Unpill, завершите ее и снова откройте приложение обычным способом, когда Вам будет удобно. После этого в Пункте управления снова появится название приложения и станут доступны режимы микрофона, которые оно поддерживает.";
+"Running through Unpill" = "Запущено через Unpill";
+"Opened normally" = "Открыто обычным способом";
+"Restart to hide the pill" = "Перезапустите, чтобы скрыть капсулу";
+"Restart to show the pill again" = "Перезапустите, чтобы вернуть капсулу";
+
+/* Choosing an app */
+"Add" = "Добавить";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Выберите приложение, для которого нужно скрывать капсулу микрофона, камеры и экрана.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Сначала переместите Unpill в папку «Программы»";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS запустила эту копию из временного расположения, поэтому отсюда Unpill не сможет открываться при входе. Завершите Unpill, перетяните его в папку «Программы» в Finder, а затем откройте оттуда.";
+"Quit" = "Завершить";
+"Uninstall Unpill?" = "Удалить Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Настройки Unpill и его объект входа будут удалены, а само приложение Unpill будет перемещено в Корзину. Приложения, открытые со скрытой капсулой, останутся в таком состоянии, пока Вы их не завершите. После этого они будут открываться как обычно, с капсулой.";
+"Uninstall" = "Удалить";
+"Cancel" = "Отменить";
+
+/* The menu bar */
+"About Unpill" = "О приложении «Unpill»";
+"Uninstall Unpill…" = "Удалить Unpill…";
+"Hide Unpill" = "Скрыть Unpill";
+"Hide Others" = "Скрыть остальные";
+"Show All" = "Показать все";
+"Quit Unpill" = "Завершить Unpill";
+"File" = "Файл";
+"Close Window" = "Закрыть окно";
+"Window" = "Окно";
+"Minimize" = "Убрать в Dock";

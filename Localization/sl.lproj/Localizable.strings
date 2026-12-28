@@ -1,0 +1,58 @@
+/* Unpill, Slovenian (slovenščina). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Ni še nobene aplikacije. Dodajte aplikacijo, da skrijete njeno kapsulo.";
+"Add App…" = "Dodaj aplikacijo …";
+"Hide the Pill For" = "Skrij kapsulo teh aplikacij";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Dokler je kapsula aplikacije skrita, macOS ne navaja več njenega imena, ko aplikacija uporablja mikrofon, kamero ali zaslon. Barvna pika v menijski vrstici ali zelena lučka ob vgrajeni kameri še vedno kaže, da je nekaj v uporabi, Nadzorno središče pa to navaja kot »Sistem«. Za to aplikacijo izgubite tudi meni za način mikrofona, ki je del kapsule.";
+"Only Restart When I Ask" = "Znova zaženi samo na mojo zahtevo";
+"Open at Login" = "Odpri ob prijavi";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Aplikacija Unpill deluje tudi, ko je to okno zaprto. Aplikacije, ki so vklopljene na seznamu, se ob odpiranju običajno enkrat znova zaženejo. Pri brskalniku ali aplikaciji za delo z dokumenti kliknite njen gumb »…« na zgornjem seznamu in izberite »Znova zaženi samo na mojo zahtevo«, da Unpill ne prekine odpiranja datoteke ali povezave.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS spremembe ni sprejel. Preverite elemente prijave v Nastavitvah sistema.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill iz menijske vrstice odstrani kapsule za kamero, mikrofon in deljenje zaslona. Ostane samo majhna barvna pika.";
+
+/* A row */
+"Restart" = "Znova zaženi";
+"Try Again" = "Poskusi znova";
+"Quit %@ and open it again" = "Zapri aplikacijo %@ in jo znova odpri";
+"Show in Finder" = "Prikaži v aplikaciji Finder";
+"Remove from List" = "Odstrani s seznama";
+"More for %@" = "Več možnosti za aplikacijo %@";
+"Can’t find this app any more" = "Te aplikacije ni več mogoče najti";
+"Restarting…" = "Ponovni zagon …";
+"Couldn’t open it without the pill" = "Brez kapsule je ni bilo mogoče odpreti";
+"Not open" = "Ni odprta";
+"Checking app status…" = "Preverjanje stanja aplikacije …";
+"Remove %@ from the list?" = "Želite aplikacijo %@ odstraniti s seznama?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Če aplikacijo odstranite s seznama, se ne bo znova zagnala. Če se njena kopija izvaja prek aplikacije Unpill, jo zaprite, ko vam bo ustrezalo, in jo znova odprite na običajen način. S tem se v Nadzorno središče vrne ime aplikacije, na voljo pa so spet tudi načini mikrofona, ki jih aplikacija podpira.";
+"Running through Unpill" = "Zagnana prek aplikacije Unpill";
+"Opened normally" = "Odprta na običajen način";
+"Restart to hide the pill" = "Znova zaženite, da skrijete kapsulo";
+"Restart to show the pill again" = "Znova zaženite, da bo kapsula spet vidna";
+
+/* Choosing an app */
+"Add" = "Dodaj";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Izberite aplikacijo, za katero želite skriti kapsulo mikrofona, kamere in zaslona.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Aplikacijo Unpill najprej premaknite v mapo Aplikacije";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS to kopijo izvaja z začasnega mesta, zato se aplikacija Unpill od tu ne more odpirati ob prijavi. Zaprite aplikacijo Unpill, jo v aplikaciji Finder povlecite v mapo Aplikacije in jo nato odprite od tam.";
+"Quit" = "Zapri";
+"Uninstall Unpill?" = "Želite odstraniti aplikacijo Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "S tem boste odstranili nastavitve aplikacije Unpill in njen element prijave ter aplikacijo Unpill premaknili v koš. Aplikacije, ki so odprte s skrito kapsulo, bodo take ostale, dokler jih ne zaprete. Potem se bodo odpirale kot običajno, s kapsulo.";
+"Uninstall" = "Odstrani";
+"Cancel" = "Prekliči";
+
+/* The menu bar */
+"About Unpill" = "O aplikaciji Unpill";
+"Uninstall Unpill…" = "Odstrani aplikacijo Unpill …";
+"Hide Unpill" = "Skrij aplikacijo Unpill";
+"Hide Others" = "Skrij druge";
+"Show All" = "Prikaži vse";
+"Quit Unpill" = "Zapri aplikacijo Unpill";
+"File" = "Datoteka";
+"Close Window" = "Zapri okno";
+"Window" = "Okno";
+"Minimize" = "Minimiraj";

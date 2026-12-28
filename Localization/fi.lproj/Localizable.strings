@@ -1,0 +1,58 @@
+/* Unpill, Finnish (suomi). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Ei vielä appeja. Lisää appi, jonka kapselin haluat kätkeä.";
+"Add App…" = "Lisää appi…";
+"Hide the Pill For" = "Kätke näiden appien kapseli";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Kun apin kapseli on kätketty, macOS ei enää kerro apin nimeä, kun appi käyttää mikrofonia, kameraa tai näyttöä. Valikkorivin värillinen piste tai sisäänrakennetun kameran vieressä oleva vihreä valo osoittaa edelleen, että jokin on käytössä, ja Ohjauskeskuksessa käytön kohdalla lukee ”Järjestelmä”. Menetät myös kapselin mikrofonitilavalikon kyseisen apin osalta.";
+"Only Restart When I Ask" = "Käynnistä uudelleen vain pyynnöstäni";
+"Open at Login" = "Avaa sisäänkirjauduttaessa";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill pysyy päällä, kun tämä ikkuna suljetaan. Käyttöön otetut apit käynnistetään avattaessa yleensä kerran uudelleen. Jos kyseessä on selain tai dokumentteja avaava appi, klikkaa sen ”…”-painiketta yllä olevassa luettelossa ja valitse ”Käynnistä uudelleen vain pyynnöstäni”, jotta Unpill ei keskeytä tiedoston tai linkin avaamista.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS ei hyväksynyt muutosta. Tarkista Järjestelmäasetusten kohta Kirjautumiskohteet.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill poistaa kameran, mikrofonin ja näytönjaon kapselit valikkoriviltä. Vain pieni värillinen piste jää jäljelle.";
+
+/* A row */
+"Restart" = "Käynnistä uudelleen";
+"Try Again" = "Yritä uudelleen";
+"Quit %@ and open it again" = "Lopeta %@ ja avaa se uudelleen";
+"Show in Finder" = "Näytä Finderissa";
+"Remove from List" = "Poista luettelosta";
+"More for %@" = "Muut valinnat: %@";
+"Can’t find this app any more" = "Appia ei enää löydy";
+"Restarting…" = "Käynnistetään uudelleen…";
+"Couldn’t open it without the pill" = "Avaaminen ilman kapselia ei onnistunut";
+"Not open" = "Ei avoinna";
+"Checking app status…" = "Tarkistetaan apin tilaa…";
+"Remove %@ from the list?" = "Poistetaanko %@ luettelosta?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Appia ei käynnistetä uudelleen, kun poistat sen luettelosta. Jos apin kopio on käynnissä Unpillin kautta, lopeta se ja avaa appi uudelleen normaalisti, kun sinulle sopii. Sen jälkeen apin nimi näkyy taas Ohjauskeskuksessa ja apin tukemat mikrofonitilat ovat taas käytettävissä.";
+"Running through Unpill" = "Käynnissä Unpillin kautta";
+"Opened normally" = "Avattu normaalisti";
+"Restart to hide the pill" = "Kätke kapseli käynnistämällä uudelleen";
+"Restart to show the pill again" = "Näytä kapseli käynnistämällä uudelleen";
+
+/* Choosing an app */
+"Add" = "Lisää";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Valitse appi, jonka mikrofoni-, kamera- ja näyttökapselin haluat kätkeä.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Siirrä Unpill ensin Apit-kansioon";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS suorittaa tätä kopiota väliaikaisesta sijainnista, joten Unpill ei voi avautua täältä sisäänkirjauduttaessa. Lopeta Unpill, vedä se Finderissa Apit-kansioon ja avaa se sitten sieltä.";
+"Quit" = "Lopeta";
+"Uninstall Unpill?" = "Poistetaanko Unpillin asennus?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Tämä poistaa Unpillin asetukset ja kirjautumiskohteen sekä siirtää Unpillin roskakoriin. Apit, jotka ovat avoinna kapseli kätkettynä, pysyvät sellaisina, kunnes lopetat ne. Sen jälkeen ne avautuvat tavalliseen tapaan kapselin kanssa.";
+"Uninstall" = "Poista asennus";
+"Cancel" = "Kumoa";
+
+/* The menu bar */
+"About Unpill" = "Tietoja: Unpill";
+"Uninstall Unpill…" = "Poista Unpillin asennus…";
+"Hide Unpill" = "Kätke Unpill";
+"Hide Others" = "Kätke muut";
+"Show All" = "Näytä kaikki";
+"Quit Unpill" = "Lopeta Unpill";
+"File" = "Arkisto";
+"Close Window" = "Sulje ikkuna";
+"Window" = "Ikkuna";
+"Minimize" = "Pienennä";

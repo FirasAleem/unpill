@@ -9,7 +9,7 @@
 "While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Mientras la píldora de una app está oculta, macOS deja de nombrar esa app cuando usa el micrófono, la cámara o la pantalla. El punto de color de la barra de menús, o la luz verde junto a una cámara integrada, sigue indicando que algo está en uso, y el Centro de control lo muestra como Sistema. Para esa app también pierdes el menú de modo de micrófono de la píldora.";
 "Only Restart When I Ask" = "Reiniciar solo cuando yo lo pida";
 "Open at Login" = "Abrir al iniciar sesión";
-"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, choose Only Restart When I Ask in its menu so Unpill won’t interrupt a file or link as it opens." = "Unpill sigue funcionando al cerrar esta ventana. Las apps activadas suelen reiniciarse una vez al abrirse. Si se trata de un navegador o de una app de documentos, elige Reiniciar solo cuando yo lo pida en su menú para que Unpill no interrumpa la apertura de archivos o enlaces.";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill sigue funcionando al cerrar esta ventana. Las apps activadas suelen reiniciarse una vez al abrirse. Si se trata de un navegador o de una app de documentos, haz clic en su botón … de la lista de arriba y elige Reiniciar solo cuando yo lo pida para que Unpill no interrumpa la apertura de archivos o enlaces.";
 "macOS didn’t accept the change. Check Login Items in System Settings." = "macOS no ha aceptado el cambio. Revisa Ítems de inicio en Ajustes del Sistema.";
 "Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill quita de la barra de menús las píldoras de la cámara, el micrófono y la pantalla compartida. Solo queda el pequeño punto de color.";
 
@@ -26,7 +26,7 @@
 "Not open" = "No está abierta";
 "Checking app status…" = "Comprobando el estado de la app…";
 "Remove %@ from the list?" = "¿Quitar %@ de la lista?";
-"Removing it won’t request a restart. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Quitarla no solicitará un reinicio. Si alguna copia se ejecuta mediante Unpill, cierra la app y vuelve a abrirla normalmente cuando te venga bien. Así se restaurarán el nombre de la app en el Centro de control y los modos de micrófono que admita.";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Quitarla no la reiniciará. Si alguna copia se ejecuta mediante Unpill, cierra la app y vuelve a abrirla normalmente cuando te venga bien. Así se restaurarán el nombre de la app en el Centro de control y los modos de micrófono que admita.";
 "Running through Unpill" = "En ejecución mediante Unpill";
 "Opened normally" = "Abierta normalmente";
 "Restart to hide the pill" = "Reiníciala para ocultar la píldora";

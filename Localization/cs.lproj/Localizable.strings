@@ -1,0 +1,58 @@
+/* Unpill, Czech (čeština). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Zatím žádné aplikace. Přidejte aplikaci, jejíž kapsli chcete skrýt.";
+"Add App…" = "Přidat aplikaci…";
+"Hide the Pill For" = "Skrývat kapsli u aplikací";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Dokud je kapsle aplikace skrytá, macOS už neuvádí její název, když aplikace používá mikrofon, kameru nebo obrazovku. Barevná tečka v řádku nabídek nebo zelená kontrolka vedle vestavěné kamery dál ukazuje, že se něco používá, a Ovládací centrum to uvádí jako „Systém“. U této aplikace také přijdete o nabídku režimů mikrofonu, která je součástí kapsle.";
+"Only Restart When I Ask" = "Restartovat jen na můj pokyn";
+"Open at Login" = "Otevřít při přihlášení";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill běží dál i po zavření tohoto okna. Aplikace zapnuté v seznamu se při otevření obvykle jednou restartují. U prohlížeče nebo aplikace pro práci s dokumenty klikněte v seznamu výše na její tlačítko „…“ a vyberte „Restartovat jen na můj pokyn“, aby Unpill nepřerušil otevírání souboru nebo odkazu.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS změnu nepřijal. V Nastavení systému zkontrolujte položky aktivované při přihlášení.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill odstraňuje z řádku nabídek kapsle kamery, mikrofonu a sdílení obrazovky. Zůstává jen malá barevná tečka.";
+
+/* A row */
+"Restart" = "Restartovat";
+"Try Again" = "Zkusit znovu";
+"Quit %@ and open it again" = "Ukončit aplikaci %@ a znovu ji otevřít";
+"Show in Finder" = "Zobrazit ve Finderu";
+"Remove from List" = "Odebrat ze seznamu";
+"More for %@" = "Další volby pro aplikaci %@";
+"Can’t find this app any more" = "Tuto aplikaci už nelze najít";
+"Restarting…" = "Restartování…";
+"Couldn’t open it without the pill" = "Nepodařilo se ji otevřít bez kapsle";
+"Not open" = "Není otevřená";
+"Checking app status…" = "Zjišťování stavu aplikace…";
+"Remove %@ from the list?" = "Odebrat aplikaci %@ ze seznamu?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Odebráním ze seznamu se aplikace nerestartuje. Pokud její kopie běží přes Unpill, ukončete ji, až se vám to bude hodit, a otevřete ji znovu běžným způsobem. Tím se obnoví název aplikace v Ovládacím centru i režimy mikrofonu, které aplikace podporuje.";
+"Running through Unpill" = "Běží přes Unpill";
+"Opened normally" = "Otevřená běžným způsobem";
+"Restart to hide the pill" = "Kapsli skryjete restartováním";
+"Restart to show the pill again" = "Kapsli znovu zobrazíte restartováním";
+
+/* Choosing an app */
+"Add" = "Přidat";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Vyberte aplikaci, u které chcete skrývat kapsli mikrofonu, kamery a obrazovky.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Nejdřív přesuňte Unpill do složky Aplikace";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS tuto kopii spouští z dočasného umístění, a proto se odsud Unpill nemůže otevírat při přihlášení. Ukončete Unpill, ve Finderu ho přetáhněte do složky Aplikace a potom ho otevřete z ní.";
+"Quit" = "Ukončit";
+"Uninstall Unpill?" = "Odinstalovat aplikaci Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Tímto krokem odstraníte nastavení aplikace Unpill i její položku přihlášení a přesunete Unpill do koše. Aplikace otevřené se skrytou kapslí tak zůstanou, dokud je neukončíte. Potom se budou otevírat jako obvykle, s kapslí.";
+"Uninstall" = "Odinstalovat";
+"Cancel" = "Zrušit";
+
+/* The menu bar */
+"About Unpill" = "O aplikaci Unpill";
+"Uninstall Unpill…" = "Odinstalovat aplikaci Unpill…";
+"Hide Unpill" = "Skrýt aplikaci Unpill";
+"Hide Others" = "Skrýt ostatní";
+"Show All" = "Zobrazit vše";
+"Quit Unpill" = "Ukončit aplikaci Unpill";
+"File" = "Soubor";
+"Close Window" = "Zavřít okno";
+"Window" = "Okno";
+"Minimize" = "Minimalizovat";

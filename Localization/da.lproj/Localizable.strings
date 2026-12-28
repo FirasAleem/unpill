@@ -1,0 +1,58 @@
+/* Unpill, Danish (dansk). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Ingen apps endnu. Tilføj en for at skjule dens kapsel.";
+"Add App…" = "Tilføj app…";
+"Hide the Pill For" = "Skjul kapslen for";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Så længe en apps kapsel er skjult, oplyser macOS ikke længere appens navn, når den bruger mikrofonen, kameraet eller skærmen. Den farvede prik i menulinjen eller det grønne lys ved siden af et indbygget kamera viser stadig, at noget er i brug, og i Kontrolcenter vises det som “System”. Du mister også kapslens menu til mikrofontilstand for den pågældende app.";
+"Only Restart When I Ask" = "Genstart kun, når jeg beder om det";
+"Open at Login" = "Åbn ved login";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Unpill er stadig slået til, når dette vindue lukkes. Aktiverede apps genstartes normalt én gang, når de åbnes. Hvis det er en browser eller en app til dokumenter, skal du klikke på appens knap “…” på listen ovenfor og vælge “Genstart kun, når jeg beder om det”, så Unpill ikke afbryder åbningen af et arkiv eller link.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS accepterede ikke ændringen. Kontroller Loginemner i Systemindstillinger.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill fjerner kapslerne for kamera, mikrofon og skærmdeling fra menulinjen. Kun den lille farvede prik er tilbage.";
+
+/* A row */
+"Restart" = "Genstart";
+"Try Again" = "Prøv igen";
+"Quit %@ and open it again" = "Slut %@, og åbn appen igen";
+"Show in Finder" = "Vis i Finder";
+"Remove from List" = "Fjern fra listen";
+"More for %@" = "Flere muligheder for %@";
+"Can’t find this app any more" = "Appen kan ikke længere findes";
+"Restarting…" = "Genstarter…";
+"Couldn’t open it without the pill" = "Kunne ikke åbnes uden kapslen";
+"Not open" = "Ikke åben";
+"Checking app status…" = "Kontrollerer appens status…";
+"Remove %@ from the list?" = "Fjern %@ fra listen?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Appen genstartes ikke, når du fjerner den. Hvis en kopi kører via Unpill, skal du slutte den og åbne appen igen på normal vis, når det passer dig. Så vises appens navn igen i Kontrolcenter, og de mikrofontilstande, som appen understøtter, bliver tilgængelige igen.";
+"Running through Unpill" = "Kører via Unpill";
+"Opened normally" = "Åbnet på normal vis";
+"Restart to hide the pill" = "Genstart for at skjule kapslen";
+"Restart to show the pill again" = "Genstart for at vise kapslen igen";
+
+/* Choosing an app */
+"Add" = "Tilføj";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Vælg en app, som du vil skjule mikrofon-, kamera- og skærmkapslen for.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Flyt først Unpill til mappen Apps";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS kører denne kopi fra en midlertidig placering, så Unpill kan ikke åbnes herfra ved login. Slut Unpill, træk appen til mappen Apps i Finder, og åbn den derefter derfra.";
+"Quit" = "Slut";
+"Uninstall Unpill?" = "Afinstaller Unpill?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Dette fjerner Unpills indstillinger og loginemne og flytter Unpill til papirkurven. Apps, der er åbne med skjult kapsel, forbliver sådan, indtil du slutter dem. Derefter åbnes de på normal vis med kapslen.";
+"Uninstall" = "Afinstaller";
+"Cancel" = "Annuller";
+
+/* The menu bar */
+"About Unpill" = "Om Unpill";
+"Uninstall Unpill…" = "Afinstaller Unpill…";
+"Hide Unpill" = "Skjul Unpill";
+"Hide Others" = "Skjul andre";
+"Show All" = "Vis alle";
+"Quit Unpill" = "Slut Unpill";
+"File" = "Arkiv";
+"Close Window" = "Luk vindue";
+"Window" = "Vindue";
+"Minimize" = "Minimer";

@@ -1,0 +1,58 @@
+/* Unpill, Hindi (हिन्दी). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "अभी कोई ऐप नहीं है। किसी ऐप का कैप्सूल छिपाने के लिए उसे जोड़ें।";
+"Add App…" = "ऐप जोड़ें…";
+"Hide the Pill For" = "इनके लिए कैप्सूल छिपाएँ";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "जब किसी ऐप का कैप्सूल छिपा होता है, तब उस ऐप द्वारा माइक्रोफ़ोन, कैमरा या स्क्रीन का इस्तेमाल किए जाने पर macOS उसका नाम नहीं बताता। मेन्यू बार का रंगीन बिंदु या बिल्ट-इन कैमरे के पास की हरी लाइट अब भी दिखाती है कि कुछ इस्तेमाल में है और कंट्रोल सेंटर उसे “सिस्टम” के रूप में दिखाता है। साथ ही, उस ऐप के लिए आपको कैप्सूल का माइक मोड मेन्यू भी नहीं मिलता।";
+"Only Restart When I Ask" = "केवल मेरे कहने पर रीस्टार्ट करें";
+"Open at Login" = "लॉगइन पर खोलें";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "यह विंडो बंद होने पर भी Unpill चालू रहता है। सूची में चालू रखे गए ऐप्स आम तौर पर खुलते समय एक बार रीस्टार्ट होते हैं। ब्राउज़र या दस्तावेज़ वाले ऐप के लिए, ऊपर दी गई सूची में उसके “…” बटन पर क्लिक करें और “केवल मेरे कहने पर रीस्टार्ट करें” चुनें, ताकि फ़ाइल या लिंक खुलते समय Unpill रुकावट न डाले।";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS ने बदलाव स्वीकार नहीं किया। सिस्टम सेटिंग में लॉगइन आइटम देखें।";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill मेन्यू बार से कैमरा, माइक्रोफ़ोन और स्क्रीन शेयरिंग के कैप्सूल हटाता है। केवल छोटा रंगीन बिंदु बचता है।";
+
+/* A row */
+"Restart" = "रीस्टार्ट करें";
+"Try Again" = "फिर कोशिश करें";
+"Quit %@ and open it again" = "“%@” बंद करें और फिर से खोलें";
+"Show in Finder" = "Finder में दिखाएँ";
+"Remove from List" = "सूची से हटाएँ";
+"More for %@" = "“%@” के लिए अधिक विकल्प";
+"Can’t find this app any more" = "यह ऐप अब नहीं मिल रहा है";
+"Restarting…" = "रीस्टार्ट हो रहा है…";
+"Couldn’t open it without the pill" = "कैप्सूल के बिना नहीं खोला जा सका";
+"Not open" = "खुला नहीं है";
+"Checking app status…" = "ऐप का स्टेटस चेक किया जा रहा है…";
+"Remove %@ from the list?" = "“%@” को सूची से हटाएँ?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "सूची से हटाने पर ऐप रीस्टार्ट नहीं होगा। अगर ऐप Unpill के ज़रिए चल रहा है, तो जब आप तैयार हों, उसे बंद करके सामान्य तरीक़े से फिर खोलें। इससे कंट्रोल सेंटर में ऐप का नाम फिर से दिखेगा और ऐप जिन माइक मोड को सपोर्ट करता है, वे भी फिर से मिल जाएँगे।";
+"Running through Unpill" = "Unpill के ज़रिए चल रहा है";
+"Opened normally" = "सामान्य तरीक़े से खोला गया";
+"Restart to hide the pill" = "कैप्सूल छिपाने के लिए रीस्टार्ट करें";
+"Restart to show the pill again" = "कैप्सूल फिर से दिखाने के लिए रीस्टार्ट करें";
+
+/* Choosing an app */
+"Add" = "जोड़ें";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "वह ऐप चुनें जिसका माइक्रोफ़ोन, कैमरा और स्क्रीन वाला कैप्सूल आप छिपाना चाहते हैं।";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "पहले Unpill को ऐप्लिकेशन फ़ोल्डर में मूव करें";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS इस कॉपी को किसी अस्थायी स्थान से चला रहा है, इसलिए Unpill यहाँ से लॉगइन पर नहीं खुल सकता। Unpill बंद करें, Finder में उसे ऐप्लिकेशन फ़ोल्डर में ड्रैग करें, फिर उसे वहाँ से खोलें।";
+"Quit" = "बंद करें";
+"Uninstall Unpill?" = "Unpill अनइंस्टॉल करें?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "इससे Unpill की सेटिंग और उसका लॉगइन आइटम हट जाएँगे और Unpill रद्दी में मूव हो जाएगा। जो ऐप्स छिपे हुए कैप्सूल के साथ खुले हैं, वे आपके बंद करने तक वैसे ही रहेंगे। उसके बाद वे सामान्य तरीक़े से, कैप्सूल के साथ खुलेंगे।";
+"Uninstall" = "अनइंस्टॉल करें";
+"Cancel" = "रद्द करें";
+
+/* The menu bar */
+"About Unpill" = "Unpill परिचय";
+"Uninstall Unpill…" = "Unpill अनइंस्टॉल करें…";
+"Hide Unpill" = "Unpill छिपाएँ";
+"Hide Others" = "अन्य छिपाएँ";
+"Show All" = "सभी दिखाएँ";
+"Quit Unpill" = "Unpill बंद करें";
+"File" = "फ़ाइल";
+"Close Window" = "विंडो बंद करें";
+"Window" = "विंडो";
+"Minimize" = "मिनिमाइज़ करें";

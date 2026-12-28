@@ -1,0 +1,58 @@
+/* Unpill, Greek (Ελληνικά). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Καμία εφαρμογή ακόμη. Προσθέστε μία για να αποκρύψετε την κάψουλά της.";
+"Add App…" = "Προσθήκη εφαρμογής…";
+"Hide the Pill For" = "Απόκρυψη κάψουλας για";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Όσο η κάψουλα μιας εφαρμογής είναι κρυμμένη, το macOS δεν αναφέρει πλέον το όνομα της εφαρμογής όταν αυτή χρησιμοποιεί το μικρόφωνο, την κάμερα ή την οθόνη. Η έγχρωμη κουκκίδα στη γραμμή μενού ή το πράσινο φως δίπλα σε μια ενσωματωμένη κάμερα εξακολουθεί να δείχνει ότι κάτι χρησιμοποιείται, και το Κέντρο ελέγχου το εμφανίζει ως «Σύστημα». Επίσης, για αυτήν την εφαρμογή χάνετε το μενού λειτουργίας μικροφώνου της κάψουλας.";
+"Only Restart When I Ask" = "Επανεκκίνηση μόνο όταν το ζητώ";
+"Open at Login" = "Άνοιγμα κατά την είσοδο";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Το Unpill παραμένει ενεργό όταν κλείνει αυτό το παράθυρο. Οι ενεργοποιημένες εφαρμογές συνήθως επανεκκινούνται μία φορά κατά το άνοιγμά τους. Για ένα πρόγραμμα περιήγησης ή μια εφαρμογή εγγράφων, κάντε κλικ στο κουμπί «…» της εφαρμογής στην παραπάνω λίστα και επιλέξτε «Επανεκκίνηση μόνο όταν το ζητώ», ώστε το Unpill να μη διακόπτει το άνοιγμα ενός αρχείου ή συνδέσμου.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "Το macOS δεν αποδέχτηκε την αλλαγή. Ελέγξτε τα «Στοιχεία εισόδου» στις Ρυθμίσεις συστήματος.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Το Unpill αφαιρεί από τη γραμμή μενού τις κάψουλες κάμερας, μικροφώνου και κοινής χρήσης οθόνης. Μένει μόνο η μικρή έγχρωμη κουκκίδα.";
+
+/* A row */
+"Restart" = "Επανεκκίνηση";
+"Try Again" = "Νέα δοκιμή";
+"Quit %@ and open it again" = "Τερματισμός της εφαρμογής «%@» και εκ νέου άνοιγμα";
+"Show in Finder" = "Εμφάνιση στο Finder";
+"Remove from List" = "Αφαίρεση από τη λίστα";
+"More for %@" = "Περισσότερες επιλογές για «%@»";
+"Can’t find this app any more" = "Η εφαρμογή δεν εντοπίζεται πλέον";
+"Restarting…" = "Επανεκκίνηση…";
+"Couldn’t open it without the pill" = "Δεν ήταν δυνατό το άνοιγμα χωρίς την κάψουλα";
+"Not open" = "Δεν είναι ανοιχτή";
+"Checking app status…" = "Έλεγχος κατάστασης εφαρμογής…";
+"Remove %@ from the list?" = "Αφαίρεση της εφαρμογής «%@» από τη λίστα;";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Με την αφαίρεση δεν γίνεται επανεκκίνηση της εφαρμογής. Αν ένα αντίγραφό της εκτελείται μέσω του Unpill, τερματίστε το και ανοίξτε ξανά την εφαρμογή κανονικά όποτε σας βολεύει. Έτσι, το όνομα της εφαρμογής θα εμφανίζεται πάλι στο Κέντρο ελέγχου και θα είναι ξανά διαθέσιμες οι λειτουργίες μικροφώνου που υποστηρίζει.";
+"Running through Unpill" = "Εκτελείται μέσω του Unpill";
+"Opened normally" = "Έχει ανοίξει κανονικά";
+"Restart to hide the pill" = "Επανεκκίνηση για απόκρυψη της κάψουλας";
+"Restart to show the pill again" = "Επανεκκίνηση για εμφάνιση της κάψουλας";
+
+/* Choosing an app */
+"Add" = "Προσθήκη";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Επιλέξτε μια εφαρμογή της οποίας την κάψουλα μικροφώνου, κάμερας και οθόνης θέλετε να αποκρύψετε.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Μετακινήστε πρώτα το Unpill στον φάκελο «Εφαρμογές»";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "Το macOS εκτελεί αυτό το αντίγραφο από μια προσωρινή θέση, επομένως το Unpill δεν μπορεί να ανοίγει από εδώ κατά την είσοδο. Τερματίστε το Unpill, σύρετέ το στον φάκελο «Εφαρμογές» στο Finder και μετά ανοίξτε το από εκεί.";
+"Quit" = "Τερματισμός";
+"Uninstall Unpill?" = "Απεγκατάσταση «Unpill»;";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Με αυτήν την ενέργεια αφαιρούνται οι ρυθμίσεις και το στοιχείο εισόδου του Unpill και το Unpill μετακινείται στον Κάδο. Οι εφαρμογές που είναι ανοιχτές με κρυμμένη την κάψουλα παραμένουν έτσι μέχρι να τις τερματίσετε. Μετά ανοίγουν με τον συνηθισμένο τρόπο, με την κάψουλα.";
+"Uninstall" = "Απεγκατάσταση";
+"Cancel" = "Ακύρωση";
+
+/* The menu bar */
+"About Unpill" = "Πληροφορίες – Unpill";
+"Uninstall Unpill…" = "Απεγκατάσταση «Unpill»…";
+"Hide Unpill" = "Απόκρυψη «Unpill»";
+"Hide Others" = "Απόκρυψη άλλων";
+"Show All" = "Εμφάνιση όλων";
+"Quit Unpill" = "Τερματισμός «Unpill»";
+"File" = "Αρχείο";
+"Close Window" = "Κλείσιμο παραθύρου";
+"Window" = "Παράθυρο";
+"Minimize" = "Ελαχιστοποίηση";

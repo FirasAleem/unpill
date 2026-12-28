@@ -1,0 +1,58 @@
+/* Unpill, Turkish (Türkçe). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "Henüz uygulama yok. Kapsülünü gizlemek için bir uygulama ekleyin.";
+"Add App…" = "Uygulama Ekle…";
+"Hide the Pill For" = "Kapsülü Gizlenecek Uygulamalar";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Bir uygulamanın kapsülü gizliyken, o uygulama mikrofonu, kamerayı veya ekranı kullandığında macOS artık uygulamanın adını göstermez. Menü çubuğundaki renkli nokta veya yerleşik kameranın yanındaki yeşil ışık yine de bir şeyin kullanıldığını gösterir ve Denetim Merkezi bunu “Sistem” olarak listeler. Ayrıca kapsüldeki mikrofon modu menüsünü de o uygulama için kaybedersiniz.";
+"Only Restart When I Ask" = "Yalnızca Ben İstediğimde Yeniden Başlat";
+"Open at Login" = "Oturum Açıldığında Aç";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "Bu pencere kapandığında Unpill çalışmayı sürdürür. Etkinleştirilen uygulamalar normalde açılırken bir kez yeniden başlatılır. Bir tarayıcı veya belge uygulaması için yukarıdaki listede uygulamanın “…” düğmesini tıklayın ve “Yalnızca Ben İstediğimde Yeniden Başlat” komutunu seçin; böylece Unpill, bir dosyanın veya bağlantının açılmasını yarıda kesmez.";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS değişikliği kabul etmedi. Sistem Ayarları’nda Oturum Açma Öğeleri’ni denetleyin.";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill; kamera, mikrofon ve ekran paylaşma kapsüllerini menü çubuğundan kaldırır. Yalnızca küçük renkli nokta kalır.";
+
+/* A row */
+"Restart" = "Yeniden Başlat";
+"Try Again" = "Yeniden Dene";
+"Quit %@ and open it again" = "%@ uygulamasından çık ve uygulamayı yeniden aç";
+"Show in Finder" = "Finder’da Göster";
+"Remove from List" = "Listeden Çıkar";
+"More for %@" = "%@ için daha fazla seçenek";
+"Can’t find this app any more" = "Bu uygulama artık bulunamıyor";
+"Restarting…" = "Yeniden başlatılıyor…";
+"Couldn’t open it without the pill" = "Kapsül olmadan açılamadı";
+"Not open" = "Açık değil";
+"Checking app status…" = "Uygulamanın durumu denetleniyor…";
+"Remove %@ from the list?" = "%@ listeden çıkarılsın mı?";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "Listeden çıkarmak uygulamayı yeniden başlatmaz. Uygulamanın Unpill aracılığıyla çalışan bir kopyası varsa size uygun bir zamanda ondan çıkıp uygulamayı normal şekilde yeniden açın. Böylece uygulamanın adı Denetim Merkezi’nde yeniden görünür ve desteklediği mikrofon modları geri gelir.";
+"Running through Unpill" = "Unpill aracılığıyla çalışıyor";
+"Opened normally" = "Normal şekilde açıldı";
+"Restart to hide the pill" = "Kapsülü gizlemek için yeniden başlatın";
+"Restart to show the pill again" = "Kapsülü göstermek için yeniden başlatın";
+
+/* Choosing an app */
+"Add" = "Ekle";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "Mikrofon, kamera ve ekran kapsülünü gizlemek istediğiniz uygulamayı seçin.";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "Önce Unpill’i Uygulamalar klasörüne taşıyın";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS bu kopyayı geçici bir konumdan çalıştırıyor, bu nedenle Unpill oturum açıldığında buradan açılamaz. Unpill’den çıkın, Finder’da Unpill’i Uygulamalar klasörüne sürükleyin ve ardından oradan açın.";
+"Quit" = "Çık";
+"Uninstall Unpill?" = "Unpill yüklemesi kaldırılsın mı?";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "Bu işlem, Unpill’in ayarlarını ve oturum açma öğesini siler ve Unpill’i Çöp Sepeti’ne taşır. Kapsülü gizlenerek açılmış uygulamalar, siz onlardan çıkana kadar öyle kalır. Sonrasında her zamanki gibi, kapsülle açılırlar.";
+"Uninstall" = "Yüklemeyi Kaldır";
+"Cancel" = "Vazgeç";
+
+/* The menu bar */
+"About Unpill" = "Unpill Hakkında";
+"Uninstall Unpill…" = "Unpill Yüklemesini Kaldır…";
+"Hide Unpill" = "Unpill’i Gizle";
+"Hide Others" = "Diğerlerini Gizle";
+"Show All" = "Tümünü Göster";
+"Quit Unpill" = "Unpill’den Çık";
+"File" = "Dosya";
+"Close Window" = "Pencereyi Kapat";
+"Window" = "Pencere";
+"Minimize" = "Simge Durumuna Küçült";

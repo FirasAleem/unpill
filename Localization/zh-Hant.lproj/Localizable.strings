@@ -1,0 +1,58 @@
+/* Unpill, Chinese, Traditional (繁體中文). Machine translated, not yet read by a native speaker. Corrections are
+   welcome: change only the text on the right of each = sign and keep every %@ where the name
+   of an app belongs. See Localization/README.md. */
+
+/* The window */
+"No apps yet. Add one to hide its pill." = "尚無App。加入App即可隱藏其膠囊。";
+"Add App…" = "加入App…";
+"Hide the Pill For" = "隱藏下列App的膠囊";
+"While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "隱藏App的膠囊後，當該App使用麥克風、相機或螢幕時，macOS不會再顯示其名稱。選單列中的彩色圓點，或內建相機旁的綠燈，仍會顯示其中某項正在使用中，而控制中心會將此使用情況列在「系統」名下。此外，你也無法再對該App使用膠囊中的麥克風模式選單。";
+"Only Restart When I Ask" = "只在我要求時重新啟動";
+"Open at Login" = "在登入時打開";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, click its … button in the list above and choose Only Restart When I Ask, so Unpill won’t interrupt a file or link as it opens." = "關閉此視窗後，Unpill仍會保持開啟。已啟用的App通常會在打開時重新啟動一次。若是瀏覽器或文件類App，請在上方列表中按一下該App的「…」按鈕，然後選擇「只在我要求時重新啟動」，避免Unpill中斷正在打開的檔案或連結。";
+"macOS didn’t accept the change. Check Login Items in System Settings." = "macOS未接受此更動。請在「系統設定」中檢查「登入項目」。";
+"Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill會移除選單列中的相機、麥克風和螢幕共享膠囊，只留下彩色小圓點。";
+
+/* A row */
+"Restart" = "重新啟動";
+"Try Again" = "再試一次";
+"Quit %@ and open it again" = "結束並重新打開「%@」";
+"Show in Finder" = "顯示於Finder";
+"Remove from List" = "從列表中移除";
+"More for %@" = "「%@」的更多選項";
+"Can’t find this app any more" = "已找不到此App";
+"Restarting…" = "正在重新啟動…";
+"Couldn’t open it without the pill" = "未能在不顯示膠囊的情況下打開";
+"Not open" = "未打開";
+"Checking app status…" = "正在檢查App狀態…";
+"Remove %@ from the list?" = "要從列表中移除「%@」嗎？";
+"Removing it won’t restart the app. If a copy is running through Unpill, quit and reopen it normally when you’re ready. That restores the app name in Control Center and any microphone modes the app supports." = "移除後App不會重新啟動。若App正在透過Unpill執行，請在你方便時將其結束，再以一般方式重新打開。如此一來，控制中心就會重新顯示App名稱，App支援的麥克風模式也會恢復。";
+"Running through Unpill" = "正在透過Unpill執行";
+"Opened normally" = "已用一般方式打開";
+"Restart to hide the pill" = "重新啟動以隱藏膠囊";
+"Restart to show the pill again" = "重新啟動以再次顯示膠囊";
+
+/* Choosing an app */
+"Add" = "加入";
+"Choose an app whose microphone, camera and screen pill you want hidden." = "選擇要隱藏麥克風、相機和螢幕膠囊的App。";
+
+/* Alerts */
+"Move Unpill to the Applications folder first" = "請先將Unpill移到「應用程式」檔案夾";
+"macOS is running this copy from a temporary place, so Unpill can’t open at login from here. Quit, drag Unpill into Applications in the Finder, then open it from there." = "macOS目前是從暫時位置執行這份Unpill，因此Unpill無法在登入時從這裡打開。請結束Unpill，在Finder中將其拖到「應用程式」檔案夾，再從該處打開。";
+"Quit" = "結束";
+"Uninstall Unpill?" = "要解除安裝Unpill嗎？";
+"This removes Unpill’s settings and its login item, and moves Unpill to the Trash. Apps that are open with their pill hidden stay that way until you quit them. After that they open the usual way, with the pill." = "這會移除Unpill的設定和登入項目，並將Unpill丟到垃圾桶。已在隱藏膠囊的狀態下打開的App會維持原樣，直到你將其結束。之後，這些App會以一般方式打開，並顯示膠囊。";
+"Uninstall" = "解除安裝";
+"Cancel" = "取消";
+
+/* The menu bar */
+"About Unpill" = "關於Unpill";
+"Uninstall Unpill…" = "解除安裝Unpill…";
+"Hide Unpill" = "隱藏Unpill";
+"Hide Others" = "隱藏其他";
+"Show All" = "顯示全部";
+"Quit Unpill" = "結束Unpill";
+"File" = "檔案";
+"Close Window" = "關閉視窗";
+"Window" = "視窗";
+"Minimize" = "縮到最小";
