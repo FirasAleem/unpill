@@ -104,7 +104,13 @@ itself in its Info.plist (`LSEnvironment`) are not set.
 
 ## Limits
 
-- An app that was opened by a file or a link loses that file or link when Unpill restarts it.
+- An automatic restart cannot replay the document or URL that launched an app. For browsers or
+  document editors, use the app’s **… › Only Restart When I Ask**. Unpill then leaves ordinary
+  opens, login launches, and app updates alone. Files and links reach the app without an Unpill
+  restart. The Restart button is still available when you choose; save your work first.
+  This is off by default and does not change existing apps, including FluidVoice. If a quit
+  has already been requested when you turn this on, the app reopens normally; an already
+  interrupted file or link cannot be recovered.
 - An app that normally starts hidden at login may show its window, because Unpill restarts it.
 - If an app refuses to quit, for example because it has unsaved work, Unpill leaves it alone and
   the row keeps its Restart button.

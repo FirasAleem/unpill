@@ -119,6 +119,11 @@ private struct AppRow: View {
                         .help(Strings.restartHelp.text(app.name))
                 }
                 Menu {
+                    Toggle(Strings.manualRestartsOnly.text, isOn: Binding(
+                        get: { app.manualRestartsOnly },
+                        set: { model.setManualRestartsOnly($0, for: app) }
+                    ))
+                    Divider()
                     Button(Strings.showInFinder.text) { NSWorkspace.shared.activateFileViewerSelecting([app.url]) }
                     Divider()
                     Button(Strings.removeFromList.text, role: .destructive) {

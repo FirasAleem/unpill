@@ -7,8 +7,9 @@
 "Add App…" = "Añadir app…";
 "Hide the Pill For" = "Ocultar la píldora en";
 "While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app." = "Mientras la píldora de una app está oculta, macOS deja de nombrar esa app cuando usa el micrófono, la cámara o la pantalla. El punto de color de la barra de menús, o la luz verde junto a una cámara integrada, sigue indicando que algo está en uso, y el Centro de control lo muestra como Sistema. Para esa app también pierdes el menú de modo de micrófono de la píldora.";
+"Only Restart When I Ask" = "Reiniciar solo cuando yo lo pida";
 "Open at Login" = "Abrir al iniciar sesión";
-"Unpill keeps working after you close this window. An app on the list that opens the usual way is restarted once, right as it opens, so its pill stays hidden." = "Unpill sigue funcionando después de cerrar esta ventana. Si una app de la lista se abre de la forma habitual, se reinicia una vez justo al abrirse, para que su píldora siga oculta.";
+"Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, choose Only Restart When I Ask in its menu so Unpill won’t interrupt a file or link as it opens." = "Unpill sigue funcionando al cerrar esta ventana. Las apps activadas suelen reiniciarse una vez al abrirse. Si se trata de un navegador o de una app de documentos, elige Reiniciar solo cuando yo lo pida en su menú para que Unpill no interrumpa la apertura de archivos o enlaces.";
 "macOS didn’t accept the change. Check Login Items in System Settings." = "macOS no ha aceptado el cambio. Revisa Ítems de inicio en Ajustes del Sistema.";
 "Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left." = "Unpill quita de la barra de menús las píldoras de la cámara, el micrófono y la pantalla compartida. Solo queda el pequeño punto de color.";
 

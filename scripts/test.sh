@@ -7,6 +7,7 @@
 # The files under test are listed here: add a new one if the tests come to need it.
 set -e
 cd "$(dirname "$0")/.."
+./scripts/test-manual-restarts.sh
 out=$(mktemp -d "${TMPDIR:-/tmp}/unpill-unit.XXXXXX")
 trap 'rm -rf "$out"' EXIT
 swiftc -swift-version 5 -target arm64-apple-macos14.0 \

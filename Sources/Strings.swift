@@ -9,8 +9,9 @@ enum Strings: String, CaseIterable {
     case addApp = "Add App…"
     case listHeader = "Hide the Pill For"
     case listFooter = "While an app’s pill is hidden, macOS no longer names that app when it uses the microphone, camera or screen. The colored dot in the menu bar, or the green light beside a built in camera, still shows that something is in use, and Control Center lists it as System. You also lose the pill’s microphone mode menu for that app."
+    case manualRestartsOnly = "Only Restart When I Ask"
     case openAtLogin = "Open at Login"
-    case loginFooter = "Unpill keeps working after you close this window. An app on the list that opens the usual way is restarted once, right as it opens, so its pill stays hidden."
+    case loginFooter = "Unpill stays on when this window closes. Enabled apps normally restart once on opening. For a browser or document app, choose Only Restart When I Ask in its menu so Unpill won’t interrupt a file or link as it opens."
     case loginProblem = "macOS didn’t accept the change. Check Login Items in System Settings."
     case picture = "Unpill removes the camera, microphone and screen sharing pills from the menu bar. Only the small colored dot is left."
 

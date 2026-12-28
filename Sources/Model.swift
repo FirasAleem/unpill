@@ -54,7 +54,7 @@ final class Model: ObservableObject {
         if startedAtLogin {
             // Only copies that opened in the last two minutes. Anything that has been open for
             // longer is in use, and waits for its Restart button.
-            for app in apps where app.enabled {
+            for app in apps where app.allowsAutomaticRestarts {
                 let justOpened = strays(of: app.bundleID).contains { Rules.openedJustNow($0.launchDate, now: Date()) }
                 if justOpened { takeOver(app) }
             }
@@ -94,6 +94,15 @@ final class Model: ObservableObject {
         gaveUp.remove(app.bundleID)
         save()
         sweepJobs()
+    }
+
+    /// Changing this preference does not itself restart or quit the app.
+    func setManualRestartsOnly(_ on: Bool, for app: ManagedApp) {
+        guard let i = apps.firstIndex(where: { $0.bundleID == app.bundleID }),
+              apps[i].manualRestartsOnly != on else { return }
+        apps[i].manualRestartsOnly = on
+        if on { leftAlone.remove(app.bundleID) }
+        save()
     }
 
     /// True when the running copy doesn't match the switch, so only a restart can apply it.
@@ -170,7 +179,7 @@ final class Model: ObservableObject {
         sweepJobs()
         for app in opened {
             guard let id = app.bundleIdentifier, !restarting.contains(id), !gaveUp.contains(id),
-                  let managed = apps.first(where: { $0.bundleID == id }), managed.enabled,
+                  let managed = apps.first(where: { $0.bundleID == id }), managed.allowsAutomaticRestarts,
                   !app.isTerminated, !Launcher.startedByUnpill(app, bundleID: id) else { continue }
             takeOver(managed)
         }
@@ -181,7 +190,7 @@ final class Model: ObservableObject {
             let hiddenLeft = hidden(of: id).count
             if hiddenLeft == 0 { leftAlone.remove(id) }
             guard !restarting.contains(id), !gaveUp.contains(id),
-                  let managed = apps.first(where: { $0.bundleID == id }), managed.enabled,
+                  let managed = apps.first(where: { $0.bundleID == id }), managed.allowsAutomaticRestarts,
                   Rules.takesOverFromQuitCopy(hiddenLeft: hiddenLeft, opened: strays(of: id).map(\.launchDate), now: Date()) else { continue }
             takeOver(managed)
         }
@@ -191,7 +200,7 @@ final class Model: ObservableObject {
     /// started, so quit it and start it again through Unpill.
     private func takeOver(_ app: ManagedApp) {
         let id = app.bundleID
-        guard !restarting.contains(id) else { return }
+        guard app.allowsAutomaticRestarts, !restarting.contains(id) else { return }
         // A copy that opens beside a hidden one is left alone, and that is not a try: it must not
         // use up one of the restarts the app is allowed.
         let opened = strays(of: id).count
@@ -223,6 +232,7 @@ final class Model: ObservableObject {
             sweepJobs()
         }
 
+        if takeover && !apps.contains(where: { $0.bundleID == id && $0.allowsAutomaticRestarts }) { return }
         let copies = Launcher.running(id)
         let opened = strays(of: id)
         if takeover {
@@ -242,13 +252,19 @@ final class Model: ObservableObject {
 
         // A polite quit, sent once the app can hear it: the app may still ask about unsaved work,
         // and then it stays as it is.
-        _ = await wait(seconds: 3) { copies.allSatisfy { $0.isFinishedLaunching || $0.isTerminated } }
-        copies.forEach { $0.terminate() }
+        let requested = await RestartPermission.requestQuit(automatic: takeover, current: {
+            self.apps.first { $0.bundleID == id }
+        }, waitUntilReady: {
+            _ = await self.wait(seconds: 3) { copies.allSatisfy { $0.isFinishedLaunching || $0.isTerminated } }
+        }, quit: {
+            copies.forEach { $0.terminate() }
+        })
+        guard requested else { return }
         guard await wait(seconds: 8, until: { copies.allSatisfy(\.isTerminated) }) else { return }
 
         // The app may have been switched off or taken off the list while it was quitting.
-        let stillWanted = apps.first { $0.bundleID == id }?.enabled ?? false
-        if hidePill && stillWanted {
+        let current = apps.first { $0.bundleID == id }
+        if hidePill && !RestartPermission.needsNormalReopen(automatic: takeover, current: current) {
             let environment = quietly ? Self.quietEnvironment[id] ?? [:] : [:]
             var up = (try? await Launcher.start(id, executable: executable, environment: environment)) != nil
             if up { up = await wait(seconds: 10) { !self.hidden(of: id).isEmpty } }
